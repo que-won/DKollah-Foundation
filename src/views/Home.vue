@@ -119,7 +119,7 @@
        
         <h2
           class="mt-0 pt-0 mb-18 text-5xl lg:text-6xl font-extrabold leading-tight text-blue-900">
-          OUR'S IMPACT
+          OUR IMPACT
         </h2>
 
         <p class="mt-10 mb-6 text-lg leading-8 text-gray-600">
