@@ -13,7 +13,7 @@
     <section class="py-20 bg-white">
       <div class="container-custom">
         <div class="text-center mb-16">
-          <h2 class="section-title">DKollah Foundation Hope & Development, for Everyone</h2>
+          <h2 class="section-title"><span class="text-[15px] bg-[#f3f4f6] border-gray-900 rounded-full px-4 py-2">DKollah Foundation for Hope & Development</span> <br> For Everyone</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -84,7 +84,7 @@
         </div>
       </div>
     </section>
-
+<hr class="border-blue-900 my-12" />
     <!-- Our Impact Section -->
    <section class="py-24 bg-white mb-0 pb-0">
   <div class="container-custom">
@@ -364,29 +364,29 @@
     <!-- How We Empower Section -->
     <section class="py-20 bg-white">
       <div class="container-custom">
-        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-wider mb-16">How We Empower The Communities</h2>
+        <h2 class="text-2xl md:text-2xl font-extrabold text-blue-900 uppercase tracking-wider mb-16">How We Empower The Communities</h2>
         
-        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div class="grid lg:grid-cols-2 gap-0 items-stretch">
           <!-- Image -->
           <div>
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Education Program"
-              class="w-full h-96 object-cover rounded-lg"
+              class="w-full h-100 object-cover mr-0 pr-0"
             />
           </div>
 
           <!-- Tabs and Content -->
-          <div>
+          <div class="bg-[#34c0f7] m-0 p-0 flex flex-col justify-center">
             <!-- Tab Navigation -->
-            <div class="flex flex-wrap gap-0 mb-0 border-b-2 border-gray-200">
+            <div class="flex flex-wrap gap-0 pr-4 mt-0 pt-0 border-b-2 border-blue-900">
               <button
                 @click="activeTab = 'education'"
                 :class="[
-                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
                   activeTab === 'education'
-                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
-                    : 'bg-white text-gray-900 border-r border-gray-200 hover:bg-gray-50'
+                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
+                    : 'bg-white text-gray-900 border-r border-blue-900 hover:bg-gray-50'
                 ]"
               >
                 Education
@@ -394,10 +394,10 @@
               <button
                 @click="activeTab = 'health'"
                 :class="[
-                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
                   activeTab === 'health'
-                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
-                    : 'bg-white text-blue-900 border-r border-gray-200 hover:bg-gray-50'
+                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
+                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
                 ]"
               >
                 Health
@@ -405,10 +405,10 @@
               <button
                 @click="activeTab = 'protection'"
                 :class="[
-                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
                   activeTab === 'protection'
-                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
-                    : 'bg-white text-blue-900 border-r border-gray-200 hover:bg-gray-50'
+                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
+                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
                 ]"
               >
                 Protection
@@ -416,10 +416,10 @@
               <button
                 @click="activeTab = 'job'"
                 :class="[
-                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  'px-6 py-6 pr-16 text-center font-bold uppercase text-sm transition-all',
                   activeTab === 'job'
-                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
-                    : 'bg-white text-blue-900 hover:bg-gray-50'
+                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
+                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
                 ]"
               >
                 Job
@@ -476,6 +476,7 @@
         </div>
       </div>
     </section>
+    
     <section class="py-20 bg-gray">
       <div class="container-custom">
         <div class="text-center mb-16">
