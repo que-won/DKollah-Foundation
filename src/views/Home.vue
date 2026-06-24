@@ -160,6 +160,9 @@
       }">
         <!-- Front side -->
         <div v-show="!flipped[0]" style="backfaceVisibility: hidden">
+          <div class="mb-4 flex justify-center">
+            <i class="fas fa-users" style="font-size: 2.5rem; color: #f97316;"></i>
+          </div>
           <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
             500+
           </h3>
@@ -191,6 +194,9 @@
       }">
         <!-- Front side -->
         <div v-show="!flipped[1]" style="backfaceVisibility: hidden">
+          <div class="mb-4 flex justify-center">
+            <i class="fas fa-globe" style="font-size: 2.5rem; color: #f97316;"></i>
+          </div>
           <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
             92
           </h3>
@@ -222,6 +228,9 @@
       }">
         <!-- Front side -->
         <div v-show="!flipped[2]" style="backfaceVisibility: hidden">
+          <div class="mb-4 flex justify-center">
+            <i class="fas fa-heart" style="font-size: 2.5rem; color: #f97316;"></i>
+          </div>
           <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
             113
           </h3>
@@ -253,6 +262,9 @@
       }">
         <!-- Front side -->
         <div v-show="!flipped[3]" style="backfaceVisibility: hidden">
+          <div class="mb-4 flex justify-center">
+            <i class="fas fa-briefcase" style="font-size: 2.5rem; color: #f97316;"></i>
+          </div>
           <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
             122+
           </h3>
@@ -274,39 +286,196 @@
   </div>
 </section>
 
-    <!-- Programs Section -->
-    <section class="py-20 bg-white">
+    <!-- Get Involved Section -->
+    <section class="py-20 bg-gray-50">
       <div class="container-custom">
-        <div class="text-center mb-16">
-          <h2 class="section-title">Our Programs</h2>
-          <p class="section-subtitle">Transforming lives through targeted interventions and sustainable solutions.</p>
+        <div class="mb-16">
+          <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-wider">Get Involved</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <ProgramCard
-            title="Education Initiative"
-            description="Providing scholarships and educational resources to underserved communities."
-            image="https://images.unsplash.com/photo-1427504494785-cdcdfe45671?w=400&h=300&fit=crop"
-          />
-          <ProgramCard
-            title="Healthcare Access"
-            description="Mobile clinics and health awareness programs reaching remote areas."
-            image="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop"
-          />
-          <ProgramCard
-            title="Women Empowerment"
-            description="Skills training and microfinance support for women entrepreneurs."
-            image="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
-          />
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1: Home Provision -->
+          <div class="bg-white border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+              alt="Home Provision"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Home Provision</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Many families across Liberia struggle with unsafe living conditions and displacement. DKOLLAH Foundation provides secure housing and essential support to help them rebuild their lives with dignity and hope.
+              </p>
+              <a href="#" class="text-blue-600 font-semibold hover:underline">READ MORE</a>
+            </div>
+          </div>
 
-        <div class="text-center">
-          <RouterLink to="/programs" class="btn btn-secondary">View All Programs</RouterLink>
+          <!-- Card 2: Skill Training Program -->
+          <div class="bg-white border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
+              alt="Skill Training Program"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Skill Training Program</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Youth and women in underserved communities face limited job opportunities. Our training programs equip them with practical skills in entrepreneurship, technology, and craftsmanship empowering self-reliance and sustainable livelihoods.
+              </p>
+              <a href="#" class="text-blue-600 font-semibold hover:underline">READ MORE</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Scholarship for Kids -->
+          <div class="bg-white border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
+              alt="Scholarship for Kids"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Scholarship for Kids</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Thousands of Liberian children are unable to attend school due to poverty. Through our scholarship initiative, we open doors to education, nurturing future leaders and breaking the cycle of hardship.
+              </p>
+              <a href="#" class="text-blue-600 font-semibold hover:underline">READ MORE</a>
+            </div>
+          </div>
+
+          <!-- Card 4: Health & Sanitation -->
+          <div class="bg-white border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
+              alt="Health & Sanitation"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Health & Sanitation</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Many communities across Liberia face challenges with access to clean water, proper hygiene, and healthcare. We work to improve public health through awareness campaigns, sanitation projects, and medical outreach.
+              </p>
+              <a href="#" class="text-blue-600 font-semibold hover:underline">READ MORE</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Success Stories -->
+    <!-- How We Empower Section -->
+    <section class="py-20 bg-white">
+      <div class="container-custom">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-wider mb-16">How We Empower The Communities</h2>
+        
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Image -->
+          <div>
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
+              alt="Education Program"
+              class="w-full h-96 object-cover rounded-lg"
+            />
+          </div>
+
+          <!-- Tabs and Content -->
+          <div>
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-0 mb-0 border-b-2 border-gray-200">
+              <button
+                @click="activeTab = 'education'"
+                :class="[
+                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  activeTab === 'education'
+                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
+                    : 'bg-white text-gray-900 border-r border-gray-200 hover:bg-gray-50'
+                ]"
+              >
+                Education
+              </button>
+              <button
+                @click="activeTab = 'health'"
+                :class="[
+                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  activeTab === 'health'
+                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
+                    : 'bg-white text-blue-900 border-r border-gray-200 hover:bg-gray-50'
+                ]"
+              >
+                Health
+              </button>
+              <button
+                @click="activeTab = 'protection'"
+                :class="[
+                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  activeTab === 'protection'
+                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
+                    : 'bg-white text-blue-900 border-r border-gray-200 hover:bg-gray-50'
+                ]"
+              >
+                Protection
+              </button>
+              <button
+                @click="activeTab = 'job'"
+                :class="[
+                  'px-6 py-3 font-bold uppercase text-sm transition-all',
+                  activeTab === 'job'
+                    ? 'bg-blue-500 text-[#34c0f7] border-b-4 border-blue-500'
+                    : 'bg-white text-blue-900 hover:bg-gray-50'
+                ]"
+              >
+                Job
+              </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="bg-[#34c0f7] text-blue-700 p-8 min-h-64 flex flex-col justify-center">
+              <!-- Education Tab -->
+              <div v-show="activeTab === 'education'">
+                <h3 class="text-3xl font-bold mb-6 uppercase">Education</h3>
+                <p class="text-lg leading-relaxed mb-6">
+                  We provide scholarships and literacy programs that give children, youth and women the chance to learn, grow, and lead.
+                </p>
+                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                  LEARN MORE <span>&gt;</span>
+                </a>
+              </div>
+
+              <!-- Health Tab -->
+              <div v-show="activeTab === 'health'">
+                <h3 class="text-3xl font-bold mb-6 uppercase">Health</h3>
+                <p class="text-lg leading-relaxed mb-6">
+                  We bring comprehensive healthcare services to underserved communities, including preventive care, medical treatment, and health education programs.
+                </p>
+                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                  LEARN MORE <span>&gt;</span>
+                </a>
+              </div>
+
+              <!-- Protection Tab -->
+              <div v-show="activeTab === 'protection'">
+                <h3 class="text-3xl font-bold mb-6 uppercase">Protection</h3>
+                <p class="text-lg leading-relaxed mb-6">
+                  We protect vulnerable populations including women, children, and minorities through advocacy, legal support, and community awareness initiatives.
+                </p>
+                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                  LEARN MORE <span>&gt;</span>
+                </a>
+              </div>
+
+              <!-- Job Tab -->
+              <div v-show="activeTab === 'job'">
+                <h3 class="text-3xl font-bold mb-6 uppercase">Job</h3>
+                <p class="text-lg leading-relaxed mb-6">
+                  We create employment opportunities through vocational training, entrepreneurship programs, and job placement assistance for youth and marginalized groups.
+                </p>
+                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                  LEARN MORE <span>&gt;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="py-20 bg-gray">
       <div class="container-custom">
         <div class="text-center mb-16">
@@ -442,6 +611,7 @@ import NewsletterForm from '@/components/forms/NewsletterForm.vue'
 
 const statsSection = ref(null)
 const flipped = ref([false, false, false, false])
+const activeTab = ref('education')
 
 const toggleFlip = (index) => {
   flipped.value[index] = !flipped.value[index]
