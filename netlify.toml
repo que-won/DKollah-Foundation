@@ -1,7 +1,8 @@
 # Netlify Configuration
+functions = "netlify/functions"
+
 [build]
   command = "npm run build"
-  functions = "netlify/functions"
   publish = "dist"
 
 # Environment variables
