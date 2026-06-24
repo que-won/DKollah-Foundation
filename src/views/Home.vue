@@ -13,7 +13,7 @@
     <section class="py-20 bg-white">
       <div class="container-custom">
         <div class="text-center mb-16">
-          <h2 class="section-title">DKollah Foundation, for Everyone</h2>
+          <h2 class="section-title">DKollah Foundation Hope & Development, for Everyone</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
