@@ -1,7 +1,7 @@
 <template>
   <nav class="z-50 shadow-lg m-0 p-0">
     <!-- Top Section - Blue Header -->
-    <div class="bg-blue-500 m-0 p-0">
+    <div class="bg-blue-900 m-0 p-0">
       <div class="flex items-center justify-between h-24 py-3 px-6">
         <!-- Logo and Title -->
         <RouterLink to="/" class="flex items-center space-x-3">
@@ -52,7 +52,7 @@
     </div>
 
     <!-- Bottom Section - Same Blue Navigation Bar -->
-    <div class="bg-blue-500 m-0 p-0">
+    <div class="bg-[#34c0f7] m-0 p-0">
       <div class="flex items-center justify-between h-16 px-6">
         <!-- Search Icon -->
         <button class="text-white hover:text-gray-300 transition-colors p-2">
@@ -77,7 +77,7 @@
 
     <!-- Mobile Menu -->
     <Transition name="slide">
-      <div v-if="isMenuOpen" class="md:hidden bg-blue-500 m-0 p-0">
+      <div v-if="isMenuOpen" class="md:hidden bg-blue-900 m-0 p-0">
         <div class="px-6 pb-4">
           <NavLink to="/about" label="WHO WE ARE" mobile color="text-white" @click="isMenuOpen = false" />
           <NavLink to="/programs" label="WHAT WE DO" mobile color="text-white" @click="isMenuOpen = false" />
