@@ -20,7 +20,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vue-vendor': ['vue', 'vue-router', 'pinia'],
-          'ui-vendor': ['heroicons', 'lucide-icons'],
         },
       },
     },
