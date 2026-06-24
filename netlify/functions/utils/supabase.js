@@ -1,0 +1,193 @@
+/**
+ * Supabase client initialization and utilities
+ */
+
+import { createClient } from '@supabase/supabase-js';
+
+let supabase;
+
+/**
+ * Initialize Supabase client
+ * @returns {Object} Supabase client instance
+ */
+const getSupabaseClient = () => {
+  if (!supabase) {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+    if (!url || !key) {
+      throw new Error('Missing Supabase environment variables');
+    }
+
+    supabase = createClient(url, key);
+  }
+
+  return supabase;
+};
+
+/**
+ * Save contact message to database
+ * @param {Object} message - Message data
+ * @returns {Promise<Object>} Saved message
+ */
+const saveContactMessage = async (message) => {
+  const client = getSupabaseClient();
+  const { data, error } = await client.from('contact_messages').insert([message]).select();
+
+  if (error) {
+    throw new Error(`Failed to save contact message: ${error.message}`);
+  }
+
+  return data?.[0];
+};
+
+/**
+ * Save newsletter subscriber
+ * @param {string} email - Subscriber email
+ * @returns {Promise<Object>} Subscriber data
+ */
+const saveNewsletterSubscriber = async (email) => {
+  const client = getSupabaseClient();
+
+  // Check if already subscribed
+  const { data: existing, error: checkError } = await client
+    .from('newsletter_subscribers')
+    .select('id')
+    .eq('email', email)
+    .single();
+
+  if (checkError && checkError.code !== 'PGRST116') {
+    throw new Error(`Database error: ${checkError.message}`);
+  }
+
+  if (existing) {
+    throw new Error('Email already subscribed');
+  }
+
+  const { data, error } = await client
+    .from('newsletter_subscribers')
+    .insert([{ email, subscribed_at: new Date() }])
+    .select();
+
+  if (error) {
+    throw new Error(`Failed to save subscriber: ${error.message}`);
+  }
+
+  return data?.[0];
+};
+
+/**
+ * Save comment
+ * @param {Object} comment - Comment data
+ * @returns {Promise<Object>} Saved comment
+ */
+const saveComment = async (comment) => {
+  const client = getSupabaseClient();
+
+  const { data, error } = await client
+    .from('comments')
+    .insert([{ ...comment, approved: false, created_at: new Date() }])
+    .select();
+
+  if (error) {
+    throw new Error(`Failed to save comment: ${error.message}`);
+  }
+
+  return data?.[0];
+};
+
+/**
+ * Get approved comments for a post
+ * @param {number} postId - Post ID
+ * @returns {Promise<Array>} Array of approved comments
+ */
+const getApprovedComments = async (postId) => {
+  const client = getSupabaseClient();
+
+  const { data, error } = await client
+    .from('comments')
+    .select('*')
+    .eq('post_id', postId)
+    .eq('approved', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to fetch comments: ${error.message}`);
+  }
+
+  return data || [];
+};
+
+/**
+ * Save donation
+ * @param {Object} donation - Donation data
+ * @returns {Promise<Object>} Saved donation
+ */
+const saveDonation = async (donation) => {
+  const client = getSupabaseClient();
+
+  const { data, error } = await client
+    .from('donations')
+    .insert([{ ...donation, created_at: new Date() }])
+    .select();
+
+  if (error) {
+    throw new Error(`Failed to save donation: ${error.message}`);
+  }
+
+  return data?.[0];
+};
+
+/**
+ * Update donation status
+ * @param {string} transactionReference - Transaction reference
+ * @param {string} paymentStatus - Payment status
+ * @returns {Promise<Object>} Updated donation
+ */
+const updateDonationStatus = async (transactionReference, paymentStatus) => {
+  const client = getSupabaseClient();
+
+  const { data, error } = await client
+    .from('donations')
+    .update({ payment_status: paymentStatus })
+    .eq('transaction_reference', transactionReference)
+    .select();
+
+  if (error) {
+    throw new Error(`Failed to update donation: ${error.message}`);
+  }
+
+  return data?.[0];
+};
+
+/**
+ * Get donation by transaction reference
+ * @param {string} transactionReference - Transaction reference
+ * @returns {Promise<Object>} Donation data
+ */
+const getDonationByReference = async (transactionReference) => {
+  const client = getSupabaseClient();
+
+  const { data, error } = await client
+    .from('donations')
+    .select('*')
+    .eq('transaction_reference', transactionReference)
+    .single();
+
+  if (error && error.code !== 'PGRST116') {
+    throw new Error(`Database error: ${error.message}`);
+  }
+
+  return data;
+};
+
+export {
+  getSupabaseClient,
+  saveContactMessage,
+  saveNewsletterSubscriber,
+  saveComment,
+  getApprovedComments,
+  saveDonation,
+  updateDonationStatus,
+  getDonationByReference,
+};

@@ -1,0 +1,35 @@
+{
+  "name": "dkollah-foundation",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Professional NGO website for DKollah Foundation for Hope & Development",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed:db": "cd netlify && npm run seed",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
+  },
+  "dependencies": {
+    "@vueuse/core": "^10.7.1",
+    "axios": "^1.18.1",
+    "cloudinary": "^2.10.0",
+    "heroicons": "^2.0.18",
+    "lucide-vue-next": "^0.294.0",
+    "motion": "^10.16.2",
+    "pinia": "^2.1.6",
+    "vue": "^3.4.19",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.16",
+    "dotenv": "^16.0.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-vue": "^9.19.2",
+    "postcss": "^8.4.32",
+    "prettier": "^3.1.1",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.0.8"
+  }
+}

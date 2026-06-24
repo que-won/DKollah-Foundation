@@ -1,0 +1,114 @@
+# Environment Variables (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development.local
+.env.test.local
+
+# Node Modules
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build Output
+dist/
+build/
+.vite/
+.cache/
+.next/
+out/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-workspace
+.sublime-project
+*.code-workspace
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+jest-results/
+
+# Debug & Log Files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Temporary Files
+.tmp/
+temp/
+tmp/
+*.tmp
+*.temp
+
+# Dependency Files (auto-generated)
+.eslintcache
+.stylelintcache
+
+# Runtime Data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Local Testing
+.env.test
+test-results/
+
+# Netlify
+.netlify/
+functions/.env
+functions/node_modules/
+
+# Supabase
+supabase/.env
+supabase/.env.local
+
+# User Specific
+*.local
+*.swp
+*.swo
+
+# IDE Generated Files
+.project
+.pydevproject
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# Mac Specific
+.AppleDouble
+.LSOverride
+
+# Windows Specific
+$RECYCLE.BIN/

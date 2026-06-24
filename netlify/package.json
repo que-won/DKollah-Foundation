@@ -1,0 +1,37 @@
+{
+  "name": "dkollah-foundation-backend",
+  "version": "1.0.0",
+  "description": "Lightweight backend for DKollah Foundation charity website",
+  "type": "module",
+  "functions": {
+    "contact": "netlify/functions/contact.js",
+    "newsletter": "netlify/functions/newsletter.js",
+    "comments": "netlify/functions/comments.js",
+    "verify-payment": "netlify/functions/verify-payment.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build needed - serverless functions'",
+    "seed": "node supabase/seed.js",
+    "lint": "eslint netlify/",
+    "format": "prettier --write netlify/"
+  },
+  "keywords": [
+    "charity",
+    "ngo",
+    "netlify",
+    "supabase",
+    "serverless"
+  ],
+  "author": "DKollah Foundation",
+  "license": "MIT"
+}

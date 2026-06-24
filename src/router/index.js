@@ -1,0 +1,108 @@
+import { createRouter, createWebHistory } from 'vue-router'
+
+const routes = [
+  {
+    path: '/',
+    name: 'Home',
+    component: () => import('../views/Home.vue'),
+    meta: {
+      title: 'DKollah Foundation - Home',
+      description: 'Welcome to DKollah Foundation for Hope & Development',
+    },
+  },
+  {
+    path: '/about',
+    name: 'About',
+    component: () => import('../views/About.vue'),
+    meta: {
+      title: 'About Us - DKollah Foundation',
+      description: 'Learn more about DKollah Foundation\'s mission and vision',
+    },
+  },
+  {
+    path: '/programs',
+    name: 'Programs',
+    component: () => import('../views/Programs.vue'),
+    meta: {
+      title: 'Our Programs - DKollah Foundation',
+      description: 'Explore our impactful programs and initiatives',
+    },
+  },
+  {
+    path: '/impact',
+    name: 'Impact',
+    component: () => import('../views/Impact.vue'),
+    meta: {
+      title: 'Our Impact - DKollah Foundation',
+      description: 'See the measurable impact of our work',
+    },
+  },
+  {
+    path: '/news',
+    name: 'News',
+    component: () => import('../views/News.vue'),
+    meta: {
+      title: 'News & Stories - DKollah Foundation',
+      description: 'Latest news and stories from DKollah Foundation',
+    },
+  },
+  {
+    path: '/donate',
+    name: 'Donate',
+    component: () => import('../views/Donate.vue'),
+    meta: {
+      title: 'Donate - DKollah Foundation',
+      description: 'Support our mission with a donation',
+    },
+  },
+  {
+    path: '/get-involved',
+    name: 'GetInvolved',
+    component: () => import('../views/GetInvolved.vue'),
+    meta: {
+      title: 'Get Involved - DKollah Foundation',
+      description: 'Join us in making a difference',
+    },
+  },
+  {
+    path: '/contact',
+    name: 'Contact',
+    component: () => import('../views/Contact.vue'),
+    meta: {
+      title: 'Contact Us - DKollah Foundation',
+      description: 'Get in touch with DKollah Foundation',
+    },
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('../views/NotFound.vue'),
+    meta: {
+      title: 'Page Not Found - DKollah Foundation',
+    },
+  },
+]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    } else {
+      return { top: 0 }
+    }
+  },
+})
+
+// Update page title and meta tags
+router.beforeEach((to, from, next) => {
+  document.title = to.meta.title || 'DKollah Foundation'
+  const metaDescription = document.querySelector('meta[name="description"]')
+  if (to.meta.description && metaDescription) {
+    metaDescription.setAttribute('content', to.meta.description)
+  }
+  next()
+})
+
+export default router
