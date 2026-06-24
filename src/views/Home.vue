@@ -86,79 +86,193 @@
     </section>
 
     <!-- Our Impact Section -->
-    <section class="py-20 bg-white">
-      <div class="container-custom">
-        <!-- Split Screen -->
-        <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <!-- Image -->
-          <img
-            src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
-            alt="DKollah Foundation's work"
-            class="rounded-lg shadow-lg w-full h-auto object-cover"
-          />
-          
-          <!-- Content -->
-          <div>
-            <h2 class="section-title mb-6">OUR'S IMPACT</h2>
-            <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-              DKollah Foundation works in more than 100 communities in Liberia to provide literacy and vocational training, scholarships, community health outreach, leadership and entrepreneurship development, and the protection of women, children, and other vulnerable groups.
-            </p>
-            <RouterLink to="/about" class="btn btn-primary">Explore What We Do</RouterLink>
-          </div>
-        </div>
+   <section class="py-24 bg-white mb-0 pb-0">
+  <div class="container-custom">
 
-        <!-- Impact Statistics -->
-        <div class="mt-20 pt-16 border-t-4 border-gray-900">
-          <h3 class="text-center text-2xl font-bold mb-12">OUR IMPACT ON DEVELOPMENT 2025</h3>
-          
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-            <!-- Families Reached -->
-            <div>
-              <div class="mb-4 flex justify-center">
-                <svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM9 20H4v-2a6 6 0 0112 0v2H9z"></path>
-                </svg>
-              </div>
-              <h4 class="text-4xl font-bold text-gray-900 mb-2">500</h4>
-              <p class="text-gray-600 font-semibold">Families reached</p>
-            </div>
+    <!-- Split Screen -->
+    <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
 
-            <!-- Communities -->
-            <div>
-              <div class="mb-4 flex justify-center">
-                <svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20H7m8-4v6m0-13v.01M7 20H4a1 1 0 01-1-1v-2a2 2 0 012-2h2.5"></path>
-                </svg>
-              </div>
-              <h4 class="text-4xl font-bold text-gray-900 mb-2">92</h4>
-              <p class="text-gray-600 font-semibold">Communities where we worked</p>
-            </div>
+      <!-- Image -->
+      <div class="relative">
+        <img
+          src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+          alt="DKollah Foundation's work"
+          class="w-full rounded-3xl shadow-2xl object-cover"
+        />
 
-            <!-- Emergencies Responded -->
-            <div>
-              <div class="mb-4 flex justify-center">
-                <svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <h4 class="text-4xl font-bold text-gray-900 mb-2">113</h4>
-              <p class="text-gray-600 font-semibold">Emergencies responded to</p>
-            </div>
+        <!-- Floating Card -->
+        <!-- <div
+          class="absolute bottom-6 left-6 bg-white rounded-2xl shadow-xl px-6 py-5 max-w-xs"
+        >
+          <p class="uppercase text-xs tracking-widest text-red-600 font-semibold">
+            Active Programs
+          </p>
 
-            <!-- Jobs Created -->
-            <div>
-              <div class="mb-4 flex justify-center">
-                <svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.961 1.961 0 01-2.773 1.753L5.848 18.487a1.961 1.961 0 01-.773-1.753V5.882m6.908 0a2.959 2.959 0 006.837 0m6.908 0a2.959 2.959 0 016.837 0m-6.908 0L13 7.267m6.908 0l1.285-1.425"></path>
-                </svg>
-              </div>
-              <h4 class="text-4xl font-bold text-gray-900 mb-2">122</h4>
-              <p class="text-gray-600 font-semibold">Jobs created for youth</p>
-            </div>
-          </div>
+          <h4 class="mt-2 text-xl font-bold text-gray-900">
+            Operating in 14 Communities
+          </h4>
+        </div> -->
+      </div>
+
+      <!-- Content -->
+      <div>
+       
+        <h2
+          class="mt-0 pt-0 mb-18 text-5xl lg:text-6xl font-extrabold leading-tight text-blue-900">
+          OUR'S IMPACT
+        </h2>
+
+        <p class="mt-10 mb-6 text-lg leading-8 text-gray-600">
+          DKollah Foundation works in communities across Liberia providing
+          literacy and vocational training, scholarships, healthcare outreach,
+          leadership development, entrepreneurship support, and protection for
+          women, children, and vulnerable populations.
+        </p>
+
+        <div class="mt-8">
+          <RouterLink
+            to="/about"
+            class="inline-flex items-center bg-blue-900 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-xl transition"          >
+            Explore What We Do
+          </RouterLink>
         </div>
       </div>
-    </section>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Statistics - Full Width -->
+<section class="bg-[#34c0f7] overflow-hidden mt-0 pt-0">
+  <div class="grid grid-cols-2 lg:grid-cols-4">
+
+    <!-- Stat 1 -->
+    <div 
+      @click="toggleFlip(0)"
+      class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-600 transition-all duration-300 h-full relative"
+      :style="{ perspective: '1000px' }"
+    >
+      <div :style="{ 
+        transformStyle: 'preserve-3d',
+        transform: flipped[0] ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        transition: 'transform 0.6s'
+      }">
+        <!-- Front side -->
+        <div v-show="!flipped[0]" style="backfaceVisibility: hidden">
+          <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
+            500+
+          </h3>
+          <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
+          <p class="text-blue-100 font-medium">
+            Families Reached
+          </p>
+        </div>
+
+        <!-- Back side -->
+        <div v-show="flipped[0]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
+          <p class="text-white font-medium text-sm leading-relaxed">
+            Over 500 families have directly benefited from our education, healthcare, and livelihood programs across multiple communities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 2 -->
+    <div 
+      @click="toggleFlip(1)"
+      class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-600 transition-all duration-300 h-full relative"
+      :style="{ perspective: '1000px' }"
+    >
+      <div :style="{ 
+        transformStyle: 'preserve-3d',
+        transform: flipped[1] ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        transition: 'transform 0.6s'
+      }">
+        <!-- Front side -->
+        <div v-show="!flipped[1]" style="backfaceVisibility: hidden">
+          <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
+            92
+          </h3>
+          <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
+          <p class="text-blue-100 font-medium">
+            Communities Served
+          </p>
+        </div>
+
+        <!-- Back side -->
+        <div v-show="flipped[1]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
+          <p class="text-white font-medium text-sm leading-relaxed">
+            Our programs operate in 92 communities across Liberia, bringing sustainable development and empowerment to underserved regions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 3 -->
+    <div 
+      @click="toggleFlip(2)"
+      class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-600 transition-all duration-300 h-full relative"
+      :style="{ perspective: '1000px' }"
+    >
+      <div :style="{ 
+        transformStyle: 'preserve-3d',
+        transform: flipped[2] ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        transition: 'transform 0.6s'
+      }">
+        <!-- Front side -->
+        <div v-show="!flipped[2]" style="backfaceVisibility: hidden">
+          <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
+            113
+          </h3>
+          <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
+          <p class="text-blue-100 font-medium">
+            Emergencies Responded
+          </p>
+        </div>
+
+        <!-- Back side -->
+        <div v-show="flipped[2]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
+          <p class="text-white font-medium text-sm leading-relaxed">
+            We've mobilized rapid emergency response to over 113 crisis situations including health outbreaks, food shortages, and natural disasters.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 4 -->
+    <div 
+      @click="toggleFlip(3)"
+      class="text-center px-6 py-16 cursor-pointer hover:bg-blue-600 transition-all duration-300 h-full relative"
+      :style="{ perspective: '1000px' }"
+    >
+      <div :style="{ 
+        transformStyle: 'preserve-3d',
+        transform: flipped[3] ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        transition: 'transform 0.6s'
+      }">
+        <!-- Front side -->
+        <div v-show="!flipped[3]" style="backfaceVisibility: hidden">
+          <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
+            122+
+          </h3>
+          <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
+          <p class="text-blue-100 font-medium">
+            Youth Jobs Created
+          </p>
+        </div>
+
+        <!-- Back side -->
+        <div v-show="flipped[3]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
+          <p class="text-white font-medium text-sm leading-relaxed">
+            Through vocational training and entrepreneurship programs, we've enabled 122+ young people to secure meaningful employment and create their own businesses.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- Programs Section -->
     <section class="py-20 bg-white">
@@ -317,10 +431,59 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import { onMounted, ref, watch } from 'vue'
+import { useCounterAnimation } from '@/composables/useAnimation'
 import Hero from '@/components/sections/Hero.vue'
 import Statistics from '@/components/sections/Statistics.vue'
 import CTASection from '@/components/sections/CTASection.vue'
 import ProgramCard from '@/components/cards/ProgramCard.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
+
+const statsSection = ref(null)
+const flipped = ref([false, false, false, false])
+
+const toggleFlip = (index) => {
+  flipped.value[index] = !flipped.value[index]
+}
+
+onMounted(() => {
+  if (!statsSection.value) return
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounters()
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.2 },
+  )
+
+  observer.observe(statsSection.value)
+})
+
+const animateCounters = () => {
+  const counters = document.querySelectorAll('[data-counter]')
+
+  counters.forEach((counter) => {
+    const target = counter.getAttribute('data-counter')
+    const { currentValue, startCount } = useCounterAnimation(target, 2500)
+
+    const unwatch = watch(currentValue, (newVal) => {
+      // Get the original text to extract the suffix (like +, k, M)
+      const originalText = counter.textContent
+      const suffix = originalText.replace(/\d/g, '')
+      counter.textContent = newVal + suffix
+    })
+
+    startCount()
+
+    setTimeout(() => {
+      unwatch()
+    }, 2500)
+  })
+}
 </script>
