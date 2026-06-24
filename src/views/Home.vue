@@ -10,25 +10,80 @@
     />
 
     <!-- Mission Section -->
-    <section class="py-20 bg-gray">
+    <section class="py-20 bg-white">
       <div class="container-custom">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 class="section-title mb-6">Our Mission</h2>
-            <p class="text-lg text-gray-600 mb-4 leading-relaxed">
-              DKollah Foundation is dedicated to empowering communities through sustainable development initiatives, education, and healthcare support.
-            </p>
-            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-              We believe that every person deserves access to basic necessities, quality education, and opportunities for growth. Through our holistic approach, we create lasting impact that transforms lives and communities.
-            </p>
-            <RouterLink to="/about" class="btn btn-primary">Explore Our Vision</RouterLink>
+        <div class="text-center mb-16">
+          <h2 class="section-title">DKollah Foundation, for Everyone</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Education Program Card -->
+          <div class="border-4 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
+              alt="Education Program"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 bg-white">
+              <p class="text-sm text-gray-600 mb-2">
+                <span class="font-semibold">Education Program</span>
+                <span class="float-right">June 23, 2026</span>
+              </p>
+              <h3 class="text-xl font-bold mb-3">Video provides a powerful way to help you prove your point. When you click</h3>
+              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+            </div>
           </div>
-          <img
-            src="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=600&h=600&fit=crop"
-            alt="Our Mission"
-            loading="lazy"
-            class="rounded-lg shadow-lg"
-          />
+
+          <!-- Community & Health Support Card -->
+          <div class="border-4 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
+              alt="Community & Health Support"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 bg-white">
+              <p class="text-sm text-gray-600 mb-2">
+                <span class="font-semibold">Community & Health Support</span>
+                <span class="float-right">June 23, 2026</span>
+              </p>
+              <h3 class="text-xl font-bold mb-3">Video provides a powerful way to help you prove your point. When you click</h3>
+              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Youth Empowerment Card -->
+          <div class="border-4 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+              alt="Youth Empowerment"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 bg-white">
+              <p class="text-sm text-gray-600 mb-2">
+                <span class="font-semibold">Youth Empowerment</span>
+                <span class="float-right">June 23, 2026</span>
+              </p>
+              <h3 class="text-xl font-bold mb-3">Video provides a powerful way to help you prove your point. When you click</h3>
+              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Women & Children Empowerment Card -->
+          <div class="border-4 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+            <img
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
+              alt="Women & Children Empowerment"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6 bg-white">
+              <p class="text-sm text-gray-600 mb-2">
+                <span class="font-semibold">Women & Children Empowerment</span>
+                <span class="float-right">June 23, 2026</span>
+              </p>
+              <h3 class="text-xl font-bold mb-3">Video provides a powerful way to help you prove your point. When you click</h3>
+              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
