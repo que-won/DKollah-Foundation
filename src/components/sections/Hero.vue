@@ -30,7 +30,7 @@
         <!-- Right Donation CTA Box -->
         <div
           v-if="showDonationBox"
-          class="md:col-span-1 h-fit rounded-[1.75rem] border border-blue-900 bg-white px-5 py-7 text-center shadow-2xl sm:px-7 lg:px-8"
+          class="md:col-span-1 h-fit rounded-[0.75rem] border border-blue-900 bg-white px-5 py-7 text-center shadow-2xl sm:px-7 lg:px-8"
         >
           <h3 class="font-poppins text-lg font-extrabold uppercase tracking-tight text-gray-950">
             Donate to help families in crisis
@@ -41,9 +41,9 @@
               type="button"
               @click="activeDonationTab = 'visa-card'"
               :class="[
-                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-2xl',
+                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-[16px]',
                 activeDonationTab === 'overview' || activeDonationTab === 'visa-card'
-                  ? 'bg-[#5b9bd5] text-white'
+                  ? 'bg-blue-900 text-white'
                   : 'bg-white text-gray-900 hover:bg-blue-50'
               ]"
             >
@@ -53,9 +53,9 @@
               type="button"
               @click="activeDonationTab = 'mobile-money'"
               :class="[
-                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-2xl',
+                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-[16px]',
                 activeDonationTab === 'overview' || activeDonationTab === 'mobile-money'
-                  ? 'bg-[#5b9bd5] text-white'
+                  ? 'bg-blue-900 text-white'
                   : 'bg-white text-gray-900 hover:bg-blue-50'
               ]"
             >
@@ -91,7 +91,7 @@
                   :class="[
                     'min-h-12 border border-gray-200 px-2 text-xs font-extrabold uppercase transition-colors',
                     visaDonationType === 'one-time'
-                      ? 'bg-red-600 text-white'
+                      ? 'bg-blue-900 text-white'
                       : 'bg-white text-gray-700 hover:bg-gray-50'
                   ]"
                 >
@@ -103,19 +103,19 @@
                   :class="[
                     'min-h-12 border border-gray-200 px-2 text-xs font-extrabold uppercase transition-colors',
                     visaDonationType === 'monthly'
-                      ? 'bg-red-600 text-white'
+                      ? 'bg-blue-900 text-white'
                       : 'bg-white text-gray-700 hover:bg-gray-50'
                   ]"
                 >
                   Monthly
                 </button>
-                <button
+                <!-- <button
                   type="button"
                   @click="activeDonationTab = 'mobile-money'"
                   class="min-h-12 border border-gray-200 bg-white px-2 text-xs font-extrabold uppercase text-gray-700 transition-colors hover:bg-gray-50"
                 >
                   Mobile Money
-                </button>
+                </button> -->
               </div>
 
               <div class="mt-5 grid grid-cols-2 gap-3">
@@ -127,8 +127,8 @@
                   :class="[
                     'border py-2 text-sm font-extrabold transition-colors',
                     selectedVisaAmount === amount
-                      ? 'border-red-600 bg-red-600 text-white'
-                      : 'border-gray-300 bg-white text-gray-700 hover:border-red-500'
+                      ? 'border-[#34c0f7] bg-[#34c0f7] text-white'
+                      : 'border-gray-300 bg-white text-gray-700 hover:border-[#34c0f7]'
                   ]"
                 >
                   ${{ amount }}
@@ -157,7 +157,7 @@
               <Button
                 variant="primary"
                 size="lg"
-                class="mt-6 w-full !rounded-md !bg-red-600 !py-3 !font-extrabold hover:!bg-red-700"
+                class="mt-6 w-full !rounded-md !bg-blue-900 !py-3 !font-extrabold hover:!bg-blue-900"
                 @click="goToDonatePage"
               >
                 Donate Now
@@ -190,24 +190,24 @@
                     : 'border-gray-300 bg-white hover:border-orange-500'
                 ]"
               >
-                <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-orange-100 text-xs font-bold text-orange-700">
+                <!-- <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-orange-100 text-xs font-bold text-orange-700">
                   OM
-                </span>
+                </span> -->
                 <span class="block text-sm font-semibold text-text">Orange Money</span>
               </button>
               <button
                 type="button"
                 @click="mmSelectedNetwork = 'mtn'"
                 :class="[
-                  'border px-3 py-4 text-center transition-all',
+                  'border px-2 py-4 text-center transition-all',
                   mmSelectedNetwork === 'mtn'
-                    ? 'border-yellow-500 bg-yellow-50 shadow-sm'
-                    : 'border-gray-300 bg-white hover:border-yellow-500'
+                    ? 'border-yellow-900 bg-yellow-50 shadow-sm'
+                    : 'border-gray-300 bg-white hover:border-yellow-900'
                 ]"
               >
-                <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-yellow-100 text-xs font-bold text-yellow-700">
+                <!-- <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-yellow-100 text-xs font-bold text-yellow-700">
                   MTN
-                </span>
+                </span> -->
                 <span class="block text-sm font-semibold text-text">MTN Mobile Money</span>
               </button>
             </div>
@@ -253,7 +253,7 @@
             <Button
               variant="primary"
               size="lg"
-              class="w-full !rounded-none !bg-red-600 !py-3 !font-bold hover:!bg-red-700"
+              class="w-full !rounded-none !bg-blue-900 !py-3 !font-bold hover:!bg-blue-700"
               @click="handleMobileMoneyDonation"
             >
               Donate Now
