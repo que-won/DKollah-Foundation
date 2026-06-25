@@ -28,171 +28,237 @@
         <div class="hidden md:block"></div>
 
         <!-- Right Donation CTA Box -->
-        <div v-if="showDonationBox" class="md:col-span-1 bg-white p-8 rounded-lg shadow-2xl h-fit">
-          <h3 class="font-poppins font-bold text-lg text-text mb-6 text-center uppercase">Donate to help families in crisis</h3>
+        <div
+          v-if="showDonationBox"
+          class="md:col-span-1 h-fit rounded-[1.75rem] border border-blue-900 bg-white px-5 py-7 text-center shadow-2xl sm:px-7 lg:px-8"
+        >
+          <h3 class="font-poppins text-lg font-extrabold uppercase tracking-tight text-gray-950">
+            Donate to help families in crisis
+          </h3>
 
-          <!-- Toggle Buttons -->
-          <div class="flex flex-wrap gap-2 mb-6">
+          <div class="mt-9 grid grid-cols-2 gap-4">
             <button
-              @click="activeDonationTab = 'one-time'"
+              type="button"
+              @click="activeDonationTab = 'visa-card'"
               :class="[
-                'flex-1 min-w-[90px] font-bold py-2 px-3 text-sm transition-colors rounded',
-                activeDonationTab === 'one-time'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-200 text-text hover:bg-gray-300'
+                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-2xl',
+                activeDonationTab === 'overview' || activeDonationTab === 'visa-card'
+                  ? 'bg-[#5b9bd5] text-white'
+                  : 'bg-white text-gray-900 hover:bg-blue-50'
               ]"
             >
-              ONE-TIME
+              Visa Card
             </button>
             <button
-              @click="activeDonationTab = 'monthly'"
-              :class="[
-                'flex-1 min-w-[90px] font-bold py-2 px-3 text-sm transition-colors rounded',
-                activeDonationTab === 'monthly'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-200 text-text hover:bg-gray-300'
-              ]"
-            >
-              MONTHLY
-            </button>
-            <button
+              type="button"
               @click="activeDonationTab = 'mobile-money'"
               :class="[
-                'flex-1 min-w-[110px] font-bold py-2 px-3 text-sm transition-colors rounded',
-                activeDonationTab === 'mobile-money'
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-200 text-text hover:bg-gray-300'
+                'border border-gray-900 px-3 py-2.5 text-xl font-medium leading-none transition-colors sm:text-2xl',
+                activeDonationTab === 'overview' || activeDonationTab === 'mobile-money'
+                  ? 'bg-[#5b9bd5] text-white'
+                  : 'bg-white text-gray-900 hover:bg-blue-50'
               ]"
             >
-              MOBILE MONEY
+              Mobile Money
             </button>
           </div>
 
-          <div v-if="activeDonationTab !== 'mobile-money'" class="space-y-4">
-            <!-- Amount Buttons -->
-            <div class="grid grid-cols-2 gap-3">
-              <button
-                v-for="amount in currentDonationAmounts"
-                :key="amount"
-                @click="selectedAmount = amount"
-                :class="[
-                  'font-bold py-2 px-3 border-2 transition-colors rounded',
-                  selectedAmount === amount
-                    ? 'bg-primary text-white border-primary'
-                    : 'bg-white text-text border-gray-300 hover:border-primary'
-                ]"
-              >
-                ${{ amount }}
-              </button>
-            </div>
-
-            <!-- Custom Amount -->
-            <div class="flex items-center gap-2">
-              <span class="text-lg font-bold">$</span>
-              <input
-                v-model.number="customAmount"
-                type="number"
-                placeholder="Enter other amount"
-                class="flex-1 border-2 border-gray-300 px-3 py-2 rounded focus:outline-none focus:border-primary"
-                @focus="selectedAmount = null"
-              />
-            </div>
-
-            <!-- Info Text -->
-            <p class="text-sm text-gray-600 text-center">
-              {{ activeDonationTab === 'monthly'
-                ? 'A recurring gift helps us plan sustainable support for families and communities.'
-                : '$100 could purchase 50 kg of chlorine to disinfect health facilities, schools or water points.'
-              }}
+          <div v-if="activeDonationTab === 'overview'" class="mt-8">
+            <p class="mx-auto max-w-sm text-lg leading-7 text-gray-950">
+              $70 could purchase 5 bags of 25 kg of rice to feed kids in local homes, schools or community.
             </p>
 
-            <!-- Donate Button -->
-            <Button variant="primary" size="lg" class="w-full mb-4" @click="goToDonatePage">
-              ❤️ DONATE NOW
+            <Button
+              variant="primary"
+              size="lg"
+              class="mx-auto mt-16 !rounded-none !bg-red-600 !px-10 !py-3 !text-2xl !font-bold hover:!bg-red-700"
+              @click="goToDonatePage"
+            >
+              Donate Now
             </Button>
+
+            <p class="mt-8 text-2xl leading-8 text-gray-950">
+              Donate via pay pal or Mobile Money
+            </p>
           </div>
 
-          <div v-else class="space-y-4">
+          <div v-else-if="activeDonationTab === 'visa-card'" class="mt-8">
+            <div class="mx-auto max-w-sm bg-white text-left">
+              <div class="grid grid-cols-3 gap-0">
+                <button
+                  type="button"
+                  @click="visaDonationType = 'one-time'"
+                  :class="[
+                    'min-h-12 border border-gray-200 px-2 text-xs font-extrabold uppercase transition-colors',
+                    visaDonationType === 'one-time'
+                      ? 'bg-red-600 text-white'
+                      : 'bg-white text-gray-700 hover:bg-gray-50'
+                  ]"
+                >
+                  One-Time
+                </button>
+                <button
+                  type="button"
+                  @click="visaDonationType = 'monthly'"
+                  :class="[
+                    'min-h-12 border border-gray-200 px-2 text-xs font-extrabold uppercase transition-colors',
+                    visaDonationType === 'monthly'
+                      ? 'bg-red-600 text-white'
+                      : 'bg-white text-gray-700 hover:bg-gray-50'
+                  ]"
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  @click="activeDonationTab = 'mobile-money'"
+                  class="min-h-12 border border-gray-200 bg-white px-2 text-xs font-extrabold uppercase text-gray-700 transition-colors hover:bg-gray-50"
+                >
+                  Mobile Money
+                </button>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <button
+                  v-for="amount in currentVisaAmounts"
+                  :key="amount"
+                  type="button"
+                  @click="selectedVisaAmount = amount"
+                  :class="[
+                    'border py-2 text-sm font-extrabold transition-colors',
+                    selectedVisaAmount === amount
+                      ? 'border-red-600 bg-red-600 text-white'
+                      : 'border-gray-300 bg-white text-gray-700 hover:border-red-500'
+                  ]"
+                >
+                  ${{ amount }}
+                </button>
+              </div>
+
+              <div class="mt-3 flex items-center gap-2">
+                <span class="text-lg font-bold text-gray-900">$</span>
+                <input
+                  v-model.number="visaCustomAmount"
+                  type="number"
+                  min="0"
+                  class="min-w-0 flex-1 border border-gray-300 px-3 py-2 text-sm focus:border-red-600 focus:outline-none"
+                  placeholder="0"
+                  @focus="selectedVisaAmount = null"
+                />
+              </div>
+
+              <p class="mt-4 text-center text-sm leading-5 text-gray-600">
+                {{ visaDonationType === 'monthly'
+                  ? 'A monthly gift helps us keep food, school, and health support available for families.'
+                  : '$100 could purchase 50 kg of chlorine to disinfect health facilities, schools or water points.'
+                }}
+              </p>
+
+              <Button
+                variant="primary"
+                size="lg"
+                class="mt-6 w-full !rounded-md !bg-red-600 !py-3 !font-extrabold hover:!bg-red-700"
+                @click="goToDonatePage"
+              >
+                Donate Now
+              </Button>
+
+              <div class="mt-5 flex items-center justify-center gap-4 text-[11px] text-gray-500">
+                <span>PayPal</span>
+                <span>Apple Pay</span>
+                <span>Google Pay</span>
+              </div>
+              <p class="mt-2 text-center text-[11px] text-gray-500">
+                Your donation is processed securely
+              </p>
+            </div>
+          </div>
+
+          <div v-else class="mt-8 space-y-4 text-left">
+            <p class="text-center text-base leading-6 text-gray-950">
+              Give securely from your Orange Money or MTN Mobile Money account.
+            </p>
+
             <div class="grid grid-cols-2 gap-3">
               <button
+                type="button"
                 @click="mmSelectedNetwork = 'orange'"
                 :class="[
-                  'p-4 rounded-lg border-2 text-center transition-all',
+                  'border px-3 py-4 text-center transition-all',
                   mmSelectedNetwork === 'orange'
                     ? 'border-orange-500 bg-orange-50 shadow-sm'
                     : 'border-gray-300 bg-white hover:border-orange-500'
                 ]"
               >
-                <div class="text-2xl mb-2">📱</div>
-                <div class="font-semibold text-text">Orange Money</div>
+                <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-orange-100 text-xs font-bold text-orange-700">
+                  OM
+                </span>
+                <span class="block text-sm font-semibold text-text">Orange Money</span>
               </button>
               <button
+                type="button"
                 @click="mmSelectedNetwork = 'mtn'"
                 :class="[
-                  'p-4 rounded-lg border-2 text-center transition-all',
+                  'border px-3 py-4 text-center transition-all',
                   mmSelectedNetwork === 'mtn'
                     ? 'border-yellow-500 bg-yellow-50 shadow-sm'
                     : 'border-gray-300 bg-white hover:border-yellow-500'
                 ]"
               >
-                <div class="text-2xl mb-2">📱</div>
-                <div class="font-semibold text-text">MTN Mobile Money</div>
+                <span class="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded bg-yellow-100 text-xs font-bold text-yellow-700">
+                  MTN
+                </span>
+                <span class="block text-sm font-semibold text-text">MTN Mobile Money</span>
               </button>
             </div>
 
-            <div class="space-y-3">
-              <div>
-                <label class="block text-sm font-semibold text-text mb-2">Phone Number</label>
-                <input
-                  v-model="mmPhoneNumber"
-                  type="tel"
-                  placeholder="+231 77X XXX XXX"
-                  class="w-full border-2 border-gray-300 px-3 py-2 rounded focus:outline-none focus:border-primary"
-                />
-                <p v-if="mmPhoneError" class="text-xs text-red-600 mt-1">{{ mmPhoneError }}</p>
-              </div>
-
-              <div>
-                <label class="block text-sm font-semibold text-text mb-2">Amount</label>
-                <div class="flex gap-2">
-                  <input
-                    v-model.number="mmAmount"
-                    type="number"
-                    min="1"
-                    class="flex-1 border-2 border-gray-300 px-3 py-2 rounded focus:outline-none focus:border-primary"
-                    placeholder="Amount"
-                  />
-                  <select v-model="mmCurrency" class="border-2 border-gray-300 px-3 py-2 rounded focus:outline-none focus:border-primary">
-                    <option value="USD">USD</option>
-                    <option value="LRD">LRD</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-sm font-semibold text-text mb-2">Your Name (Optional)</label>
-                <input
-                  v-model="mmDonorName"
-                  type="text"
-                  placeholder="Your name"
-                  class="w-full border-2 border-gray-300 px-3 py-2 rounded focus:outline-none focus:border-primary"
-                />
-              </div>
-
-              <Button variant="primary" size="lg" class="w-full" @click="handleMobileMoneyDonation">
-                ❤️ DONATE NOW
-              </Button>
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-text">Phone Number</label>
+              <input
+                v-model="mmPhoneNumber"
+                type="tel"
+                placeholder="+231 77X XXX XXX"
+                class="w-full border border-gray-300 px-3 py-2 focus:border-primary focus:outline-none"
+              />
+              <p v-if="mmPhoneError" class="mt-1 text-xs text-red-600">{{ mmPhoneError }}</p>
             </div>
-          </div>
 
-          <!-- Payment Methods -->
-          <div class="flex items-center justify-center gap-4 text-xs text-gray-600 mt-6">
-            <span>💳</span>
-            <span>PayPal</span>
-            <span>Apple Pay</span>
-            <span>Google Pay</span>
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-text">Amount</label>
+              <div class="flex gap-2">
+                <input
+                  v-model.number="mmAmount"
+                  type="number"
+                  min="1"
+                  class="min-w-0 flex-1 border border-gray-300 px-3 py-2 focus:border-primary focus:outline-none"
+                  placeholder="Amount"
+                />
+                <select v-model="mmCurrency" class="border border-gray-300 px-2 py-2 focus:border-primary focus:outline-none">
+                  <option value="USD">USD</option>
+                  <option value="LRD">LRD</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-text">Your Name (Optional)</label>
+              <input
+                v-model="mmDonorName"
+                type="text"
+                placeholder="Your name"
+                class="w-full border border-gray-300 px-3 py-2 focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <Button
+              variant="primary"
+              size="lg"
+              class="w-full !rounded-none !bg-red-600 !py-3 !font-bold hover:!bg-red-700"
+              @click="handleMobileMoneyDonation"
+            >
+              Donate Now
+            </Button>
           </div>
-          <p class="text-xs text-center text-gray-600 mt-2">🔒 Your donation is processed securely</p>
         </div>
 
         <div v-if="showConfirmationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
@@ -298,14 +364,17 @@ defineProps({
   },
 })
 
-const activeDonationTab = ref('one-time')
-const selectedAmount = ref(100)
-const customAmount = ref(0)
-const oneTimeAmounts = [75, 100, 168, 550]
-const monthlyAmounts = [100, 250, 500, 1000]
-const currentDonationAmounts = computed(() => activeDonationTab.value === 'monthly' ? monthlyAmounts : oneTimeAmounts)
+const activeDonationTab = ref('overview')
+const visaDonationType = ref('one-time')
+const selectedVisaAmount = ref(100)
+const visaCustomAmount = ref(0)
+const oneTimeVisaAmounts = [75, 100, 168, 550]
+const monthlyVisaAmounts = [25, 50, 100, 250]
+const currentVisaAmounts = computed(() =>
+  visaDonationType.value === 'monthly' ? monthlyVisaAmounts : oneTimeVisaAmounts,
+)
 
-const mmSelectedNetwork = ref('')
+const mmSelectedNetwork = ref('orange')
 const mmPhoneNumber = ref('')
 const mmPhoneError = ref('')
 const mmAmount = ref(100)
@@ -403,7 +472,7 @@ const downloadReceipt = async () => {
 }
 
 const resetMobileMoneyForm = () => {
-  mmSelectedNetwork.value = ''
+  mmSelectedNetwork.value = 'orange'
   mmPhoneNumber.value = ''
   mmPhoneError.value = ''
   mmAmount.value = 100

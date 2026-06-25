@@ -5,32 +5,29 @@ export default {
     './src/**/*.{vue,js,ts,jsx,tsx}',
   ],
   theme: {
-    colors: {
-      transparent: 'transparent',
-      white: '#FFFFFF',
-      black: '#000000',
-      primary: '#D72638',
-      red: {
-        700: '#c9223a',
-        600: '#D72638',
-      },
-      secondary: '#0F4C81',
-      blue: {
-        900: '#0a3a5e',
-        700: '#0F4C81',
-      },
-      accent: '#F9A826',
-      amber: {
-        600: '#d97706',
-      },
-      background: '#FFFFFF',
-      text: '#333333',
-      gray: {
-        300: '#D1D5DB',
-        600: '#4B5563',
-      },
-    },
     extend: {
+      colors: {
+        primary: '#D72638',
+        red: {
+          700: '#c9223a',
+          600: '#D72638',
+        },
+        secondary: '#0F4C81',
+        blue: {
+          900: '#0a3a5e',
+          700: '#0F4C81',
+        },
+        accent: '#F9A826',
+        amber: {
+          600: '#d97706',
+        },
+        background: '#FFFFFF',
+        text: '#333333',
+        gray: {
+          300: '#D1D5DB',
+          600: '#4B5563',
+        },
+      },
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],

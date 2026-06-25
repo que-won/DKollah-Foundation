@@ -10,7 +10,7 @@
     />
 
     <!-- Mission Section -->
-    <section class="py-20 bg-white">
+    <section class="home-section home-section-light py-20">
       <div class="container-custom">
         <div class="text-center mb-16">
           <h2 class="section-title"><span class="text-[15px] bg-[#f3f4f6] border-gray-900 rounded-full px-4 py-2">DKollah Foundation for Hope & Development</span> <br> For Everyone</h2>
@@ -84,9 +84,8 @@
         </div>
       </div>
     </section>
-<hr class="border-blue-900 my-12" />
     <!-- Our Impact Section -->
-   <section class="py-24 bg-white mb-0 pb-0">
+   <section class="home-section home-section-bluewash py-24 mb-0 pb-0">
   <div class="container-custom">
 
     <!-- Split Screen -->
@@ -144,7 +143,9 @@
 </section>
 
 <!-- Statistics - Full Width -->
-<section class="bg-[#34c0f7] overflow-hidden mt-0 pt-0">
+<section class="relative bg-[#34c0f7] overflow-hidden mt-0 pt-0">
+  <div class="absolute inset-x-0 top-0 h-2 bg-blue-900"></div>
+  <div class="absolute inset-x-0 bottom-0 h-2 bg-red-600"></div>
   <div class="grid grid-cols-2 lg:grid-cols-4">
 
     <!-- Stat 1 -->
@@ -287,7 +288,7 @@
 </section>
 
     <!-- Get Involved Section -->
-    <section class="py-20 bg-gray-50">
+    <section class="home-section home-section-cyanwash py-20">
       <div class="container-custom">
         <div class="mb-16">
           <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 uppercase tracking-wider">Get Involved</h2>
@@ -362,9 +363,9 @@
     </section>
 
     <!-- How We Empower Section -->
-    <section class="py-20 bg-white">
+    <section class="home-section home-section-white py-20">
       <div class="container-custom">
-        <h2 class="text-2xl md:text-2xl font-extrabold text-blue-900 uppercase tracking-wider mb-16">How We Empower The Communities</h2>
+        <h2 class="text-2xl md:text-2xl font-extrabold text-gray-950 uppercase tracking-wider mb-8">How We Empower The Communities</h2>
         
         <div class="grid lg:grid-cols-2 gap-0 items-stretch">
           <!-- Image -->
@@ -372,21 +373,21 @@
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Education Program"
-              class="w-full h-100 object-cover mr-0 pr-0"
+              class="h-full min-h-[360px] w-full object-cover"
             />
           </div>
 
           <!-- Tabs and Content -->
-          <div class="bg-[#34c0f7] m-0 p-0 flex flex-col justify-center">
+          <div class="m-0 flex min-h-[360px] flex-col bg-[#12aee3] p-0">
             <!-- Tab Navigation -->
-            <div class="flex flex-wrap gap-0 pr-4 mt-0 pt-0 border-b-2 border-blue-900">
+            <div class="grid grid-cols-4 gap-0 border-b border-white/40">
               <button
                 @click="activeTab = 'education'"
                 :class="[
-                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
+                  'min-h-12 border-r border-gray-300 px-2 text-center text-sm font-extrabold uppercase transition-all md:text-base',
                   activeTab === 'education'
-                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
-                    : 'bg-white text-gray-900 border-r border-blue-900 hover:bg-gray-50'
+                    ? 'bg-[#12aee3] text-white'
+                    : 'bg-white text-gray-950 hover:bg-gray-50'
                 ]"
               >
                 Education
@@ -394,10 +395,10 @@
               <button
                 @click="activeTab = 'health'"
                 :class="[
-                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
+                  'min-h-12 border-r border-gray-300 px-2 text-center text-sm font-extrabold uppercase transition-all md:text-base',
                   activeTab === 'health'
-                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
-                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
+                    ? 'bg-[#12aee3] text-white'
+                    : 'bg-white text-gray-950 hover:bg-gray-50'
                 ]"
               >
                 Health
@@ -405,10 +406,10 @@
               <button
                 @click="activeTab = 'protection'"
                 :class="[
-                  'px-6 py-6 pr-14 text-center font-bold uppercase text-sm transition-all',
+                  'min-h-12 border-r border-gray-300 px-2 text-center text-sm font-extrabold uppercase transition-all md:text-base',
                   activeTab === 'protection'
-                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
-                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
+                    ? 'bg-[#12aee3] text-white'
+                    : 'bg-white text-gray-950 hover:bg-gray-50'
                 ]"
               >
                 Protection
@@ -416,10 +417,10 @@
               <button
                 @click="activeTab = 'job'"
                 :class="[
-                  'px-6 py-6 pr-16 text-center font-bold uppercase text-sm transition-all',
+                  'min-h-12 px-2 text-center text-sm font-extrabold uppercase transition-all md:text-base',
                   activeTab === 'job'
-                    ? 'bg-white text-[#34c0f7] border-b-4 border-blue-900'
-                    : 'bg-white text-blue-900 border-r border-blue-900 hover:bg-gray-50'
+                    ? 'bg-[#12aee3] text-white'
+                    : 'bg-white text-gray-950 hover:bg-gray-50'
                 ]"
               >
                 Job
@@ -427,47 +428,47 @@
             </div>
 
             <!-- Tab Content -->
-            <div class="bg-[#34c0f7] text-blue-700 p-8 min-h-64 flex flex-col justify-center">
+            <div class="flex flex-1 flex-col justify-center bg-[#12aee3] p-8 text-white">
               <!-- Education Tab -->
               <div v-show="activeTab === 'education'">
-                <h3 class="text-3xl font-bold mb-6 uppercase">Education</h3>
-                <p class="text-lg leading-relaxed mb-6">
+                <h3 class="mb-10 text-2xl font-extrabold uppercase">Education</h3>
+                <p class="mb-10 text-base leading-7 md:text-lg">
                   We provide scholarships and literacy programs that give children, youth and women the chance to learn, grow, and lead.
                 </p>
-                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
                   LEARN MORE <span>&gt;</span>
                 </a>
               </div>
 
               <!-- Health Tab -->
               <div v-show="activeTab === 'health'">
-                <h3 class="text-3xl font-bold mb-6 uppercase">Health</h3>
-                <p class="text-lg leading-relaxed mb-6">
+                <h3 class="mb-10 text-2xl font-extrabold uppercase">Health</h3>
+                <p class="mb-10 text-base leading-7 md:text-lg">
                   We bring comprehensive healthcare services to underserved communities, including preventive care, medical treatment, and health education programs.
                 </p>
-                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
                   LEARN MORE <span>&gt;</span>
                 </a>
               </div>
 
               <!-- Protection Tab -->
               <div v-show="activeTab === 'protection'">
-                <h3 class="text-3xl font-bold mb-6 uppercase">Protection</h3>
-                <p class="text-lg leading-relaxed mb-6">
+                <h3 class="mb-10 text-2xl font-extrabold uppercase">Protection</h3>
+                <p class="mb-10 text-base leading-7 md:text-lg">
                   We protect vulnerable populations including women, children, and minorities through advocacy, legal support, and community awareness initiatives.
                 </p>
-                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
                   LEARN MORE <span>&gt;</span>
                 </a>
               </div>
 
               <!-- Job Tab -->
               <div v-show="activeTab === 'job'">
-                <h3 class="text-3xl font-bold mb-6 uppercase">Job</h3>
-                <p class="text-lg leading-relaxed mb-6">
+                <h3 class="mb-10 text-2xl font-extrabold uppercase">Job</h3>
+                <p class="mb-10 text-base leading-7 md:text-lg">
                   We create employment opportunities through vocational training, entrepreneurship programs, and job placement assistance for youth and marginalized groups.
                 </p>
-                <a href="#" class="text-white font-bold hover:underline flex items-center gap-2">
+                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
                   LEARN MORE <span>&gt;</span>
                 </a>
               </div>
@@ -477,59 +478,67 @@
       </div>
     </section>
     
-    <section class="py-20 bg-gray">
+    <!-- Testimony -->
+    <section class="home-section home-section-soft py-20">
       <div class="container-custom">
         <div class="text-center mb-16">
-          <h2 class="section-title">Success Stories</h2>
+          <h2 class="section-title">Testimony</h2>
           <p class="section-subtitle">Real stories from real people whose lives have been transformed.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="card p-8">
-            <div class="flex items-center space-x-4 mb-4">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop"
-                alt="Testimonial"
-                class="w-16 h-16 rounded-full object-cover"
-              />
-              <div>
-                <h4 class="font-poppins font-bold text-text">Amina Hassan</h4>
-                <p class="text-sm text-gray-600">Education Beneficiary</p>
+        <div
+          class="mx-auto max-w-4xl overflow-hidden"
+          @touchstart="handleTestimonyTouchStart"
+          @touchend="handleTestimonyTouchEnd"
+        >
+          <div
+            class="flex transition-transform duration-700 ease-in-out"
+            :style="{ transform: `translateX(-${activeTestimonial * 100}%)` }"
+          >
+            <article
+              v-for="testimonial in testimonials"
+              :key="testimonial.name"
+              class="w-full flex-shrink-0 px-2"
+            >
+              <div class="card p-8 md:p-10">
+                <div class="mb-6 flex items-center space-x-4">
+                  <img
+                    :src="testimonial.image"
+                    :alt="testimonial.name"
+                    class="h-16 w-16 rounded-full object-cover"
+                  />
+                  <div>
+                    <h4 class="font-poppins font-bold text-text">{{ testimonial.name }}</h4>
+                    <p class="text-sm text-gray-600">{{ testimonial.role }}</p>
+                  </div>
+                </div>
+                <p class="text-lg leading-8 text-gray-600">
+                  "{{ testimonial.quote }}"
+                </p>
+                <div class="mt-5 flex text-yellow-400">
+                  <span v-for="i in 5" :key="i">&#9733;</span>
+                </div>
               </div>
-            </div>
-            <p class="text-gray-600 mb-4">
-              "Thanks to DKollah's scholarship program, I was able to complete my secondary education and now I'm studying engineering at university. This opportunity changed my life."
-            </p>
-            <div class="flex text-yellow-400">
-              <span v-for="i in 5" :key="i">★</span>
-            </div>
+            </article>
           </div>
+        </div>
 
-          <div class="card p-8">
-            <div class="flex items-center space-x-4 mb-4">
-              <img
-                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop"
-                alt="Testimonial"
-                class="w-16 h-16 rounded-full object-cover"
-              />
-              <div>
-                <h4 class="font-poppins font-bold text-text">Ibrahim Mohammed</h4>
-                <p class="text-sm text-gray-600">Healthcare Program Beneficiary</p>
-              </div>
-            </div>
-            <p class="text-gray-600 mb-4">
-              "The mobile health clinic that visited our community detected my diabetes early. The free treatment and guidance have been lifesaving. Thank you DKollah."
-            </p>
-            <div class="flex text-yellow-400">
-              <span v-for="i in 5" :key="i">★</span>
-            </div>
-          </div>
+        <div class="mt-8 flex justify-center gap-3">
+          <button
+            v-for="(_, index) in testimonials"
+            :key="index"
+            type="button"
+            class="h-3 w-3 rounded-full transition-colors"
+            :class="activeTestimonial === index ? 'bg-blue-900' : 'bg-gray-300 hover:bg-gray-400'"
+            :aria-label="`Show testimony ${index + 1}`"
+            @click="goToTestimonial(index)"
+          ></button>
         </div>
       </div>
     </section>
 
     <!-- Latest News -->
-    <section class="py-20 bg-white">
+    <section class="home-section home-section-light py-20">
       <div class="container-custom">
         <div class="text-center mb-16">
           <h2 class="section-title">Latest News</h2>
@@ -567,7 +576,7 @@
     </section>
 
     <!-- Partners -->
-    <section class="py-20 bg-gray">
+    <section class="py-20 bg-gray-50">
       <div class="container-custom">
         <h2 class="section-title text-center mb-16">Our Partners</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
@@ -579,7 +588,7 @@
     </section>
 
     <!-- Newsletter -->
-    <section class="py-20 bg-white">
+    <section class="home-section home-section-white py-20">
       <div class="container-custom max-w-2xl">
         <div class="text-center mb-8">
           <h2 class="section-title">Stay Updated</h2>
@@ -601,60 +610,222 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
-import { onMounted, ref, watch } from 'vue'
-import { useCounterAnimation } from '@/composables/useAnimation'
+import { onMounted, onUnmounted, ref } from 'vue'
 import Hero from '@/components/sections/Hero.vue'
-import Statistics from '@/components/sections/Statistics.vue'
 import CTASection from '@/components/sections/CTASection.vue'
-import ProgramCard from '@/components/cards/ProgramCard.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
 
-const statsSection = ref(null)
 const flipped = ref([false, false, false, false])
 const activeTab = ref('education')
+const activeTestimonial = ref(0)
+const testimonyTouchStartX = ref(0)
+let testimonyTimer = null
+
+const testimonials = [
+  {
+    name: 'Amina Hassan',
+    role: 'Education Beneficiary',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop',
+    quote:
+      "Thanks to DKollah's scholarship program, I was able to complete my secondary education and now I'm studying engineering at university. This opportunity changed my life.",
+  },
+  {
+    name: 'Ibrahim Mohammed',
+    role: 'Healthcare Program Beneficiary',
+    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop',
+    quote:
+      'The mobile health clinic that visited our community detected my diabetes early. The free treatment and guidance have been lifesaving. Thank you DKollah.',
+  },
+  {
+    name: 'Musu Kamara',
+    role: 'Women Empowerment Participant',
+    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop',
+    quote:
+      'The skills training helped me start a small business and support my children with more confidence. I now feel hopeful about what comes next.',
+  },
+]
 
 const toggleFlip = (index) => {
   flipped.value[index] = !flipped.value[index]
 }
 
+const nextTestimonial = () => {
+  activeTestimonial.value = (activeTestimonial.value + 1) % testimonials.length
+}
+
+const previousTestimonial = () => {
+  activeTestimonial.value =
+    (activeTestimonial.value - 1 + testimonials.length) % testimonials.length
+}
+
+const restartTestimonyTimer = () => {
+  if (testimonyTimer) clearInterval(testimonyTimer)
+  testimonyTimer = setInterval(nextTestimonial, 5000)
+}
+
+const goToTestimonial = (index) => {
+  activeTestimonial.value = index
+  restartTestimonyTimer()
+}
+
+const handleTestimonyTouchStart = (event) => {
+  testimonyTouchStartX.value = event.changedTouches[0].clientX
+}
+
+const handleTestimonyTouchEnd = (event) => {
+  const distance = event.changedTouches[0].clientX - testimonyTouchStartX.value
+
+  if (Math.abs(distance) < 40) return
+  if (distance < 0) nextTestimonial()
+  else previousTestimonial()
+
+  restartTestimonyTimer()
+}
+
 onMounted(() => {
-  if (!statsSection.value) return
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounters()
-          observer.unobserve(entry.target)
-        }
-      })
-    },
-    { threshold: 0.2 },
-  )
-
-  observer.observe(statsSection.value)
+  restartTestimonyTimer()
 })
 
-const animateCounters = () => {
-  const counters = document.querySelectorAll('[data-counter]')
-
-  counters.forEach((counter) => {
-    const target = counter.getAttribute('data-counter')
-    const { currentValue, startCount } = useCounterAnimation(target, 2500)
-
-    const unwatch = watch(currentValue, (newVal) => {
-      // Get the original text to extract the suffix (like +, k, M)
-      const originalText = counter.textContent
-      const suffix = originalText.replace(/\d/g, '')
-      counter.textContent = newVal + suffix
-    })
-
-    startCount()
-
-    setTimeout(() => {
-      unwatch()
-    }, 2500)
-  })
-}
+onUnmounted(() => {
+  if (testimonyTimer) clearInterval(testimonyTimer)
+})
 </script>
+
+<style scoped>
+.home-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-section > .container-custom {
+  position: relative;
+  z-index: 1;
+}
+
+.home-section::before,
+.home-section::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-section-light {
+  background:
+    linear-gradient(135deg, rgba(52, 192, 247, 0.13), transparent 34%),
+    linear-gradient(315deg, rgba(10, 58, 94, 0.08), transparent 30%),
+    #ffffff;
+}
+
+.home-section-light::before {
+  top: 0;
+  left: 0;
+  width: min(42vw, 520px);
+  height: 8px;
+  background: #34c0f7;
+}
+
+.home-section-light::after {
+  right: -90px;
+  bottom: -120px;
+  width: 280px;
+  height: 280px;
+  border: 28px solid rgba(215, 38, 56, 0.08);
+  border-radius: 50%;
+}
+
+.home-section-bluewash {
+  background:
+    linear-gradient(165deg, rgba(10, 58, 94, 0.08), rgba(52, 192, 247, 0.08) 48%, #ffffff 49%),
+    #f7fcff;
+}
+
+.home-section-bluewash::before {
+  top: -70px;
+  right: -120px;
+  width: 420px;
+  height: 220px;
+  background: rgba(52, 192, 247, 0.18);
+  transform: rotate(-10deg);
+}
+
+.home-section-bluewash::after {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #0a3a5e, #34c0f7, #d72638);
+}
+
+.home-section-soft {
+  background:
+    linear-gradient(180deg, #f5fbff, #ffffff),
+    #f5fbff;
+}
+
+.home-section-soft::before {
+  top: 48px;
+  right: 6%;
+  width: 92px;
+  height: 92px;
+  border-top: 14px solid rgba(52, 192, 247, 0.22);
+  border-right: 14px solid rgba(10, 58, 94, 0.16);
+}
+
+.home-section-soft::after {
+  left: -18%;
+  bottom: -120px;
+  width: 44%;
+  height: 190px;
+  background: rgba(52, 192, 247, 0.14);
+  transform: skewY(-6deg);
+}
+
+.home-section-white {
+  background:
+    linear-gradient(120deg, transparent 0 62%, rgba(52, 192, 247, 0.1) 62% 100%),
+    #ffffff;
+}
+
+.home-section-white::before {
+  top: 0;
+  right: 0;
+  width: min(34vw, 430px);
+  height: 7px;
+  background: #0a3a5e;
+}
+
+.home-section-white::after {
+  left: 7%;
+  bottom: 34px;
+  width: 72px;
+  height: 72px;
+  background: rgba(215, 38, 56, 0.09);
+  transform: rotate(45deg);
+}
+
+.home-section-cyanwash {
+  background:
+    linear-gradient(145deg, rgba(52, 192, 247, 0.18), rgba(255, 255, 255, 0.92) 54%),
+    #f3fbff;
+}
+
+.home-section-cyanwash::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #34c0f7, #0a3a5e);
+}
+
+.home-section-cyanwash::after {
+  right: -80px;
+  top: 90px;
+  width: 190px;
+  height: 190px;
+  border: 22px solid rgba(10, 58, 94, 0.08);
+  transform: rotate(18deg);
+}
+</style>

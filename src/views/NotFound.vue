@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray to-white">
+    <section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-white">
       <div class="container-custom text-center">
         <div class="mb-8">
           <h1 class="font-poppins text-6xl md:text-7xl font-bold text-primary mb-4">404</h1>
@@ -69,9 +69,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 
-const router = useRouter()
 const searchQuery = ref('')
 
 const handleSearch = () => {

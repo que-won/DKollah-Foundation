@@ -73,7 +73,7 @@
 import { ref } from 'vue'
 import { uploadImage, validateImage } from '@/services/cloudinary'
 
-defineProps({
+const props = defineProps({
   folder: {
     type: String,
     default: 'dkollah-foundation',

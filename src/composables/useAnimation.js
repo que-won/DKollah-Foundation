@@ -1,7 +1,6 @@
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted } from 'vue'
 
 export function useIntersectionObserver(threshold = 0.1) {
-  const elements = ref([])
   const isVisible = ref({})
 
   onMounted(() => {
@@ -56,8 +55,6 @@ export function useCounterAnimation(targetNumber, duration = 2000) {
     if (isNaN(cleanNumber)) return
 
     const startTime = Date.now()
-    const increment = cleanNumber / (duration / 16) // 60fps
-
     const animate = () => {
       const elapsed = Date.now() - startTime
       const progress = Math.min(elapsed / duration, 1)
