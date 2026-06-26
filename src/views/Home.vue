@@ -10,69 +10,69 @@
       <div class="container-custom">
         <div class="text-center mb-16">
           <h2 class="section-title"><span
-              class="text-[15px] bg-[#f3f4f6] border-gray-900 rounded-full px-4 py-2">DKollah Foundation for Hope &
+              class="text-[15px] bg-[#f3f4f6] border-[#34c0f7] rounded-full px-4 py-2">DKollah Foundation for Hope &
               Development</span> <br> For Everyone</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <!-- Education Program Card -->
-          <div class="border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Education Program" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-semibold">Education Program</span>
+                <span class="font-bold text-blue-900">Education Program</span>
               </p>
-              <h3 class="text-xl font-bold mb-3">Many children in Liberia still lack access to quality education due to
+              <h3 class="text-xl font-simibold mb-3">Many children in Liberia still lack access to quality education due to
                 poverty...</h3>
-              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
             </div>
           </div>
 
           <!-- Community & Health Support Card -->
-          <div class="border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
               alt="Community & Health Support" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-semibold">Community & Health Support</span>
+                <span class="font-bold text-blue-900">Community & Health Support</span>
 
               </p>
-              <h3 class="text-xl font-bold mb-3">Communities face rising health challenges from poor sanitation, limited
+              <h3 class="text-xl font-simibold mb-3">Communities face rising health challenges from poor sanitation, limited
                 medical...</h3>
-              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
             </div>
           </div>
 
           <!-- Youth Empowerment Card -->
-          <div class="border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
               alt="Youth Empowerment" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-semibold">Youth Empowerment</span>
+                <span class="font-bold text-blue-900">Youth Empowerment</span>
               </p>
-              <h3 class="text-xl font-bold mb-3">Unemployment and lack of vocational opportunities leave many young
+              <h3 class="text-xl font-simibold mb-3">Unemployment and lack of vocational opportunities leave many young
                 people without...</h3>
-              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
             </div>
           </div>
 
           <!-- Women & Children Empowerment Card -->
-          <div class="border-2 border-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
               alt="Women & Children Empowerment" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-semibold">Women & Children Empowerment</span>
+                <span class="font-bold text-blue-900">Women & Children Empowerment</span>
               </p>
-              <h3 class="text-xl font-bold mb-3">Women and children remain vulnerable to inequality, limited economic
+              <h3 class="text-xl font-simibold mb-3">Women and children remain vulnerable to inequality, limited economic
                 opportunities...</h3>
-              <a href="#" class="text-gray-900 font-semibold underline hover:no-underline">Read More</a>
+              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
             </div>
           </div>
         </div>
@@ -494,15 +494,15 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <NewsCard image="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=400&h=300&fit=crop"
-            title="Community Health Fair Reaches 2,000 People"
+          <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/download_xqrtge.png"
+            title="Community Development far reaches."
             excerpt="Our latest health initiative brought essential medical services to underserved communities."
             category="Health" date="Jan 15, 2024" />
-          <NewsCard image="https://images.unsplash.com/photo-1427504494785-cdcdfe45671?w=400&h=300&fit=crop"
+          <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-woman-recording-herself_xryr9v.jpg"
             title="Scholarship Recipients Announced"
             excerpt="We're thrilled to announce our 2024 scholarship recipients from across the region."
             category="Education" date="Jan 10, 2024" />
-          <NewsCard image="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
+          <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Scholarship_l2iwn1.png"
             title="Women's Entrepreneurship Program Graduates"
             excerpt="50 women successfully completed our skills training and received startup funding."
             category="Empowerment" date="Jan 5, 2024" />
@@ -541,7 +541,8 @@
     <!-- CTA -->
     <CTASection title="Make a Difference Today"
       subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
-      primaryCTA="Donate Now" secondaryCTA="Learn More" />
+      primaryCTA="Donate Now" secondaryCTA="Learn More"
+      backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg" />
   </div>
 </template>
 

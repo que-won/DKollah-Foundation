@@ -27,6 +27,7 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #0F4C81;
+background-color: rgb(13, 46, 90);
 }
 
 /* Global animations */
