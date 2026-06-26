@@ -10,6 +10,7 @@ html {
   scroll-behavior: smooth;
 }
 
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -20,7 +21,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D72638;
+  background: #34c0f7;
   border-radius: 5px;
 }
 
@@ -35,15 +36,15 @@ html {
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:bg-red-700 focus:ring-primary;
+    @apply bg-blue-900 text-white hover:bg-blue-700 focus:ring-primary;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-white hover:bg-blue-900 focus:ring-secondary;
+    @apply bg-[#0F4C81] text-white hover:bg-blue-900 focus:ring-secondary;
   }
 
   .btn-accent {
-    @apply bg-accent text-text hover:bg-amber-600 focus:ring-accent;
+    @apply bg-[#F9A826] text-text hover:bg-amber-600 focus:ring-accent;
   }
 
   .btn-outline {

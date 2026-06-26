@@ -7,10 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#D72638',
+        primary: '#34c0f7',
         red: {
-          700: '#c9223a',
-          600: '#D72638',
+          900: '#c9223a',
+          700: '#D72638',
         },
         secondary: '#0F4C81',
         blue: {

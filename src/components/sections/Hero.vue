@@ -27,6 +27,7 @@
         <!-- Spacing -->
         <div class="hidden md:block"></div>
 
+        
         <!-- Right Donation CTA Box -->
         <div
           v-if="showDonationBox"
@@ -71,7 +72,7 @@
             <Button
               variant="primary"
               size="lg"
-              class="mx-auto mt-16 !rounded-none !bg-red-600 !px-10 !py-3 !text-2xl !font-bold hover:!bg-red-700"
+              class="mx-auto mt-16 !rounded-none !bg-[#34c0f7] !px-10 !py-3 !text-2xl !font-bold hover:!bg-[#34c0f7]"
               @click="goToDonatePage"
             >
               Donate Now
