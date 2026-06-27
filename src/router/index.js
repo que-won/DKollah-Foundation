@@ -1,6 +1,87 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import History from '../views/History.vue'
+import Team from '../views/Team.vue'
+import BecomeMember from '../views/BecomeMember.vue'
+import BecomeVolunteer from '../views/BecomeVolunteer.vue'
+import OurWork from '../views/OurWork.vue'
+import GetInvolved from '../views/GetInvolved.vue'
+import News from '../views/News.vue'
+import Partner from '../views/Partner.vue'
+import Emergencies from '../views/Emergencies.vue'
+import Impact from '../views/Impact.vue'
+import Programs from '../views/Programs.vue'
 
 const routes = [
+  {
+    path: '/history',
+    name: 'History',
+    component: History,
+  },
+  {
+    path: '/team',
+    name: 'Team',
+    component: Team,
+  },
+  {
+    path: '/become-a-member',
+    name: 'BecomeMember',
+    component: BecomeMember,
+  },
+  {
+    path: '/become-a-volunteer',
+    name: 'BecomeVolunteer',
+    component: BecomeVolunteer,
+  },
+  {
+    path: '/projects',
+    name: 'Projects',
+    component: OurWork,
+  },
+  {
+    path: '/campaign-with-us',
+    name: 'CampaignWithUs',
+    component: GetInvolved,
+  },
+  {
+    path: '/updates',
+    name: 'Updates',
+    component: News,
+  },
+  {
+    path: '/testimonials',
+    name: 'Testimonials',
+    component: News,
+  },
+  {
+    path: '/research',
+    name: 'Research',
+    component: News,
+  },
+  {
+    path: '/partner',
+    name: 'Partner',
+    component: Partner,
+  },
+  {
+    path: '/emergencies',
+    name: 'Emergencies',
+    component: Emergencies,
+  },
+  {
+    path: '/impact',
+    name: 'Impact',
+    component: Impact,
+  },
+  {
+    path: '/programs',
+    name: 'Programs',
+    component: Programs,
+  },
+  {
+    path: '/emergencies',
+    name: 'emergencies',
+    component: () => import('../views/Emergencies.vue'),
+  },
   {
     path: '/',
     name: 'Home',

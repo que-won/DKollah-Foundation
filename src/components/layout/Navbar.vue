@@ -1,128 +1,458 @@
 <template>
-  <nav class="z-50 shadow-lg m-0 p-0">
-    <!-- Top Section - Blue Header -->
-    <div class="bg-blue-900 m-0 p-0">
-      <div class="flex items-center justify-between h-24 py-3 px-6">
-        <!-- Logo and Title -->
-        <RouterLink to="/" class="flex items-center space-x-3">
-          <img src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg" alt="DKollah Foundation Logo" class="h-16 w-auto" />
-          <span class="font-poppins font-bold text-white text-xl hidden sm:inline">DKollah Foundation for Hope & Development</span>
-        </RouterLink>
+  <header class="site-navbar">
+    <div class="site-navbar__top">
+      <RouterLink to="/" class="site-navbar__brand" aria-label="DKollah Foundation home">
+        <span class="site-navbar__brand-mark" aria-hidden="true">
+          <img
+            src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg"
+            alt=""
+          />
+        </span>
+        <span class="site-navbar__brand-name">DKollah Foundation for Hope & Development</span>
+      </RouterLink>
 
-        <!-- News & Donate Button -->
-        <div class="flex items-center space-x-3">
-          <RouterLink
-            to="/news"
-            class="hidden sm:inline-block text-black font-bold px-6 py-2 bg-white rounded hover:bg-gray-100 transition-colors"
-          >
-            News
-          </RouterLink>
-          <RouterLink
-            to="/donate"
-            class="hidden sm:inline-block text-white font-bold px-6 py-2 bg-red-600 rounded hover:bg-red-700 transition-colors"
-          >
-            Donate
-          </RouterLink>
+      <RouterLink to="/donate" class="site-navbar__donate">
+        Donate
+      </RouterLink>
+    </div>
+
+    <nav class="site-navbar__bar" aria-label="Main navigation">
+      <RouterLink to="/search" class="site-navbar__search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2.5" />
+          <path d="M15.2 15.2 21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </RouterLink>
+
+      <button
+        type="button"
+        class="site-navbar__mobile-toggle"
+        :aria-expanded="mobileOpen"
+        aria-controls="main-navigation-menu"
+        @click="mobileOpen = !mobileOpen"
+      >
+        Menu
+      </button>
+
+      <ul
+        id="main-navigation-menu"
+        class="site-navbar__sections"
+        :class="{ 'is-open': mobileOpen }"
+      >
+        <li
+          v-for="section in navSections"
+          :key="section.id"
+          class="site-navbar__section"
+          @mouseenter="openDropdown = section.id"
+          @mouseleave="closeDropdown"
+        >
           <button
-            @click="isMenuOpen = !isMenuOpen"
-            class="md:hidden p-2 text-white hover:bg-blue-600 rounded-lg transition-colors"
-            aria-label="Toggle menu"
+            type="button"
+            class="site-navbar__section-button"
+            :class="{ 'is-active': openDropdown === section.id || isSectionActive(section) }"
+            :aria-expanded="openDropdown === section.id"
+            :aria-controls="`nav-dropdown-${section.id}`"
+            @click="toggleDropdown(section.id)"
           >
-            <svg
-              v-if="!isMenuOpen"
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg
-              v-else
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <span>{{ section.label }}</span>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                clip-rule="evenodd"
+              />
             </svg>
           </button>
-        </div>
-      </div>
-    </div>
 
-    <!-- Bottom Section - Same Blue Navigation Bar -->
-    <div class="bg-[#34c0f7] m-0 p-0">
-      <div class="flex items-center justify-between h-16 px-6">
-        <!-- Search Icon -->
-        <button class="text-white hover:text-gray-300 transition-colors p-2">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </button>
+          <div
+            v-show="openDropdown === section.id"
+            :id="`nav-dropdown-${section.id}`"
+            class="site-navbar__dropdown"
+            role="menu"
+            :aria-label="section.label"
+          >
+            <div v-if="currentPageFor(section)" class="site-navbar__current">
+              <span>Current page</span>
+              <strong>{{ currentPageFor(section)?.label }}</strong>
+            </div>
 
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-8">
-          <NavLink to="/about" label="WHO WE ARE" color="text-white" />
-          <NavLink to="/programs" label="WHAT WE DO" color="text-white" />
-          <NavLink to="/impact" label="STORIES" color="text-white" />
-          <NavLink to="/news" label="RESEARCH & REPORT" color="text-white" />
-          <NavLink to="/get-involved" label="TAKE ACTION" color="text-white" />
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <div class="md:hidden"></div>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <Transition name="slide">
-      <div v-if="isMenuOpen" class="md:hidden bg-blue-900 m-0 p-0">
-        <div class="px-6 pb-4">
-          <NavLink to="/about" label="WHO WE ARE" mobile color="text-white" @click="isMenuOpen = false" />
-          <NavLink to="/programs" label="WHAT WE DO" mobile color="text-white" @click="isMenuOpen = false" />
-          <NavLink to="/impact" label="STORIES" mobile color="text-white" @click="isMenuOpen = false" />
-          <NavLink to="/news" label="RESEARCH & REPORT" mobile color="text-white" @click="isMenuOpen = false" />
-          <NavLink to="/get-involved" label="TAKE ACTION" mobile color="text-white" @click="isMenuOpen = false" />
-          <div class="flex flex-col gap-2 mt-4">
             <RouterLink
-              to="/news"
-              class="block text-center text-black font-bold px-4 py-2 bg-white rounded hover:bg-gray-100 transition-colors"
-              @click="isMenuOpen = false"
+              v-for="item in section.items"
+              :key="item.to"
+              :to="item.to"
+              class="site-navbar__dropdown-link"
+              :class="{ 'is-current': isCurrentPath(item.to) }"
+              role="menuitem"
+              @click="closeMobileNav"
             >
-              News
-            </RouterLink>
-            <RouterLink
-              to="/donate"
-              class="block text-center text-white font-bold px-4 py-2 bg-red-600 rounded hover:bg-red-700 transition-colors"
-              @click="isMenuOpen = false"
-            >
-              Donate
+              {{ item.label }}
             </RouterLink>
           </div>
-        </div>
-      </div>
-    </Transition>
-  </nav>
+        </li>
+      </ul>
+    </nav>
+  </header>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
-import NavLink from '@/components/navigation/NavLink.vue'
+import { RouterLink, useRoute } from 'vue-router'
 
-const isMenuOpen = ref(false)
+const route = useRoute()
+const openDropdown = ref(null)
+const mobileOpen = ref(false)
+
+const navSections = [
+  {
+    id: 'who-we-are',
+    label: 'WHO WE ARE',
+    items: [
+      { label: 'Who We Are', to: '/who-we-are' },
+      { label: 'About Us', to: '/about' },
+      { label: 'Our Team', to: '/team' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
+  {
+    id: 'what-we-do',
+    label: 'WHAT WE DO',
+    items: [
+      { label: 'What We Do', to: '/what-we-do' },
+      { label: 'Programs', to: '/programs' },
+      { label: 'Projects', to: '/projects' },
+      { label: 'Donation Safety', to: '/donate' },
+    ],
+  },
+  {
+    id: 'stories',
+    label: 'STORIES',
+    items: [
+      { label: 'Stories', to: '/stories' },
+      { label: 'Impact Stories', to: '/impact-stories' },
+      { label: 'News', to: '/news' },
+    ],
+  },
+  {
+    id: 'research-report',
+    label: 'RESEARCH & REPORT',
+    items: [
+      { label: 'Research & Report', to: '/research-report' },
+      { label: 'Reports', to: '/reports' },
+      { label: 'Research', to: '/research' },
+    ],
+  },
+  {
+    id: 'take-action',
+    label: 'TAKE ACTION',
+    items: [
+      { label: 'Take Action', to: '/take-action' },
+      { label: 'Donate', to: '/donate' },
+      { label: 'Volunteer', to: '/volunteer' },
+      { label: 'Partner With Us', to: '/partner' },
+    ],
+  },
+]
+
+const normalizePath = (path) => path.replace(/\/$/, '') || '/'
+
+const isCurrentPath = (path) => normalizePath(route.path) === normalizePath(path)
+
+const currentPageFor = (section) => section.items.find((item) => isCurrentPath(item.to))
+
+const isSectionActive = (section) => Boolean(currentPageFor(section))
+
+const toggleDropdown = (id) => {
+  openDropdown.value = openDropdown.value === id ? null : id
+}
+
+const closeDropdown = () => {
+  openDropdown.value = null
+}
+
+const closeMobileNav = () => {
+  closeDropdown()
+  mobileOpen.value = false
+}
 </script>
 
 <style scoped>
-.slide-enter-active,
-.slide-leave-active {
-  transition: max-height 0.3s ease, opacity 0.3s ease;
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0A3B5F;
+  box-shadow: 0 8px 28px rgba(12, 36, 48, 0.12);
 }
 
-.slide-enter-from,
-.slide-leave-to {
-  max-height: 0;
-  opacity: 0;
+.site-navbar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1280px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.site-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: #f6f6f7;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-navbar__brand-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.site-navbar__brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-navbar__brand-name {
+  overflow: hidden;
+  font-size: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-navbar__donate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 1.2rem;
+  border-radius: 6px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-navbar__bar {
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  padding: 0 2rem;
+  background: #32b9e8;
+}
+
+.site-navbar__search {
+  display: grid;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.site-navbar__search:hover,
+.site-navbar__mobile-toggle:hover,
+.site-navbar__section-button:hover,
+.site-navbar__section-button.is-active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.site-navbar__search svg {
+  width: 28px;
+  height: 28px;
+}
+
+.site-navbar__mobile-toggle {
+  display: none;
+  min-height: 44px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.site-navbar__sections {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex: 1;
+  gap: 0.2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.site-navbar__section {
+  position: relative;
+  display: flex;
+  margin: 0;
+}
+
+.site-navbar__section-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 66px;
+  padding: 0 1.1rem;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-navbar__section-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.site-navbar__dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 60;
+  display: grid;
+  width: 280px;
+  padding: 0.5rem;
+  border-radius: 0 0 8px 8px;
+  background: #ffffff;
+  box-shadow: 0 20px 36px rgba(15, 23, 42, 0.2);
+}
+
+.site-navbar__current {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 6px;
+  background: #e8f8fe;
+  color: #0f172a;
+}
+
+.site-navbar__current span {
+  color: #036486;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.site-navbar__current strong {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.site-navbar__dropdown-link {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 0.9rem;
+  border-radius: 6px;
+  color: #1e293b;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-navbar__dropdown-link:hover,
+.site-navbar__dropdown-link:focus-visible,
+.site-navbar__dropdown-link.is-current {
+  background: #0f172a;
+  color: #ffffff;
+  outline: none;
+}
+
+@media (max-width: 1024px) {
+  .site-navbar__top,
+  .site-navbar__bar {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .site-navbar__mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.9rem;
+  }
+
+  .site-navbar__sections {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 1rem 1rem;
+    background: #32b9e8;
+  }
+
+  .site-navbar__sections.is-open {
+    display: flex;
+  }
+
+  .site-navbar__section {
+    display: block;
+  }
+
+  .site-navbar__section-button {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 0;
+  }
+
+  .site-navbar__dropdown {
+    position: static;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-navbar__top {
+    min-height: 70px;
+  }
+
+  .site-navbar__brand-name {
+    font-size: 1rem;
+  }
+
+  .site-navbar__brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-navbar__donate {
+    min-height: 38px;
+    padding: 0 0.85rem;
+    font-size: 0.78rem;
+  }
 }
 </style>
