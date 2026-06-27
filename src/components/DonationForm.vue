@@ -249,7 +249,7 @@ function normalizeCustomAmount() {
 }
 
 .money-input:focus-within {
-  border-color: #e9492f;
+  border-color: #34c0f7;
 }
 
 .money-input span {
@@ -271,13 +271,13 @@ function normalizeCustomAmount() {
 .donation-submit {
   width: 100%;
   margin-top: 1rem;
-  background: #e9492f;
-  color: #ffffff;
+  background: #34c0f7;
+  color: #150101;
   text-transform: uppercase;
 }
 
 .donation-submit:hover {
-  background: #c93721;
+  background: #34c0f7;
 }
 
 .payment-row,
