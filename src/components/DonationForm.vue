@@ -218,8 +218,8 @@ function normalizeCustomAmount() {
 }
 
 .amount-grid button.is-active {
-  border-color: #e9492f;
-  background: #e9492f;
+  border-color: #0A3B5F;
+  background: #0A3B5F;
   color: #ffffff;
 }
 

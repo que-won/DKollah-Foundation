@@ -215,7 +215,7 @@ function normalizeCustomAmount() {
 
 .safe-donation__tabs button.is-active,
 .safe-donation__amounts button.is-active {
-  background: #e12a20;
+  background: #0A3B5F;
   color: #ffffff;
 }
 
@@ -225,7 +225,7 @@ function normalizeCustomAmount() {
   bottom: -7px;
   width: 0;
   height: 0;
-  border-top: 7px solid #e12a20;
+  border-top: 7px solid #0A3B5F;
   border-right: 7px solid transparent;
   border-left: 7px solid transparent;
   content: "";
@@ -235,7 +235,7 @@ function normalizeCustomAmount() {
 .safe-donation__impact {
   min-height: 24px;
   margin: 0 0 2.1rem;
-  color: #07111f;
+  color: #0A3B5F;
   font-size: 0.95rem;
   line-height: 1.45;
 }

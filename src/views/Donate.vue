@@ -3,7 +3,7 @@
     <section class="donate-hero" aria-labelledby="donate-title">
       <div class="donate-hero__media" aria-hidden="true">
         <img
-          src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80"
+          src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-community-working-together.jpg_brev0d.jpg"
           alt=""
         />
       </div>
@@ -11,7 +11,7 @@
       <div class="donate-hero__content">
         <div class="donate-copy">
           <p class="donate-eyebrow">Give today</p>
-          <h1 id="donate-title">Your donation can help children thrive</h1>
+          <h1 class=" donationTitle text-3xl font-bold text-blue-500">Your donation can help children thrive</h1>
           <p>
             Help the DKollah Foundation provide food, learning support, school
             supplies, and family care for children and communities who need it
@@ -131,7 +131,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   width: min(1180px, calc(100% - 2rem));
-  min-height: 760px;
+  min-height: 700px;
   margin: 0 auto;
   padding: 6rem 0 4rem;
 }
@@ -144,7 +144,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 .donate-eyebrow,
 .section-eyebrow {
   margin: 0 0 0.75rem;
-  color: #e9492f;
+  color: #043255;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0;
@@ -152,7 +152,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 }
 
 .donate-copy .donate-eyebrow {
-  color: #ffd45a;
+  color: #eeeded;
 }
 
 .donate-copy h1,
@@ -165,7 +165,8 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 
 .donate-copy h1 {
   max-width: 660px;
-  font-size: clamp(3rem, 8vw, 6.6rem);
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  color: #34c0f7;
 }
 
 .donate-copy p:last-child,
@@ -180,7 +181,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 }
 
 .donate-need__callout a:hover {
-  background: #c93721;
+  background: #043255;
 }
 
 .donate-need {
@@ -210,7 +211,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
   width: 48px;
   height: 4px;
   margin-bottom: 0.55rem;
-  background: #e5332a;
+  background: #34c0f7;
 }
 
 .donate-need h2 {
@@ -250,7 +251,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 }
 
 .donate-need__callout strong {
-  color: #e5332a;
+  color: #34c0f7;
 }
 
 .donate-need__callout a {
@@ -282,7 +283,7 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 }
 
 .donate-need__body .text-red {
-  color: #e5332a;
+  color: #34c0f7;
 }
 
 .donate-need__image {
