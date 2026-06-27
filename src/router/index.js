@@ -105,4 +105,22 @@ router.beforeEach((to, from, next) => {
   next()
 })
 
+router.addRoute({
+  path: '/partner',
+  name: 'partner',
+  component: () => import('../views/Partner.vue'),
+})
+
+router.addRoute({
+  path: '/our-work',
+  name: 'our-work',
+  component: () => import('../views/OurWork.vue'),
+})
+
+router.addRoute({
+  path: '/our-impact',
+  name: 'our-impact',
+  component: () => import('../views/OurImpact.vue'),
+})
+
 export default router

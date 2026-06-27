@@ -543,14 +543,14 @@
       subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
       primaryCTA="Donate Now" secondaryCTA="Learn More"
       backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg" />
-  </div>
+      </div>
 </template>
 
 <script setup>
+import CTASection from '@/components/sections/CTASection.vue'
 import { RouterLink } from 'vue-router'
 import { onMounted, onUnmounted, ref } from 'vue'
 import Hero from '@/components/sections/Hero.vue'
-import CTASection from '@/components/sections/CTASection.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
 

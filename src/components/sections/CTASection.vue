@@ -1,62 +1,12 @@
-<template>
-  <section class="relative overflow-hidden bg-[#0a3a5e] py-24 text-white md:py-28">
-    <div
-      v-if="backgroundImage"
-      class="absolute inset-0 scale-105 bg-cover bg-center"
-      :style="{ backgroundImage: `url(${backgroundImage})` }"
-    ></div>
-    <div class="absolute inset-0 bg-[#0a3a5e]/45"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(290deg,rgba(52,192,247,0.5)_0%,rgba(10,58,94,0.82)_46%,rgba(19,38,136,0.68)_100%)]"></div>
-    <div class="absolute inset-y-0 right-0 hidden w-[18%] skew-x-12 bg-[#34c0f7]/45 md:block"></div>
-    <div class="absolute inset-y-0 right-[6%] hidden w-[28%] skew-x-12 bg-white/10 md:block"></div>
-    <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full border-[34px] border-[#34c0f7]/10"></div>
-    <div class="absolute right-16 top-10 hidden h-28 w-28 rounded-full bg-white/5 md:block"></div>
-    <div class="absolute inset-x-0 bottom-0 h-2 bg-[#0a3a5e]"></div>
-    <div class="absolute bottom-0 left-1/2 h-1.5 w-52 -translate-x-1/2 bg-[#34c0f7]"></div>
-
-    <div class="container-custom relative z-10 text-center">
-      <h2 class="font-poppins text-4xl font-extrabold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-        {{ title }}
-      </h2>
-      <p class="mx-auto mt-6 max-w-3xl text-lg font-medium leading-8 text-white/95 md:text-xl">
-        {{ subtitle }}
-      </p>
-      <div v-if="$slots.default" class="mt-12 flex flex-col justify-center gap-5 sm:flex-row">
-        <slot />
-      </div>
-      <div v-else class="mt-12 flex flex-col justify-center gap-5 sm:flex-row">
-        <Button
-          variant="secondary"
-          size="lg"
-          class="!rounded-lg !bg-[#0a3a5e] !px-12 !py-5 !text-xl !font-extrabold !text-white shadow-xl shadow-blue-950/25 ring-1 ring-white/10 hover:!-translate-y-0.5 hover:!bg-[#08304f]"
-          @click="$emit('primary-click')"
-        >
-          {{ primaryCTA }}
-        </Button>
-        <Button
-          variant="accent"
-          size="lg"
-          class="!rounded-lg !bg-[#34c0f7] !px-12 !py-5 !text-xl !font-extrabold !text-[#06283f] shadow-xl shadow-blue-950/20 ring-1 ring-white/20 hover:!-translate-y-0.5 hover:!bg-[#65d3fb]"
-          @click="$emit('secondary-click')"
-        >
-          {{ secondaryCTA }}
-        </Button>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup>
-import Button from '@/components/ui/Button.vue'
-
-defineProps({
+const props = defineProps({
   title: {
     type: String,
-    required: true,
+    default: 'Make a Difference Today',
   },
   subtitle: {
     type: String,
-    required: true,
+    default: 'Your support helps us continue our mission to build hope and development in communities that need it most.',
   },
   primaryCTA: {
     type: String,
@@ -64,13 +14,177 @@ defineProps({
   },
   secondaryCTA: {
     type: String,
-    default: 'Get Involved',
+    default: 'Learn More',
   },
   backgroundImage: {
     type: String,
-    default: '',
+    default: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2400&q=85',
   },
 })
-
-defineEmits(['primary-click', 'secondary-click'])
 </script>
+
+<template>
+  <section
+    class="difference-cta"
+    aria-labelledby="difference-cta-title"
+    :style="{ '--cta-background-image': `url(${props.backgroundImage})` }"
+  >
+    <div class="difference-cta__overlay"></div>
+    <div class="difference-cta__angle" aria-hidden="true"></div>
+
+    <div class="difference-cta__content">
+      <h2 id="difference-cta-title">{{ props.title }}</h2>
+      <p>{{ props.subtitle }}</p>
+
+      <div class="difference-cta__actions" aria-label="Donation calls to action">
+        <a href="#donate" class="difference-cta__button difference-cta__button--primary">
+          {{ props.primaryCTA }}
+        </a>
+        <a href="#about" class="difference-cta__button difference-cta__button--secondary">
+          {{ props.secondaryCTA }}
+        </a>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.difference-cta {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(16rem, 27vw, 23rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2.35rem, 4vw, 3.6rem) 1.5rem;
+  color: #ffffff;
+  text-align: center;
+  background:
+    linear-gradient(90deg, rgba(9, 37, 105, 0.86), rgba(10, 76, 126, 0.74) 53%, rgba(31, 186, 223, 0.6)),
+    var(--cta-background-image) top center / cover;
+}
+
+.difference-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: rgba(8, 22, 59, 0.24);
+}
+
+.difference-cta__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(8, 31, 94, 0.85), rgba(8, 68, 111, 0.48) 58%, rgba(42, 199, 232, 0.52)),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.12), transparent 28rem);
+}
+
+.difference-cta__angle {
+  position: absolute;
+  top: -9%;
+  right: 8%;
+  z-index: -1;
+  width: clamp(11rem, 18vw, 20rem);
+  height: 120%;
+  transform: skewX(-12deg);
+  background: linear-gradient(180deg, rgba(66, 204, 238, 0.42), rgba(66, 204, 238, 0.12));
+}
+
+.difference-cta__angle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 55%;
+  width: 70%;
+  height: 100%;
+  background: rgba(102, 215, 239, 0.22);
+}
+
+.difference-cta__content {
+  width: min(100%, 60rem);
+}
+
+.difference-cta h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: 0;
+}
+
+.difference-cta p {
+  width: min(100%, 47rem);
+  margin: 1rem auto 0;
+  color: #ffffff;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.difference-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 3vw, 2.6rem);
+}
+
+.difference-cta__button {
+  display: inline-flex;
+  min-width: clamp(10.5rem, 15vw, 14rem);
+  min-height: 4.1rem;
+  align-items: center;
+  justify-content: center;
+  border: 0.08rem solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.55rem;
+  box-shadow: 0 1rem 2.2rem rgba(5, 22, 54, 0.2);
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.difference-cta__button:hover {
+  transform: translateY(-0.12rem);
+  box-shadow: 0 1.2rem 2.4rem rgba(5, 22, 54, 0.28);
+}
+
+.difference-cta__button--primary {
+  color: #ffffff;
+  background: #0b4265;
+}
+
+.difference-cta__button--primary:hover {
+  background: #083655;
+}
+
+.difference-cta__button--secondary {
+  color: #07233b;
+  background: #38bdea;
+}
+
+.difference-cta__button--secondary:hover {
+  background: #55caf0;
+}
+
+@media (max-width: 44rem) {
+  .difference-cta {
+    min-height: 21rem;
+    padding-inline: 1rem;
+  }
+
+  .difference-cta__actions {
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+
+  .difference-cta__button {
+    width: 100%;
+    min-height: 3.8rem;
+  }
+}
+</style>
