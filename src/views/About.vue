@@ -69,7 +69,7 @@
       ></iframe>
     </div>
   </section>
-
+ <hr class=" border-4 border-blue-900" />
   <section class="about-mission-section" aria-labelledby="about-mission-title">
     <div class="about-mission">
       <div class="about-mission__image" aria-hidden="true"></div>
@@ -113,7 +113,7 @@
       </p>
     </div>
   </section>
-
+<hr class=" w-48  border-t-8 ml-auto border-blue-900" />
   <section class="about-work-section" aria-labelledby="about-work-title">
     <div class="about-work">
       <h2 id="about-work-title">What We Do</h2>
@@ -136,6 +136,7 @@
       </div>
     </div>
   </section>
+<hr class=" my-4 border-1 border-blue-900" />
 
   <section class="about-approach-section" aria-labelledby="about-approach-title">
     <div class="about-approach">
@@ -221,15 +222,6 @@
     </div>
   </section>
 
-   <section class="home-section home-section-white py-20">
-      <div class="container-custom max-w-2xl">
-        <div class="text-center mb-8">
-          <h2 class="section-title">Stay Updated</h2>
-          <p class="section-subtitle">Subscribe to our newsletter for updates on our programs and initiatives.</p>
-        </div>
-        <NewsletterForm />
-      </div>
-    </section>
 
   <section class="home-newsletter-section" aria-labelledby="home-newsletter-title">
     <div class="home-newsletter">
@@ -717,24 +709,29 @@ const closeWorkModal = () => {
 }
 
 .about-mission-section {
-  width: min(100%, 1200px);
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 100px;
+  padding: 0;
+  
 }
 
 .about-mission {
   display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(1.5rem, 4vw, 3.25rem);
   align-items: center;
+  margin-right: 80px;
 }
 
 .about-mission__image {
-  min-height: clamp(260px, 35vw, 420px);
-  border-radius: 8px;
+  min-height: clamp(260px, 23vw, 820px);
+  border-radius: 0px;
+  margin-left: 80px;
   background:
-    linear-gradient(rgba(19, 175, 227, 0.08), rgba(19, 175, 227, 0.08)),
-    url("https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg") center / contain no-repeat,
+    linear-gradient(rgba(19, 175, 227, 0.07), rgba(19, 175, 227, 0.07)),
+    url("https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impacts_2_fonf7x.png") center / contain no-repeat,
     #eef8fc;
   box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
 }
@@ -1117,7 +1114,7 @@ const closeWorkModal = () => {
 
 .about-approach-section {
   width: min(100%, 1200px);
-  margin: 0 auto;
+  margin: 80px auto;
   padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -1363,12 +1360,12 @@ const closeWorkModal = () => {
   line-height: 1.75;
 }
 
-.about-updates-section,
-.about-difference-section {
+.about-updates-section
+ {
   position: relative;
   width: min(100%, 1200px);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+  padding: clamp(3rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
 }
 
 .about-updates {
@@ -1466,7 +1463,7 @@ const closeWorkModal = () => {
   overflow: hidden;
   align-items: center;
   justify-items: center;
-  min-height: 360px;
+  min-height: 260px;
   padding: clamp(2rem, 5vw, 3.5rem);
   border-radius: 8px;
   background:
@@ -1600,7 +1597,6 @@ const closeWorkModal = () => {
 }
 
 .about-video-section,
-.about-approach-section,
 .about-accountability-section {
   background:
     linear-gradient(90deg, transparent 0, transparent clamp(1rem, 4vw, 2.5rem), rgba(19, 175, 227, 0.055) clamp(1rem, 4vw, 2.5rem), rgba(19, 175, 227, 0.055) calc(100% - clamp(1rem, 4vw, 2.5rem)), transparent calc(100% - clamp(1rem, 4vw, 2.5rem))),
@@ -2100,7 +2096,7 @@ const closeWorkModal = () => {
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
-  padding: clamp(5.5rem, 8vw, 6.8rem) clamp(1rem, 4vw, 2.5rem);
+  padding: clamp(3rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
   overflow: hidden;
   background:
     linear-gradient(120deg, transparent 0 64%, #eafaff 64% 100%),
@@ -2219,8 +2215,8 @@ const closeWorkModal = () => {
   position: relative;
   display: grid;
   justify-items: center;
-  min-height: clamp(410px, 34vw, 470px);
-  padding: clamp(4.5rem, 8vw, 5.8rem) clamp(1rem, 4vw, 2.5rem);
+  min-height: clamp(210px, 3vw, 270px);
+  padding: clamp(4.5rem, 3vw, 5.8rem) clamp(1rem, 4vw, 2.5rem);
   border-radius: 0;
   background:
     linear-gradient(90deg, rgba(8, 36, 91, 0.94), rgba(9, 75, 117, 0.84), rgba(28, 185, 214, 0.74)),
@@ -2313,13 +2309,16 @@ const closeWorkModal = () => {
 
   .about-difference__actions {
     grid-template-columns: 1fr;
-    width: min(100%, 340px);
+    width: min(100%, 240px);
   }
 
   .about-difference__actions a {
     min-height: 62px;
   }
 }
+
+
+
 </style>
 
 <style scoped>
@@ -2446,7 +2445,7 @@ const closeWorkModal = () => {
 }
 
 .about-mission {
-  background: #f5f2eb;
+  background: #eef8fc;
 }
 
 .about-mission__grid {
