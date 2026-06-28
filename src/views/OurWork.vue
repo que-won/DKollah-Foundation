@@ -1,22 +1,29 @@
 <template>
   <main class="work-page">
-    <section class="work-hero" aria-labelledby="work-title">
-      <img
-        src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1600&q=80"
-        alt=""
-      />
-      <div class="work-hero__overlay" aria-hidden="true"></div>
-      <div class="container work-hero__content">
-        <p class="work-eyebrow">Our work</p>
-        <h1 id="work-title">We work with children, families, and communities to transform lives</h1>
-        <p>
-          The DKollah Foundation supports practical programmes that help
-          children stay healthy, safe, learning, and hopeful. We listen first,
-          work locally, and build support around the real needs families name.
-        </p>
-        <RouterLink to="/donate">Donate now to support our work</RouterLink>
-      </div>
-    </section>
+    <section
+    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+    aria-labelledby="about-banner-title"
+  >
+    <img
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      alt="DKollah Foundation for Hope and Development"
+    />
+
+    <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
+
+    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
+       Our Team
+      </h1>
+      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
+        DKollah Foundation for Hope and Development
+      </p>
+      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
+        our team is made up of dedicated professionals who are passionate.
+      </span>
+    </div>
+  </section>
 
     <section class="work-intro section-padding" aria-labelledby="work-intro-title">
       <div class="container work-intro__grid">
@@ -130,7 +137,50 @@
         </div>
       </div>
     </section>
+    
   </main>
+  <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
+    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
+
+    <div class="relative mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
+        Stay Updated
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700 sm:text-lg">
+        Subscribe to our newsletter for updates on our programs and initiatives.
+      </p>
+
+      <div class="mt-8">
+        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
+          <label class="sr-only" for="team-newsletter-email">Email address</label>
+          <input
+            id="team-newsletter-email"
+            type="email"
+            placeholder="Enter your email"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+          />
+          <button
+            type="submit"
+            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+   <!-- CTA -->
+    <CTASection
+      title="Become Part of Our Programs"
+      subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
+    />
+  <!-- CTA -->
+  <CTASection
+    title="Become Part of Our Programs"
+    subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
+  />
 </template>
 
 <style scoped>
@@ -139,95 +189,22 @@
   color: #101820;
 }
 
-.work-hero {
-  position: relative;
-  min-height: 650px;
-  overflow: hidden;
-  color: #ffffff;
-  isolation: isolate;
-}
 
-.work-hero img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-.work-hero__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(7, 17, 31, 0.9), rgba(7, 17, 31, 0.48) 62%, rgba(7, 17, 31, 0.18));
-}
 
-.work-hero__content {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  min-height: 650px;
-  padding-top: 5rem;
-  padding-bottom: 4rem;
-}
 
-.work-eyebrow {
-  margin: 0 0 0.8rem;
-  color: #ffd45a;
-  font-size: 0.85rem;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.work-hero h1 {
-  max-width: 920px;
-  margin: 0;
-  font-size: clamp(2.8rem, 7vw, 5.8rem);
-  font-weight: 950;
-  line-height: 0.98;
-  text-transform: uppercase;
-}
-
-.work-hero p:last-of-type {
-  max-width: 720px;
-  margin: 1.2rem 0 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1.12rem;
-  line-height: 1.7;
-}
-
-.work-hero a,
-.work-approach__panel a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  margin-top: 1.4rem;
-  padding: 0 1.35rem;
-  border-radius: 4px;
-  background: #e12a20;
-  color: #ffffff;
-  font-weight: 950;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.work-hero a:hover,
-.work-approach__panel a:hover {
-  background: #c9221a;
-}
 
 .work-rule {
+  margin-top: 50px;
   width: 48px;
   height: 4px;
   margin-bottom: 0.7rem;
-  background: #e12a20;
+  background: #34c0f7;
 }
 
 .work-intro__grid,
 .work-approach__grid {
+   margin-top: 150px;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(2rem, 6vw, 5rem);
@@ -260,7 +237,8 @@
 }
 
 .work-programmes {
-  background: #f5f2eb;
+  background: #34c0f7;
+  margin-top: 150px;
 }
 
 .work-section-heading {
@@ -290,7 +268,7 @@
 
 .work-card-grid article > div {
   padding: 1.2rem;
-  border-top: 5px solid #e12a20;
+  border-top: 5px solid #34c0f7;
 }
 
 .work-card-grid h3 {
@@ -337,7 +315,7 @@
   width: 0.62rem;
   height: 0.62rem;
   border-radius: 50%;
-  background: #e12a20;
+  background: #34c0f7;
   content: "";
 }
 
@@ -389,6 +367,90 @@
 
   .work-hero h1 {
     font-size: clamp(2.35rem, 13vw, 3.8rem);
+  }
+}
+</style>
+<style scoped>
+section:first-of-type ~ section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+section:first-of-type ~ section > * {
+  position: relative;
+  z-index: 1;
+}
+
+section:first-of-type ~ section::before,
+section:first-of-type ~ section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section:first-of-type ~ section::before {
+  width: clamp(7rem, 18vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at center, rgba(14, 165, 233, 0.16) 0 38%, transparent 39%),
+    radial-gradient(circle at center, rgba(220, 38, 38, 0.12) 0 62%, transparent 63%);
+}
+
+section:first-of-type ~ section::after {
+  width: clamp(10rem, 28vw, 22rem);
+  height: clamp(6rem, 14vw, 12rem);
+  transform: rotate(-12deg);
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(14, 75, 108, 0.1));
+}
+
+section:first-of-type ~ section:nth-of-type(odd)::before {
+  top: 1.5rem;
+  right: -4rem;
+}
+
+section:first-of-type ~ section:nth-of-type(odd)::after {
+  bottom: -4rem;
+  left: -5rem;
+}
+
+section:first-of-type ~ section:nth-of-type(even)::before {
+  bottom: 1.5rem;
+  left: -4rem;
+}
+
+section:first-of-type ~ section:nth-of-type(even)::after {
+  top: -4rem;
+  right: -5rem;
+  transform: rotate(14deg);
+}
+
+section:first-of-type ~ section + section {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  section:first-of-type ~ section {
+    width: min(100% - 4rem, 1200px);
+  }
+
+  section:first-of-type ~ section + section {
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  section:first-of-type ~ section {
+    width: min(100% - 6rem, 1200px);
+  }
+
+  section:first-of-type ~ section + section {
+    margin-top: 2.5rem;
   }
 }
 </style>
