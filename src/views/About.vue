@@ -1,4 +1,5 @@
 <template>
+  <main class="about-page">
  
   <main class="about-page">
     <!-- <section class="about-hero" aria-labelledby="about-title">
@@ -136,6 +137,133 @@
     </div>
   </section>
 
+  <section class="about-approach-section" aria-labelledby="about-approach-title">
+    <div class="about-approach">
+      <h2 id="about-approach-title">Our Approach</h2>
+      <div class="about-approach__grid">
+        <article class="about-approach-card">
+          <div class="about-approach-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
+              alt="Community leaders working together"
+            />
+            <span class="about-approach-card__number" aria-hidden="true">01</span>
+          </div>
+          <div class="about-approach-card__body">
+            <h3>Community-driven</h3>
+            <p>We partner with local leaders and families to design solutions that last.</p>
+          </div>
+        </article>
+
+        <article class="about-approach-card">
+          <div class="about-approach-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80"
+              alt="Children and families receiving support"
+            />
+            <span class="about-approach-card__number" aria-hidden="true">02</span>
+          </div>
+          <div class="about-approach-card__body">
+            <h3>Inclusive</h3>
+            <p>We focus on the most disadvantaged, ensuring no one is left behind.</p>
+          </div>
+        </article>
+
+        <article class="about-approach-card">
+          <div class="about-approach-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80"
+              alt="Team planning sustainable community programs"
+            />
+            <span class="about-approach-card__number" aria-hidden="true">03</span>
+          </div>
+          <div class="about-approach-card__body">
+            <h3>Sustainable</h3>
+            <p>Our programs build resilience and self-reliance for long-term impact.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-vision-section" aria-labelledby="about-vision-title">
+    <div class="about-vision">
+      <div class="about-vision__image" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1100&q=80"
+          alt=""
+        />
+      </div>
+
+      <div class="about-vision__content">
+        <h2 id="about-vision-title">Our Vision for 2030</h2>
+        <p>By 2030, DKOLLAH Foundation aims to:</p>
+        <ul>
+          <li>Ensure every child has access to education.</li>
+          <li>Expand clean water and sanitation projects across rural Liberia.</li>
+          <li>Empower 10,000 youth and women with vocational and leadership skills.</li>
+          <li>Provide safe housing solutions for displaced and vulnerable families.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-accountability-section" aria-labelledby="about-accountability-title">
+    <div class="about-accountability">
+      <div class="about-accountability__content">
+        <h2 id="about-accountability-title">Accountability &amp; Transparency</h2>
+        <p>
+          We hold ourselves accountable to the communities we serve and the partners who support us.
+          Our work is funded through donations, partnerships, and local initiatives, and we share
+          openly how resources are used to create impact.
+        </p>
+      </div>
+    </div>
+  </section>
+
+   <section class="home-section home-section-white py-20">
+      <div class="container-custom max-w-2xl">
+        <div class="text-center mb-8">
+          <h2 class="section-title">Stay Updated</h2>
+          <p class="section-subtitle">Subscribe to our newsletter for updates on our programs and initiatives.</p>
+        </div>
+        <NewsletterForm />
+      </div>
+    </section>
+
+  <section class="home-newsletter-section" aria-labelledby="home-newsletter-title">
+    <div class="home-newsletter">
+      <h2 id="home-newsletter-title">Stay Updated</h2>
+      <p>Subscribe to our newsletter for updates on our programs and initiatives.</p>
+      <form class="home-newsletter__form" aria-label="Newsletter signup">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+        />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="about-difference-section" aria-labelledby="about-difference-title">
+    <div class="about-difference">
+      <span class="about-section-kicker">Take action</span>
+      <h2 id="about-difference-title">Make a Difference Today</h2>
+      <p>
+        Your support helps us continue our mission to build hope and development in
+        communities that need it most.
+      </p>
+      <div class="about-difference__actions">
+        <RouterLink to="/donate">Donate Now</RouterLink>
+        <RouterLink to="/programs">Learn More</RouterLink>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
   <div
     v-if="activeWorkItem"
     class="about-work-modal"
@@ -168,7 +296,7 @@
       </div>
     </div>
   </div>
-    <section class="about-intro section-padding" aria-labelledby="intro-title">
+    <!-- <section class="about-intro section-padding" aria-labelledby="intro-title">
       <div class="container about-intro__grid">
         <div>
           <div class="about-rule" aria-hidden="true"></div>
@@ -188,9 +316,9 @@
           </p>
         </div>
       </div>
-    </section>
+    </section> -->
 
-    <section class="about-mission section-padding" aria-labelledby="mission-title">
+    <!-- <section class="about-mission section-padding" aria-labelledby="mission-title">
       <div class="container about-mission__grid">
         <article>
           <span>01</span>
@@ -210,9 +338,9 @@
           </p>
         </article>
       </div>
-    </section>
+    </section> -->
 
-    <section class="about-breakthroughs section-padding" aria-labelledby="breakthroughs-title">
+    <!-- <section class="about-breakthroughs section-padding" aria-labelledby="breakthroughs-title">
       <div class="container">
         <div class="about-section-heading">
           <div class="about-rule" aria-hidden="true"></div>
@@ -247,9 +375,9 @@
           </article>
         </div>
       </div>
-    </section>
+    </section> -->
 
-    <section class="about-story" aria-labelledby="story-title">
+    <!-- <section class="about-story" aria-labelledby="story-title">
       <div class="container about-story__grid">
         <div class="about-story__image">
           <img
@@ -273,9 +401,9 @@
           </ul>
         </div>
       </div>
-    </section>
+    </section> -->
 
-    <section class="about-values section-padding" aria-labelledby="values-title">
+    <!-- <section class="about-values section-padding" aria-labelledby="values-title">
       <div class="container">
         <div class="about-section-heading">
           <div class="about-rule" aria-hidden="true"></div>
@@ -301,9 +429,9 @@
           </article>
         </div>
       </div>
-    </section>
+    </section> -->
 
-    <section class="about-cta section-padding" aria-labelledby="about-cta-title">
+    <!-- <section class="about-cta section-padding" aria-labelledby="about-cta-title">
       <div class="container about-cta__inner">
         <h2 id="about-cta-title">Join us in standing with children</h2>
         <p>
@@ -316,7 +444,7 @@
           <RouterLink to="/donate">Donate now</RouterLink>
         </div>
       </div>
-    </section>
+    </section> -->
   </main>
 </template>
 
@@ -984,6 +1112,1212 @@ const closeWorkModal = () => {
   .about-work-modal__panel > img {
     min-height: 220px;
     max-height: 300px;
+  }
+}
+
+.about-approach-section {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-approach {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.about-approach h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.about-approach__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.about-approach-card {
+  display: grid;
+  overflow: hidden;
+  min-height: 100%;
+  padding: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 16px 34px rgba(15, 23, 42, 0.12);
+}
+
+.about-approach-card__media {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  background: #d9eef6;
+}
+
+.about-approach-card__media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.28));
+  content: "";
+}
+
+.about-approach-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.about-approach-card:hover .about-approach-card__media img {
+  transform: scale(1.04);
+}
+
+.about-approach-card__body {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1.15rem, 3vw, 1.5rem);
+}
+
+.about-approach-card__number {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 6px;
+  background: #13afe3;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.about-approach-card h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.about-approach-card p {
+  margin: 0;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  .about-approach__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-vision-section {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-vision {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0f172a;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.about-vision__image {
+  min-height: clamp(360px, 42vw, 520px);
+  background: #d9eef6;
+}
+
+.about-vision__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+}
+
+.about-vision__content {
+  display: grid;
+  align-content: center;
+  gap: 1.2rem;
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  color: #ffffff;
+}
+
+.about-vision__content h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.about-vision__content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.about-vision__content ul {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-vision__content li {
+  position: relative;
+  padding-left: 1.7rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.about-vision__content li::before {
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #13afe3;
+  content: "";
+}
+
+@media (max-width: 860px) {
+  .about-vision {
+    grid-template-columns: 1fr;
+  }
+
+  .about-vision__image {
+    min-height: 280px;
+  }
+}
+
+.about-accountability-section {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-accountability {
+  position: relative;
+  display: grid;
+  min-height: clamp(360px, 42vw, 520px);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.68)),
+    url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.about-accountability__content {
+  display: grid;
+  gap: 1rem;
+  width: min(760px, calc(100% - 2rem));
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  text-align: center;
+}
+
+.about-accountability__content h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.about-accountability__content p {
+  margin: 0;
+  color: #334155;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 650;
+  line-height: 1.75;
+}
+
+.about-updates-section,
+.about-difference-section {
+  position: relative;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
+}
+
+.about-section-kicker {
+  color: #0284c7;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-updates__content,
+.about-difference {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-updates__content h2,
+.about-difference h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.about-updates__content p,
+.about-difference p {
+  margin: 0;
+  color: #334155;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 650;
+  line-height: 1.75;
+}
+
+.about-updates__form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.about-updates__form label {
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.about-updates__form div {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.about-updates__form input {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 6px;
+  padding: 0 0.9rem;
+  color: #0f172a;
+  font: inherit;
+}
+
+.about-updates__form button,
+.about-difference__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: #13afe3;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 0 1.2rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.about-difference {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-items: center;
+  min-height: 360px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.72)),
+    url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.16);
+}
+
+.about-difference .about-section-kicker,
+.about-difference h2,
+.about-difference p {
+  color: #ffffff;
+}
+
+.about-difference p {
+  max-width: 720px;
+}
+
+.about-difference__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.about-difference__actions a:last-child {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+@media (max-width: 820px) {
+  .about-updates {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-updates__form div {
+    flex-direction: column;
+  }
+}
+.about-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(19, 175, 227, 0.1) 0 0.5rem, transparent 0.55rem),
+    radial-gradient(circle at 92% 32%, rgba(234, 88, 12, 0.12) 0 0.45rem, transparent 0.5rem),
+    radial-gradient(circle at 18% 76%, rgba(15, 23, 42, 0.08) 0 0.4rem, transparent 0.45rem),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(19, 175, 227, 0.08) 0 18%, transparent 18% 100%),
+    linear-gradient(315deg, rgba(15, 23, 42, 0.05) 0 14%, transparent 14% 100%),
+    #ffffff;
+  background-size:
+    auto,
+    auto,
+    auto,
+    72px 72px,
+    72px 72px,
+    auto,
+    auto,
+    auto;
+}
+
+.about-page::before,
+.about-page::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.about-page::before {
+  top: 720px;
+  right: -150px;
+  width: 360px;
+  height: 360px;
+  border: 34px solid rgba(19, 175, 227, 0.12);
+  border-radius: 32px;
+  transform: rotate(18deg);
+}
+
+.about-page::after {
+  bottom: 14%;
+  left: -120px;
+  width: 360px;
+  height: 300px;
+  background: rgba(234, 88, 12, 0.08);
+  clip-path: polygon(0 0, 100% 20%, 82% 100%, 0 78%);
+  transform: rotate(-8deg);
+}
+
+.about-page > section {
+  position: relative;
+  z-index: 1;
+}
+
+.about-intro-section,
+.about-video-section,
+.about-mission-section,
+.about-challenges-section,
+.about-work-section,
+.about-approach-section,
+.about-vision-section,
+.about-accountability-section {
+  position: relative;
+}
+
+.about-intro-section::after,
+.about-video-section::after,
+.about-work-section::after,
+.about-approach-section::after {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: clamp(1.1rem, 2vw, 1.7rem);
+  z-index: -1;
+  width: min(22vw, 190px);
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #13afe3, rgba(19, 175, 227, 0));
+  content: "";
+}
+
+.about-video-section::after,
+.about-approach-section::after {
+  right: auto;
+  left: clamp(1rem, 4vw, 2.5rem);
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.82), rgba(234, 88, 12, 0));
+}
+
+.about-video-section,
+.about-approach-section,
+.about-accountability-section {
+  background:
+    linear-gradient(90deg, transparent 0, transparent clamp(1rem, 4vw, 2.5rem), rgba(19, 175, 227, 0.055) clamp(1rem, 4vw, 2.5rem), rgba(19, 175, 227, 0.055) calc(100% - clamp(1rem, 4vw, 2.5rem)), transparent calc(100% - clamp(1rem, 4vw, 2.5rem))),
+    transparent;
+}
+
+.about-mission-section,
+.about-work-section {
+  background:
+    linear-gradient(90deg, transparent 0, transparent clamp(1rem, 4vw, 2.5rem), rgba(15, 23, 42, 0.035) clamp(1rem, 4vw, 2.5rem), rgba(15, 23, 42, 0.035) calc(100% - clamp(1rem, 4vw, 2.5rem)), transparent calc(100% - clamp(1rem, 4vw, 2.5rem))),
+    transparent;
+}
+
+.about-intro-section::before,
+.about-work-section::before,
+.about-vision-section::before,
+.about-mission-section::after,
+.about-challenges-section::after,
+.about-accountability-section::after,
+.about-mission-section::before,
+.about-challenges-section::before {
+  position: absolute;
+  z-index: -1;
+  width: min(40vw, 420px);
+  height: min(22vw, 240px);
+  background: rgba(19, 175, 227, 0.07);
+  clip-path: polygon(10% 0, 100% 0, 88% 100%, 0 78%);
+  content: "";
+}
+
+.about-intro-section::before {
+  top: 2rem;
+  right: -7rem;
+}
+
+.about-work-section::before {
+  top: -1.5rem;
+  left: -8rem;
+  background: rgba(15, 23, 42, 0.045);
+}
+
+.about-vision-section::before {
+  right: -8rem;
+  bottom: 1rem;
+  background: rgba(234, 88, 12, 0.075);
+}
+
+.about-mission-section::before,
+.about-challenges-section::before {
+  width: clamp(84px, 12vw, 138px);
+  height: clamp(84px, 12vw, 138px);
+  border: 18px solid rgba(19, 175, 227, 0.11);
+  border-radius: 999px;
+  background: transparent;
+  clip-path: none;
+}
+
+.about-mission-section::before {
+  top: 1.2rem;
+  left: clamp(1rem, 4vw, 2.5rem);
+}
+
+.about-challenges-section::before {
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: 1rem;
+  border-color: rgba(234, 88, 12, 0.12);
+}
+
+.about-mission-section::after {
+  right: -5rem;
+  bottom: 2rem;
+  width: min(34vw, 320px);
+  height: min(20vw, 190px);
+  background: rgba(19, 175, 227, 0.06);
+  transform: rotate(8deg);
+}
+
+.about-challenges-section::after {
+  top: 1rem;
+  left: -7rem;
+  width: min(30vw, 300px);
+  height: min(18vw, 180px);
+  background: rgba(234, 88, 12, 0.06);
+  transform: rotate(-12deg);
+}
+
+.about-accountability-section::after {
+  top: -2rem;
+  right: -6rem;
+  width: min(32vw, 340px);
+  height: min(18vw, 190px);
+  background: rgba(15, 23, 42, 0.055);
+  transform: rotate(12deg);
+}
+
+.about-banner {
+  border-top: 0;
+}
+
+.about-intro__image-slot,
+.about-mission__image {
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+}
+
+.about-challenges {
+  background: rgba(243, 249, 252, 0.86);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.about-challenge-card,
+.about-work-card,
+.about-approach-card {
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+
+.about-challenge-card:hover,
+.about-challenge-card:focus-visible,
+.about-work-card:hover,
+.about-work-card:focus-visible {
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.15);
+}
+
+.about-video,
+.about-vision,
+.about-accountability {
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.13);
+}
+
+@media (max-width: 760px) {
+  .about-page::before,
+  .about-page::after,
+  .about-intro-section::before,
+  .about-work-section::before,
+  .about-vision-section::before,
+  .about-video-section::after,
+  .about-approach-section::after,
+  .about-intro-section::after,
+  .about-work-section::after,
+  .about-mission-section::before,
+  .about-challenges-section::before,
+  .about-mission-section::after,
+  .about-challenges-section::after,
+  .about-accountability-section::after {
+    opacity: 0.55;
+  }
+}
+/* Circle-only page decoration overrides */
+.about-page {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(19, 175, 227, 0.08) 0 120px, transparent 121px),
+    radial-gradient(circle at 94% 34%, rgba(234, 88, 12, 0.08) 0 150px, transparent 151px),
+    radial-gradient(circle at 12% 72%, rgba(15, 23, 42, 0.045) 0 170px, transparent 171px),
+    #ffffff;
+}
+
+.about-page::before,
+.about-page::after,
+.about-intro-section::before,
+.about-intro-section::after,
+.about-video-section::after,
+.about-mission-section::before,
+.about-mission-section::after,
+.about-challenges-section::before,
+.about-challenges-section::after,
+.about-work-section::before,
+.about-work-section::after,
+.about-approach-section::after,
+.about-vision-section::before,
+.about-accountability-section::after {
+  border-radius: 999px;
+  clip-path: none;
+  pointer-events: none;
+}
+
+.about-page::before {
+  top: 680px;
+  right: -170px;
+  width: 360px;
+  height: 360px;
+  border: 0;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 43%, transparent 44%),
+    conic-gradient(from 80deg, rgba(19, 175, 227, 0.18), rgba(234, 88, 12, 0.12), rgba(19, 175, 227, 0.18));
+  transform: none;
+}
+
+.about-page::after {
+  bottom: 10%;
+  left: -150px;
+  width: 320px;
+  height: 320px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 48%, transparent 49%),
+    conic-gradient(from 220deg, rgba(234, 88, 12, 0.14), rgba(19, 175, 227, 0.13), rgba(15, 23, 42, 0.08), rgba(234, 88, 12, 0.14));
+  transform: none;
+}
+
+.about-intro-section::before {
+  top: 2.5rem;
+  right: -90px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(19, 175, 227, 0.12) 0 58%, transparent 59%);
+}
+
+.about-intro-section::after,
+.about-video-section::after,
+.about-work-section::after,
+.about-approach-section::after {
+  right: clamp(1rem, 6vw, 4rem);
+  bottom: 1.2rem;
+  width: 86px;
+  height: 86px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 42%, transparent 43%),
+    conic-gradient(from 140deg, rgba(19, 175, 227, 0.22), rgba(234, 88, 12, 0.15), rgba(19, 175, 227, 0.22));
+}
+
+.about-video-section::after,
+.about-approach-section::after {
+  right: auto;
+  left: clamp(1rem, 6vw, 4rem);
+}
+
+.about-mission-section::before {
+  top: 0.4rem;
+  left: clamp(1rem, 4vw, 2.5rem);
+  width: 138px;
+  height: 138px;
+  border: 16px solid rgba(19, 175, 227, 0.14);
+  background: transparent;
+}
+
+.about-mission-section::after {
+  right: -70px;
+  bottom: 2rem;
+  width: 210px;
+  height: 210px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 50%, transparent 51%),
+    conic-gradient(from 20deg, rgba(19, 175, 227, 0.16), rgba(234, 88, 12, 0.12), rgba(19, 175, 227, 0.16));
+  transform: none;
+}
+
+.about-challenges-section::before {
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: 0.4rem;
+  width: 120px;
+  height: 120px;
+  border: 14px solid rgba(234, 88, 12, 0.14);
+  background: transparent;
+}
+
+.about-challenges-section::after {
+  top: 0.5rem;
+  left: -95px;
+  width: 230px;
+  height: 230px;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.1) 0 62%, transparent 63%);
+  transform: none;
+}
+
+.about-work-section::before {
+  top: -1rem;
+  left: -110px;
+  width: 260px;
+  height: 260px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.94) 0 46%, transparent 47%),
+    conic-gradient(from 190deg, rgba(15, 23, 42, 0.08), rgba(19, 175, 227, 0.16), rgba(234, 88, 12, 0.1), rgba(15, 23, 42, 0.08));
+}
+
+.about-vision-section::before {
+  right: -120px;
+  bottom: 1rem;
+  width: 280px;
+  height: 280px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 50%, transparent 51%),
+    conic-gradient(from 45deg, rgba(234, 88, 12, 0.15), rgba(19, 175, 227, 0.14), rgba(234, 88, 12, 0.15));
+}
+
+.about-accountability-section::after {
+  top: -3rem;
+  right: -80px;
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle, rgba(19, 175, 227, 0.11) 0 58%, transparent 59%);
+  transform: none;
+}
+
+.about-updates-section::before,
+.about-difference-section::before {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  content: "";
+}
+
+.about-updates-section::before {
+  top: -2rem;
+  left: -90px;
+  width: 220px;
+  height: 220px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 48%, transparent 49%),
+    conic-gradient(from 160deg, rgba(19, 175, 227, 0.16), rgba(234, 88, 12, 0.1), rgba(19, 175, 227, 0.16));
+}
+
+.about-difference-section::before {
+  right: -70px;
+  bottom: 1rem;
+  width: 160px;
+  height: 160px;
+  border: 18px solid rgba(19, 175, 227, 0.14);
+}
+
+@media (max-width: 760px) {
+  .about-page::before,
+  .about-page::after {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about-intro-section::before,
+  .about-mission-section::after,
+  .about-challenges-section::after,
+  .about-work-section::before,
+  .about-vision-section::before,
+  .about-accountability-section::after {
+    width: 150px;
+    height: 150px;
+  }
+
+  .about-intro-section::after,
+  .about-video-section::after,
+  .about-work-section::after,
+  .about-approach-section::after {
+    width: 58px;
+    height: 58px;
+  }
+}
+/* Home-style newsletter section */
+.about-updates-section {
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: clamp(5rem, 8vw, 6.8rem) clamp(1rem, 4vw, 2.5rem);
+  background:
+    linear-gradient(120deg, transparent 0 64%, #eafaff 64% 100%),
+    #ffffff;
+}
+
+.about-updates-section::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto;
+  z-index: 0;
+  width: min(29vw, 540px);
+  height: 9px;
+  border: 0;
+  border-radius: 0;
+  background: #0c3d5c;
+  content: "";
+}
+
+.about-updates-section::after {
+  position: absolute;
+  bottom: clamp(2.2rem, 5vw, 4.6rem);
+  left: clamp(3rem, 9vw, 7rem);
+  z-index: 0;
+  width: clamp(64px, 7vw, 96px);
+  height: clamp(64px, 7vw, 96px);
+  border-radius: 0;
+  background: #fae9ec;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.about-updates {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: clamp(1.8rem, 4vw, 2.8rem);
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.about-updates .about-section-kicker {
+  display: none;
+}
+
+.about-updates__content {
+  justify-items: center;
+  gap: 1.35rem;
+}
+
+.about-updates__content h2 {
+  color: #26262d;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.about-updates__content p {
+  max-width: 690px;
+  color: #334155;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.about-updates__content p {
+  font-size: 0;
+}
+
+.about-updates__content p::after {
+  display: block;
+  content: "Subscribe to our newsletter for updates on our programs and initiatives.";
+  color: #334155;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.about-updates__form {
+  width: min(760px, 100%);
+}
+
+.about-updates__form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.about-updates__form div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 158px;
+  gap: 0.9rem;
+}
+
+.about-updates__form input {
+  height: 62px;
+  border: 1px solid #cdd6e1;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 1.35rem;
+  color: #0f172a;
+  font-size: 1.12rem;
+}
+
+.about-updates__form input::placeholder {
+  color: #9aa5b5;
+}
+
+.about-updates__form button {
+  min-height: 62px;
+  border-radius: 8px;
+  background: #0c3d5c;
+  font-size: 1.05rem;
+  text-transform: none;
+}
+
+@media (max-width: 700px) {
+  .about-updates-section {
+    padding-block: 4.5rem;
+    background:
+      linear-gradient(150deg, transparent 0 48%, #eafaff 48% 100%),
+      #ffffff;
+  }
+
+  .about-updates-section::after {
+    opacity: 0.7;
+  }
+
+  .about-updates__form div {
+    grid-template-columns: 1fr;
+  }
+}
+/* Use the same Home-page newsletter design on About */
+.about-updates-section {
+  display: none !important;
+}
+
+.home-newsletter-section {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: clamp(5.5rem, 8vw, 6.8rem) clamp(1rem, 4vw, 2.5rem);
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, transparent 0 64%, #eafaff 64% 100%),
+    #ffffff;
+}
+
+.home-newsletter-section::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(29vw, 540px);
+  height: 9px;
+  background: #0c3d5c;
+  content: "";
+}
+
+.home-newsletter-section::after {
+  position: absolute;
+  bottom: clamp(2.2rem, 5vw, 4.6rem);
+  left: clamp(3rem, 9vw, 7rem);
+  width: clamp(64px, 7vw, 96px);
+  height: clamp(64px, 7vw, 96px);
+  background: #fae9ec;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.home-newsletter {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-newsletter h2 {
+  margin: 0;
+  color: #26262d;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.home-newsletter p {
+  max-width: 690px;
+  margin: 1.55rem 0 2.65rem;
+  color: #334155;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.home-newsletter__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 158px;
+  gap: 0.9rem;
+  width: min(760px, 100%);
+}
+
+.home-newsletter__form input {
+  min-width: 0;
+  height: 62px;
+  border: 1px solid #cdd6e1;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 1.35rem;
+  color: #0f172a;
+  font: inherit;
+  font-size: 1.12rem;
+}
+
+.home-newsletter__form input::placeholder {
+  color: #9aa5b5;
+}
+
+.home-newsletter__form button {
+  min-height: 62px;
+  border: 0;
+  border-radius: 8px;
+  background: #0c3d5c;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+@media (max-width: 700px) {
+  .home-newsletter-section {
+    padding-block: 4.5rem;
+    background:
+      linear-gradient(150deg, transparent 0 48%, #eafaff 48% 100%),
+      #ffffff;
+  }
+
+  .home-newsletter-section::after {
+    opacity: 0.7;
+  }
+
+  .home-newsletter__form {
+    grid-template-columns: 1fr;
+  }
+}
+/* Home-style final CTA section */
+.about-difference-section {
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: 0;
+}
+
+.about-difference {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-height: clamp(410px, 34vw, 470px);
+  padding: clamp(4.5rem, 8vw, 5.8rem) clamp(1rem, 4vw, 2.5rem);
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 36, 91, 0.94), rgba(9, 75, 117, 0.84), rgba(28, 185, 214, 0.74)),
+    url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat;
+  box-shadow: none;
+  color: #ffffff;
+  text-align: center;
+}
+
+.about-difference::before,
+.about-difference::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(18vw, 260px);
+  background: rgba(70, 210, 231, 0.28);
+  content: "";
+  transform: skewX(-13deg);
+  transform-origin: top;
+}
+
+.about-difference::before {
+  right: 8vw;
+}
+
+.about-difference::after {
+  right: -4vw;
+  background: rgba(70, 210, 231, 0.18);
+}
+
+.about-difference .about-section-kicker {
+  display: none;
+}
+
+.about-difference h2,
+.about-difference p,
+.about-difference__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.about-difference h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2.6rem, 5.4vw, 4.45rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.about-difference p {
+  max-width: 930px;
+  margin: 1.35rem 0 0;
+  color: #ffffff;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.about-difference__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 280px));
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.about-difference__actions a {
+  min-height: 82px;
+  border-radius: 8px;
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  font-weight: 900;
+  text-transform: none;
+}
+
+.about-difference__actions a:first-child {
+  border: 1px solid rgba(69, 194, 225, 0.65);
+  background: rgba(9, 68, 101, 0.9);
+  color: #ffffff;
+}
+
+.about-difference__actions a:last-child {
+  background: #3dbde5;
+  color: #072641;
+}
+
+@media (max-width: 700px) {
+  .about-difference {
+    min-height: 430px;
+  }
+
+  .about-difference__actions {
+    grid-template-columns: 1fr;
+    width: min(100%, 340px);
+  }
+
+  .about-difference__actions a {
+    min-height: 62px;
   }
 }
 </style>
