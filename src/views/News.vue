@@ -14,7 +14,7 @@
       <div class="container-custom">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <NewsCard
-            image="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=600&h=400&fit=crop"
+            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Banner4_licprc.jpg"
             title="Community Health Fair Reaches 2,000 People"
             excerpt="Our latest health initiative brought essential medical services to underserved communities, providing free screenings and health awareness."
             category="Health"

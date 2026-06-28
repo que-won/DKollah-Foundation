@@ -1,97 +1,31 @@
 <template>
-  <div>
-    <!-- Breadcrumb -->
-    <Breadcrumb :items="[{ label: 'Contact', to: undefined }]" />
+ <!-- contact banner -->
+   <section
+     class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+     aria-labelledby="about-banner-title"
+   >
+     <img
+       class="absolute inset-0 -z-20 h-full w-full object-cover"
+       src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+       alt="DKollah Foundation for Hope and Development"
+     />
+ 
+     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
+ 
+     <div class="mx-6 w-full max-w-[580px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+       <h1 id="contact-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
+        Contact
+       </h1>
+       <p class="mt-6 max-w-[360px] text-2xl font-bold leading-tight text-white sm:text-2xl">
+         DKollah Foundation for Hope and Development
+       </p>
+       <span class="mt-2 block text-[9px] leading-snug text-white/85 sm:text-[13px]">
+         Contact us for inquiries, support, or to learn more about our programs and initiatives. We are here to assist you and provide the information you need.
+       </span>
+     </div>
+   </section>
 
-    <!-- Hero -->
-    <Hero
-      title="Get in Touch"
-      subtitle="We'd love to hear from you. Contact us with any questions or inquiries."
-    />
-
-    <!-- Contact Information -->
-    <section class="py-20 bg-white">
-      <div class="container-custom">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          <div class="card p-8 text-center">
-            <div class="text-5xl mb-4">📍</div>
-            <h3 class="font-poppins font-bold text-lg mb-3">Address</h3>
-            <p class="text-gray-600">
-              123 Hope Street<br />
-              Development City, DC 12345<br />
-              Country
-            </p>
-          </div>
-
-          <div class="card p-8 text-center">
-            <div class="text-5xl mb-4">📞</div>
-            <h3 class="font-poppins font-bold text-lg mb-3">Phone</h3>
-            <p class="text-gray-600">
-              <a href="tel:+1234567890" class="hover:text-primary transition-colors">+1 (234) 567-890</a><br />
-              <a href="tel:+0987654321" class="hover:text-primary transition-colors">+0 (987) 654-321</a>
-            </p>
-          </div>
-
-          <div class="card p-8 text-center">
-            <div class="text-5xl mb-4">✉️</div>
-            <h3 class="font-poppins font-bold text-lg mb-3">Email</h3>
-            <p class="text-gray-600">
-              <a href="mailto:info@dkollah.org" class="hover:text-primary transition-colors">info@dkollah.org</a><br />
-              <a href="mailto:support@dkollah.org" class="hover:text-primary transition-colors">support@dkollah.org</a>
-            </p>
-          </div>
-        </div>
-
-        <!-- Office Hours -->
-        <div class="max-w-2xl mx-auto card p-8 text-center mb-8">
-          <h3 class="font-poppins font-bold text-lg mb-6">Office Hours</h3>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-            <div>
-              <p class="font-semibold text-text">Monday - Friday</p>
-              <p class="text-gray-600">9:00 AM - 6:00 PM</p>
-            </div>
-            <div>
-              <p class="font-semibold text-text">Saturday</p>
-              <p class="text-gray-600">10:00 AM - 2:00 PM</p>
-            </div>
-            <div>
-              <p class="font-semibold text-text">Sunday</p>
-              <p class="text-gray-600">Closed</p>
-            </div>
-            <div>
-              <p class="font-semibold text-text">Holidays</p>
-              <p class="text-gray-600">Closed</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Form -->
-    <section class="py-20 bg-gray">
-      <div class="container-custom max-w-2xl">
-        <h2 class="section-title text-center mb-4">Send us a Message</h2>
-        <p class="section-subtitle text-center mb-8">Fill out the form below and we'll get back to you as soon as possible.</p>
-        <ContactForm />
-      </div>
-    </section>
-
-    <!-- Google Map Embed -->
-    <section class="py-20 bg-white">
-      <div class="container-custom">
-        <h2 class="section-title text-center mb-12">Find Us</h2>
-        <div class="w-full h-96 bg-gray rounded-lg overflow-hidden shadow-lg">
-          <iframe
-            class="w-full h-full border-0"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.1523406124126!2d-74.00589542345948!3d40.71286713141066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a31d67e7c4d%3A0x3e3b4f0c8e8e8e8e!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1234567890"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </div>
-    </section>
-
+  
     <!-- Social Media -->
     <section class="py-20 bg-gray">
       <div class="container-custom text-center">
@@ -118,7 +52,6 @@
       title="Have More Questions?"
       subtitle="Our team is here to help. Don't hesitate to reach out!"
     />
-  </div>
 </template>
 
 <script setup>

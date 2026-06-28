@@ -1,365 +1,283 @@
 <template>
-  <main class="team-page">
-    <section class="team-hero" aria-labelledby="team-title">
-      <div class="team-hero__image" aria-hidden="true"></div>
-      <div class="team-hero__content">
-        <p class="team-eyebrow">Our team</p>
-        <h1 id="team-title">Leadership guided by service, trust, and accountability</h1>
+ 
+<!-- Our Team banner -->
+  <section
+    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+    aria-labelledby="about-banner-title"
+  >
+    <img
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      alt="DKollah Foundation for Hope and Development"
+    />
+
+    <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
+
+    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
+       Our Team
+      </h1>
+      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
+        DKollah Foundation for Hope and Development
+      </p>
+      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
+        our team is made up of dedicated professionals who are passionate.
+      </span>
+    </div>
+  </section>
+<!--our excutive member -->
+ <section class="bg-white px-6 py-12 text-slate-950 sm:px-8 lg:px-16">
+    <div class="mx-auto max-w-[1200px]">
+      <h2 class="relative mb-7 pt-5 text-3xl font-extrabold uppercase leading-tight tracking-normal text-slate-950 before:absolute before:left-0 before:top-0 before:h-1 before:w-14 before:bg-red-600 sm:text-4xl">
+        Our Executive Team.
+      </h2>
+
+      <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
         <p>
-          Meet the people and roles helping DKollah Foundation turn compassion into practical
-          support for children, families, and communities.
+          Save the Children International's executive team, led by Inger Ashing,
+          oversees our work to deliver on our ambition: a world where every last
+          child survives, learns and is protected.
+        </p>
+
+        <p>
+          We are committed to being open and accountable to our supporters,
+          partners, and most of all, children.
+        </p>
+
+        <p>
+          For more information about our executive team, global strategy and
+          financial statements, please see our latest
+          <a
+            href="#"
+            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
+          >
+            Trustees' Report
+          </a>
+          and
+          <a
+            href="#"
+            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
+          >
+            Accountability Report
+          </a>.
         </p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="team-intro" aria-label="Team introduction">
-      <div>
-        <p class="section-kicker">How we lead</p>
-        <h2>People first, mission always</h2>
-      </div>
-      <div class="team-intro__copy">
+  <section class="bg-white px-6 pb-16 pt-2 text-slate-950 sm:px-8 lg:px-16">
+    <div class="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[240px_1fr] lg:gap-16">
+      <aside class="md:pt-2">
+        <img
+          class="mb-12 h-[222px] w-[222px] object-cover"
+          src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Scholarship_l2iwn1.png"
+          alt="Inger Ashing"
+        />
+
+        <h3 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+          Inger Ashing
+        </h3>
+        <p class="mt-1 text-lg leading-7 text-slate-700">Chief Executive Officer</p>
+        <a
+          href="#"
+          aria-label="Inger Ashing on X"
+          class="mt-5 inline-flex text-2xl font-light leading-none text-red-600 transition-colors hover:text-red-700"
+        >
+          X
+        </a>
+      </aside>
+
+      <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
         <p>
-          Our work is shaped by leaders, volunteers, partners, and community voices who understand
-          that lasting impact begins with listening and continues through responsible action.
+          Inger Ashing is Chief Executive Officer (CEO) of Save the Children
+          International - the world's largest independent organisation working to
+          ensure every child survives, learns and is protected. A respected child
+          rights activist, she set up her own youth organisation at the age of
+          12, working against racism and violence at county level. She has been
+          associated with Save the Children for more than 25 years.
         </p>
+
         <p>
-          As the foundation grows, this page will continue to highlight the team members, advisors,
-          and supporters helping carry the mission forward.
+          Previously Inger was Director General at the Swedish Agency against
+          Segregation, a Swedish government agency to reduce segregation and
+          social inequality. She has served as the National Coordinator for Youth
+          Not in Education or Employment, Deputy Director General of the Swedish
+          Agency for Youth and Civil Society and the CEO of the Global Child
+          Forum. Inger is also a member of the Ethics Council at The Swedish
+          Migration Agency.
         </p>
-      </div>
-    </section>
 
-    <section class="team-section" aria-labelledby="executive-title">
-      <div class="section-heading">
-        <p class="section-kicker">Executive team</p>
-        <h2 id="executive-title">Leading the daily work</h2>
-      </div>
-
-      <div class="leader-feature">
-        <div class="leader-feature__image" aria-hidden="true"></div>
-        <div class="leader-feature__content">
-          <p class="profile-label">Foundation leadership</p>
-          <h3>Executive Director</h3>
-          <p>
-            Provides strategic direction, builds partnerships, and keeps the foundation focused on
-            transparent service to the communities it supports.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="team-section" aria-labelledby="roles-title">
-      <div class="section-heading">
-        <p class="section-kicker">Core roles</p>
-        <h2 id="roles-title">The hands behind the mission</h2>
-      </div>
-
-      <div class="team-grid">
-        <article v-for="member in teamMembers" :key="member.title" class="team-card">
-          <span class="team-card__initials">{{ member.initials }}</span>
-          <p class="profile-label">{{ member.group }}</p>
-          <h3>{{ member.title }}</h3>
-          <p>{{ member.description }}</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="accountability-section" aria-labelledby="accountability-title">
-      <div class="accountability-section__content">
-        <p class="section-kicker">Accountability</p>
-        <h2 id="accountability-title">Open to supporters, partners, and the people we serve</h2>
         <p>
-          We believe leadership should be visible, responsible, and connected to the communities at
-          the center of the work. That means clear decision-making, careful stewardship, and ongoing
-          communication with donors and partners.
+          She has been an expert to and board member of several authorities and
+          committees such as the Delegation for Human Rights, the Swedish
+          National Knowledge Centre on Violence against Children, the Delegation
+          for the Employment of Young People and Newly Arrived Migrants, the
+          Swedish Enforcement Authority, the National Board of Institutional
+          Care, and the Monitoring Committee for The European Social Fund.
         </p>
-        <RouterLink class="team-button" to="/donate">Partner with us</RouterLink>
+
+        <p>
+          She served as Chair of 'Joining Forces' - an alliance of the six
+          largest child-focused international NGOs, is a Principal for the
+          Steering Committee for Humanitarian Response (SCHR) and was appointed
+          by United Nations Secretary-General as a member of the Scaling Up
+          Nutrition (SUN) Movement Lead Group. She is a Founder Director on the
+          Board of Save the Children Global Ventures to leverage new finance
+          models and catalyse private sector investment with the goal of
+          transforming the lives of the world's most disadvantaged children and
+          their communities.
+        </p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!--our global board -->
+ <section class="bg-white px-6 py-12 text-slate-950 sm:px-8 lg:px-16">
+    <div class="mx-auto max-w-[1200px]">
+      <h2 class="relative mb-7 pt-5 text-3xl font-extrabold uppercase leading-tight tracking-normal text-slate-950 before:absolute before:left-0 before:top-0 before:h-1 before:w-14 before:bg-red-600 sm:text-4xl">
+        OUR GLOBAL BOARD.
+      </h2>
+
+      <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
+        <p>
+          Save the Children International's executive team, led by Inger Ashing,
+          oversees our work to deliver on our ambition: a world where every last
+          child survives, learns and is protected.
+        </p>
+
+        <p>
+          We are committed to being open and accountable to our supporters,
+          partners, and most of all, children.
+        </p>
+
+        <p>
+          For more information about our executive team, global strategy and
+          financial statements, please see our latest
+          <a
+            href="#"
+            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
+          >
+            Trustees' Report
+          </a>
+          and
+          <a
+            href="#"
+            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
+          >
+            Accountability Report
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="bg-white px-6 pb-16 pt-2 text-slate-950 sm:px-8 lg:px-16">
+    <div class="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[240px_1fr] lg:gap-16">
+      <aside class="md:pt-2">
+        <img
+          class="mb-12 h-[222px] w-[222px] object-cover"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80"
+          alt="Inger Ashing"
+        />
+
+        <h3 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+          Inger Ashing
+        </h3>
+        <p class="mt-1 text-lg leading-7 text-slate-700">Chief Executive Officer</p>
+        <a
+          href="#"
+          aria-label="Inger Ashing on X"
+          class="mt-5 inline-flex text-2xl font-light leading-none text-red-600 transition-colors hover:text-red-700"
+        >
+          X
+        </a>
+      </aside>
+
+      <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
+        <p>
+          Inger Ashing is Chief Executive Officer (CEO) of Save the Children
+          International - the world's largest independent organisation working to
+          ensure every child survives, learns and is protected. A respected child
+          rights activist, she set up her own youth organisation at the age of
+          12, working against racism and violence at county level. She has been
+          associated with Save the Children for more than 25 years.
+        </p>
+
+        <p>
+          Previously Inger was Director General at the Swedish Agency against
+          Segregation, a Swedish government agency to reduce segregation and
+          social inequality. She has served as the National Coordinator for Youth
+          Not in Education or Employment, Deputy Director General of the Swedish
+          Agency for Youth and Civil Society and the CEO of the Global Child
+          Forum. Inger is also a member of the Ethics Council at The Swedish
+          Migration Agency.
+        </p>
+
+        <p>
+          She has been an expert to and board member of several authorities and
+          committees such as the Delegation for Human Rights, the Swedish
+          National Knowledge Centre on Violence against Children, the Delegation
+          for the Employment of Young People and Newly Arrived Migrants, the
+          Swedish Enforcement Authority, the National Board of Institutional
+          Care, and the Monitoring Committee for The European Social Fund.
+        </p>
+
+        <p>
+          She served as Chair of 'Joining Forces' - an alliance of the six
+          largest child-focused international NGOs, is a Principal for the
+          Steering Committee for Humanitarian Response (SCHR) and was appointed
+          by United Nations Secretary-General as a member of the Scaling Up
+          Nutrition (SUN) Movement Lead Group. She is a Founder Director on the
+          Board of Save the Children Global Ventures to leverage new finance
+          models and catalyse private sector investment with the goal of
+          transforming the lives of the world's most disadvantaged children and
+          their communities.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
+    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
+
+    <div class="relative mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
+        Stay Updated
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700 sm:text-lg">
+        Subscribe to our newsletter for updates on our programs and initiatives.
+      </p>
+
+      <div class="mt-8">
+        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
+          <label class="sr-only" for="team-newsletter-email">Email address</label>
+          <input
+            id="team-newsletter-email"
+            type="email"
+            placeholder="Enter your email"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+          />
+          <button
+            type="submit"
+            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Make a Difference Today"
+    subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
+    primaryCTA="Donate Now"
+    secondaryCTA="Learn More"
+    backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+  />
+ 
+
 </template>
 
 <script setup>
-const teamMembers = [
-  {
-    initials: 'PL',
-    group: 'Programs',
-    title: 'Program Lead',
-    description:
-      'Coordinates outreach, education support, and community initiatives so help reaches the right people at the right time.',
-  },
-  {
-    initials: 'CO',
-    group: 'Community',
-    title: 'Community Outreach Lead',
-    description:
-      'Works with local contacts, families, and volunteers to understand needs and strengthen trusted relationships.',
-  },
-  {
-    initials: 'DS',
-    group: 'Support',
-    title: 'Donor Stewardship Lead',
-    description:
-      'Supports communication with donors and helps make giving clear, respectful, and connected to visible impact.',
-  },
-  {
-    initials: 'FA',
-    group: 'Governance',
-    title: 'Finance & Accountability Advisor',
-    description:
-      'Helps guide responsible planning, record keeping, and careful use of resources entrusted to the foundation.',
-  },
-]
+import CTASection from '@/components/sections/CTASection.vue'
 </script>
-
-<style scoped>
-.team-page {
-  color: #1f2933;
-  background: #f8faf7;
-}
-
-.team-hero {
-  position: relative;
-  min-height: min(680px, 86vh);
-  display: grid;
-  align-items: end;
-  overflow: hidden;
-}
-
-.team-hero__image {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(9, 35, 32, 0.9), rgba(9, 35, 32, 0.56) 54%, rgba(9, 35, 32, 0.08)),
-    url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1800&q=80') center/cover;
-  transform: scale(1.02);
-}
-
-.team-hero__content {
-  position: relative;
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 136px 0 84px;
-  color: #ffffff;
-}
-
-.team-eyebrow,
-.section-kicker,
-.profile-label {
-  margin: 0 0 14px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.team-hero h1 {
-  max-width: 820px;
-  margin: 0;
-  font-size: clamp(2.5rem, 6.4vw, 6rem);
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.team-hero p:last-child {
-  max-width: 650px;
-  margin: 24px 0 0;
-  font-size: clamp(1.05rem, 2vw, 1.28rem);
-  line-height: 1.65;
-}
-
-.team-intro,
-.team-section,
-.accountability-section {
-  width: min(1120px, calc(100% - 32px));
-  margin: 0 auto;
-}
-
-.team-intro {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.82fr) minmax(0, 1.18fr);
-  gap: 56px;
-  padding: 88px 0 76px;
-}
-
-.section-kicker,
-.profile-label {
-  color: #b45309;
-}
-
-.team-intro h2,
-.section-heading h2,
-.accountability-section h2 {
-  margin: 0;
-  color: #102a43;
-  font-size: clamp(2rem, 4vw, 3.45rem);
-  line-height: 1.08;
-  letter-spacing: 0;
-}
-
-.team-intro__copy {
-  display: grid;
-  gap: 20px;
-}
-
-.team-intro__copy p,
-.leader-feature p,
-.team-card p,
-.accountability-section p {
-  margin: 0;
-  color: #52606d;
-  font-size: 1.05rem;
-  line-height: 1.78;
-}
-
-.team-section {
-  padding: 16px 0 88px;
-}
-
-.section-heading {
-  max-width: 700px;
-  margin-bottom: 38px;
-}
-
-.leader-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.82fr);
-  gap: 42px;
-  align-items: stretch;
-}
-
-.leader-feature__image {
-  min-height: 420px;
-  border-radius: 8px;
-  background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.28)),
-    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80') center/cover;
-}
-
-.leader-feature__content {
-  display: grid;
-  align-content: center;
-  gap: 18px;
-  padding: 40px;
-  border: 1px solid #d9e2d4;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.leader-feature h3,
-.team-card h3 {
-  margin: 0;
-  color: #102a43;
-  font-size: 1.55rem;
-  line-height: 1.18;
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.team-card {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  min-height: 330px;
-  padding: 26px;
-  border: 1px solid #d9e2d4;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.team-card__initials {
-  display: inline-grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #0f766e;
-  color: #ffffff;
-  font-weight: 900;
-}
-
-.accountability-section {
-  padding: 8px 0 104px;
-}
-
-.accountability-section__content {
-  display: grid;
-  justify-items: start;
-  gap: 20px;
-  max-width: 780px;
-  padding: 44px;
-  border-left: 6px solid #0f766e;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.team-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: 6px;
-  background: #0f766e;
-  color: #ffffff;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.team-button:hover {
-  background: #115e59;
-}
-
-@media (max-width: 980px) {
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .team-hero {
-    min-height: 78vh;
-  }
-
-  .team-hero__content {
-    padding: 112px 0 64px;
-  }
-
-  .team-intro,
-  .leader-feature {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .team-intro {
-    padding: 64px 0 56px;
-  }
-
-  .team-section {
-    padding-bottom: 68px;
-  }
-
-  .leader-feature__image {
-    min-height: 320px;
-  }
-
-  .leader-feature__content,
-  .accountability-section__content {
-    padding: 28px;
-  }
-}
-
-@media (max-width: 620px) {
-  .team-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .team-card {
-    min-height: auto;
-  }
-}
-</style>
