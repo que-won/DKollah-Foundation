@@ -1,21 +1,30 @@
 <template>
   <main class="impact-page">
-    <section class="impact-hero" aria-labelledby="impact-title">
-      <img
-        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1600&q=80"
-        alt=""
-      />
-      <div class="impact-hero__overlay" aria-hidden="true"></div>
-      <div class="container impact-hero__content">
-        <p class="impact-eyebrow">Our impact</p>
-        <h1 id="impact-title">Ensuring no child is left behind</h1>
-        <p>
-          We work with children, families, volunteers, and local partners to
-          understand what support is needed, respond with care, and build
-          practical pathways toward safety, learning, and opportunity.
-        </p>
-      </div>
-    </section>
+    <!-- Our Team banner -->
+  <section
+    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+    aria-labelledby="about-banner-title"
+  >
+    <img
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      alt="DKollah Foundation for Hope and Development"
+    />
+
+    <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
+
+    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
+       Our Impact
+      </h1>
+      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
+        DKollah Foundation for Hope and Development
+      </p>
+      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
+        Our impact 
+      </span>
+    </div>
+  </section>
 
     <section class="impact-intro section-padding" aria-labelledby="intro-title">
       <div class="container impact-intro__grid">
@@ -155,8 +164,53 @@
         </div>
       </div>
     </section>
+
+    <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
+    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
+
+    <div class="relative mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
+        Stay Updated
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700 sm:text-lg">
+        Subscribe to our newsletter for updates on our programs and initiatives.
+      </p>
+
+      <div class="mt-8">
+        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
+          <label class="sr-only" for="team-newsletter-email">Email address</label>
+          <input
+            id="team-newsletter-email"
+            type="email"
+            placeholder="Enter your email"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+          />
+          <button
+            type="submit"
+            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Make a Difference Today"
+    subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
+    primaryCTA="Donate Now"
+    secondaryCTA="Learn More"
+    backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+  />
+ 
   </main>
 </template>
+
+<script setup>
+import CTASection from '@/components/sections/CTASection.vue'
+</script>
 
 <style scoped>
 .impact-page {
