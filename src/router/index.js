@@ -155,6 +155,24 @@ const routes = [
     },
   },
   {
+    path: '/report',
+    name: 'Report',
+    alias: '/reports',
+    component: () => import('../views/Report.vue')
+  },
+  {
+    path: '/volunteer',
+    name: 'BecomeVolunteer',
+    alias: ['/become-volunteer', '/becomeVolunteer', '/volunteers'],
+    component: () => import('../views/becomeVolunteer.vue')
+  },
+  {
+    path: '/impact-stories',
+    name: 'ImpactStories',
+    alias: ['/impact', '/impactStories'],
+    component: () => import('../views/impact.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('../views/NotFound.vue'),
