@@ -1,16 +1,31 @@
 <template>
+  
   <main class="volunteer-page">
-    <section class="volunteer-hero" aria-labelledby="volunteer-title">
-      <div class="volunteer-hero__image" aria-hidden="true"></div>
-      <div class="volunteer-hero__content">
-        <p class="volunteer-eyebrow">Become a volunteer</p>
-        <h1 id="volunteer-title">Give your time where it can meet real needs</h1>
-        <p>
-          Volunteers help DKollah Foundation show up for communities through outreach, events,
-          education support, donations drives, and hands-on service.
-        </p>
-      </div>
-    </section>
+   <!-- Our Team banner -->
+  <section
+    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+    aria-labelledby="about-banner-title"
+  >
+    <img
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      alt="DKollah Foundation for Hope and Development"
+    />
+
+    <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
+
+    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="about-banner-title" class="text-4xl font-extrabold leading-none tracking-normal sm:text-5xl lg:text-6xl">
+       Become a Volunteer
+      </h1>
+      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
+        DKollah Foundation for Hope and Development
+      </p>
+      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
+        Become a volunteer and help us make a difference in the lives of those in need.
+      </span>
+    </div>
+  </section>
 
     <section class="volunteer-intro" aria-label="Volunteer overview">
       <div>
@@ -29,7 +44,7 @@
       </div>
     </section>
 
-    <section class="opportunities-section" aria-labelledby="opportunities-title">
+    <!-- <section class="opportunities-section" aria-labelledby="opportunities-title">
       <div class="section-heading">
         <p class="section-kicker">Opportunities</p>
         <h2 id="opportunities-title">Ways to volunteer</h2>
@@ -44,7 +59,68 @@
           </div>
         </article>
       </div>
-    </section>
+    </section> -->
+
+    <section class="volunteer-steps-section">
+    <div class="volunteer-steps-header">
+      <p class="volunteer-steps-kicker">Join our volunteer community</p>
+      <h2>Make a difference in 3 simple steps</h2>
+      <p>
+        Choose where you want to serve, connect with our team, and help support
+        families and communities through hands-on action.
+      </p>
+    </div>
+
+    <div class="volunteer-steps-layout">
+      <div class="volunteer-steps-images" aria-hidden="true">
+        <img
+          class="volunteer-steps-image volunteer-steps-image--main"
+          src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=720&q=80"
+          alt=""
+        />
+        <img
+          class="volunteer-steps-image volunteer-steps-image--small"
+          src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=520&q=80"
+          alt=""
+        />
+      </div>
+
+      <div class="volunteer-steps-list">
+        <article class="volunteer-step">
+          <span class="volunteer-step-number">1</span>
+          <div>
+            <h3>Step 1: Choose an Opportunity</h3>
+            <p>
+              Pick a program or service area that matches your skills,
+              interests, and availability.
+            </p>
+          </div>
+        </article>
+
+        <article class="volunteer-step">
+          <span class="volunteer-step-number">2</span>
+          <div>
+            <h3>Step 2: Connect With Our Team</h3>
+            <p>
+              Send your details so we can guide you through orientation,
+              scheduling, and the best place to serve.
+            </p>
+          </div>
+        </article>
+
+        <article class="volunteer-step">
+          <span class="volunteer-step-number">3</span>
+          <div>
+            <h3>Step 3: Serve With Impact</h3>
+            <p>
+              Join local outreach, support community programs, and help create
+              meaningful change.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
     <section class="volunteer-form-section" aria-labelledby="volunteer-form-title">
       <div class="volunteer-form-section__media" aria-hidden="true"></div>
@@ -86,12 +162,52 @@
         </form>
       </div>
     </section>
+    <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
+    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
+
+    <div class="relative mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
+        Stay Updated
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700 sm:text-lg">
+        Subscribe to our newsletter for updates on our programs and initiatives.
+      </p>
+
+      <div class="mt-8">
+        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
+          <label class="sr-only" for="team-newsletter-email">Email address</label>
+          <input
+            id="team-newsletter-email"
+            type="email"
+            placeholder="Enter your email"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+          />
+          <button
+            type="submit"
+            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Make a Difference Today"
+    subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
+    primaryCTA="Donate Now"
+    secondaryCTA="Learn More"
+    backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
+  />
+ 
   </main>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-
+import CTASection from '@/components/sections/CTASection.vue'
 const volunteerSubmitted = ref(false)
 
 const opportunities = [
@@ -351,6 +467,207 @@ const opportunities = [
 
   .volunteer-form-panel {
     padding: 28px;
+  }
+}
+</style>
+<style scoped>
+.volunteer-steps-section {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 20px;
+  background:
+    radial-gradient(circle at 9% 18%, rgba(109, 93, 252, 0.12) 0 90px, transparent 92px),
+    radial-gradient(circle at 88% 20%, rgba(217, 164, 65, 0.14) 0 115px, transparent 117px),
+    radial-gradient(circle at 82% 88%, rgba(37, 99, 235, 0.1) 0 150px, transparent 152px),
+    #fbfaf7;
+  color: #171717;
+}
+
+.volunteer-steps-section::before,
+.volunteer-steps-section::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border-radius: 999px;
+}
+
+.volunteer-steps-section::before {
+  top: 72px;
+  left: max(-92px, -7vw);
+  width: 220px;
+  height: 220px;
+  border: 28px solid rgba(109, 93, 252, 0.12);
+}
+
+.volunteer-steps-section::after {
+  right: max(-120px, -8vw);
+  bottom: 58px;
+  width: 280px;
+  height: 280px;
+  border: 34px solid rgba(217, 164, 65, 0.16);
+}
+
+.volunteer-steps-header {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.volunteer-steps-kicker {
+  margin: 0 0 10px;
+  color: #6c6f78;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.volunteer-steps-header h2 {
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.volunteer-steps-header p:last-child {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.volunteer-steps-layout {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.volunteer-steps-images {
+  position: relative;
+  min-height: 390px;
+}
+
+.volunteer-steps-images::before,
+.volunteer-steps-images::after {
+  position: absolute;
+  content: "";
+  border-radius: 999px;
+  background: #2563eb;
+  z-index: 2;
+}
+
+.volunteer-steps-images::before {
+  top: 34px;
+  left: 18px;
+  width: 18px;
+  height: 18px;
+  box-shadow: 10px -12px 0 #f59e0b;
+}
+
+.volunteer-steps-images::after {
+  right: 52px;
+  bottom: 42px;
+  width: 14px;
+  height: 14px;
+  box-shadow: 13px 10px 0 #f59e0b;
+}
+
+.volunteer-steps-image {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+  border: 6px solid #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 22px 45px rgba(17, 24, 39, 0.16);
+}
+
+.volunteer-steps-image--main {
+  top: 36px;
+  right: 10px;
+  width: min(76%, 330px);
+  aspect-ratio: 0.78;
+}
+
+.volunteer-steps-image--small {
+  left: 0;
+  bottom: 32px;
+  width: min(52%, 230px);
+  aspect-ratio: 0.86;
+}
+
+.volunteer-steps-list {
+  display: grid;
+  gap: 26px;
+}
+
+.volunteer-step {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.volunteer-step-number {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #6d5dfc;
+  border-radius: 50%;
+  color: #6d5dfc;
+  background: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(109, 93, 252, 0.18);
+}
+
+.volunteer-step h3 {
+  margin: 0 0 7px;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.volunteer-step p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .volunteer-steps-section {
+    padding: 56px 18px;
+  }
+
+  .volunteer-steps-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .volunteer-steps-images {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 520px) {
+  .volunteer-step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .volunteer-step-number {
+    width: 38px;
+    height: 38px;
   }
 }
 </style>

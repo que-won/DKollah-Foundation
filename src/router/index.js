@@ -164,7 +164,7 @@ const routes = [
     path: '/volunteer',
     name: 'BecomeVolunteer',
     alias: ['/become-volunteer', '/becomeVolunteer', '/volunteers'],
-    component: () => import('../views/becomeVolunteer.vue')
+    component: () => import('../views/BecomeVolunteer.vue')
   },
   {
     path: '/impact-stories',

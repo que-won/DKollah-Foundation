@@ -107,7 +107,6 @@ const navSections = [
     id: 'who-we-are',
     label: 'WHO WE ARE',
     items: [
-      { label: 'Who We Are', to: '/who-we-are' },
       { label: 'About Us', to: '/about' },
       { label: 'Our Team', to: '/team' },
       { label: 'Contact', to: '/contact' },
@@ -117,7 +116,7 @@ const navSections = [
     id: 'what-we-do',
     label: 'WHAT WE DO',
     items: [
-      { label: 'What We Do', to: '/what-we-do' },
+     
       { label: 'Programs', to: '/programs' },
       { label: 'Projects', to: '/projects' },
       { label: 'Donation Safety', to: '/donate' },
@@ -127,7 +126,6 @@ const navSections = [
     id: 'stories',
     label: 'STORIES',
     items: [
-      { label: 'Stories', to: '/stories' },
       { label: 'Impact Stories', to: '/impact-stories' },
       { label: 'News', to: '/news' },
     ],
@@ -136,7 +134,6 @@ const navSections = [
     id: 'research-report',
     label: 'RESEARCH & REPORT',
     items: [
-      { label: 'Research & Report', to: '/research-report' },
       { label: 'Reports', to: '/reports' },
       { label: 'Research', to: '/research' },
     ],
@@ -145,7 +142,6 @@ const navSections = [
     id: 'take-action',
     label: 'TAKE ACTION',
     items: [
-      { label: 'Take Action', to: '/take-action' },
       { label: 'Donate', to: '/donate' },
       { label: 'Volunteer', to: '/volunteer' },
       { label: 'Partner With Us', to: '/partner' },
