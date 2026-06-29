@@ -14,13 +14,13 @@
 
     <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
       <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
-       Our Team
+       Our Projects
       </h1>
       <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
         DKollah Foundation for Hope and Development
       </p>
       <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
-        our team is made up of dedicated professionals who are passionate.
+        our project is to help community access school supplies, learning support, mentoring,
       </span>
     </div>
   </section>
@@ -50,7 +50,7 @@
       <div class="container">
         <div class="work-section-heading">
           <div class="work-rule" aria-hidden="true"></div>
-          <h2 id="programmes-title">Our programme areas</h2>
+          <h2 id="programmes-title">Our programs areas</h2>
         </div>
 
         <div class="work-card-grid">

@@ -265,6 +265,7 @@ const closeMobileNav = () => {
 .site-navbar__section-button:hover,
 .site-navbar__section-button.is-active {
   background: rgba(255, 255, 255, 0.16);
+  border-bottom: 4px solid #043752;
 }
 
 .site-navbar__search svg {
@@ -321,6 +322,7 @@ const closeMobileNav = () => {
   letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
+  
 }
 
 .site-navbar__section-button svg {
@@ -349,6 +351,8 @@ const closeMobileNav = () => {
   border-radius: 6px;
   background: #e8f8fe;
   color: #0f172a;
+ 
+  
 }
 
 .site-navbar__current span {
@@ -373,6 +377,7 @@ const closeMobileNav = () => {
   font-size: 0.92rem;
   font-weight: 800;
   text-decoration: none;
+  
 }
 
 .site-navbar__dropdown-link:hover,
@@ -407,10 +412,12 @@ const closeMobileNav = () => {
     align-items: stretch;
     padding: 0.5rem 1rem 1rem;
     background: #32b9e8;
+    
   }
 
   .site-navbar__sections.is-open {
     display: flex;
+    
   }
 
   .site-navbar__section {

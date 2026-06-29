@@ -15,7 +15,7 @@
 
     <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
       <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
-       Our Programe
+       Our Programs
       </h1>
       <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
         DKollah Foundation for Hope and Development
