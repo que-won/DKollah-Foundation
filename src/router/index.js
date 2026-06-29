@@ -170,7 +170,7 @@ const routes = [
     path: '/impact-stories',
     name: 'ImpactStories',
     alias: ['/impact', '/impactStories'],
-    component: () => import('../views/impact.vue')
+    component: () => import('../views/OurImpact.vue')
   },
   {
     path: '/:pathMatch(.*)*',
