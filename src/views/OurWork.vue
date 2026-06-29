@@ -6,7 +6,7 @@
   >
     <img
       class="absolute inset-0 -z-20 h-full w-full object-cover"
-      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-community-working-together.jpg_brev0d.jpg"
       alt="DKollah Foundation for Hope and Development"
     />
 
