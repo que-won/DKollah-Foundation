@@ -11,9 +11,16 @@
         <span class="site-navbar__brand-name">DKollah Foundation for Hope & Development</span>
       </RouterLink>
 
-      <RouterLink to="/donate" class="site-navbar__donate">
-        Donate
+      <section class="site-navbar__donate-section">
+      <RouterLink to="/news" class="site-navbar__news">
+          News
       </RouterLink>
+      <RouterLink to="/donate" class="site-navbar__donate">
+          Donate
+      </RouterLink>
+      </section>
+     
+      
     </div>
 
     <nav class="site-navbar__bar" aria-label="Main navigation">
@@ -119,7 +126,6 @@ const navSections = [
      
       { label: 'Programs', to: '/programs' },
       { label: 'Projects', to: '/projects' },
-      { label: 'Donation Safety', to: '/donate' },
     ],
   },
   {
@@ -142,7 +148,7 @@ const navSections = [
     id: 'take-action',
     label: 'TAKE ACTION',
     items: [
-      { label: 'Donate', to: '/donate' },
+  { label: 'Donate', to: '/donate' },
       { label: 'Volunteer', to: '/volunteer' },
       { label: 'Partner With Us', to: '/partner' },
     ],
@@ -208,7 +214,7 @@ const closeMobileNav = () => {
   height: 54px;
   place-items: center;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 50%;
   background: #ffffff;
 }
 
@@ -226,19 +232,30 @@ const closeMobileNav = () => {
   white-space: nowrap;
 }
 
-.site-navbar__donate {
+.site-navbar__donate-section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 42px;
   padding: 0 1.2rem;
-  border-radius: 6px;
-  background: #ea580c;
+  
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 900;
   text-decoration: none;
   text-transform: uppercase;
+}
+.site-navbar__donate-section .site-navbar__donate {
+  color: #ffffff;
+   background: #ea580c;
+   padding:  0.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.site-navbar__donate-section .site-navbar__news {
+  margin-right: 1rem;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .site-navbar__bar {
@@ -456,6 +473,79 @@ const closeMobileNav = () => {
     min-height: 38px;
     padding: 0 0.85rem;
     font-size: 0.78rem;
+  }
+}
+</style>
+<style scoped>
+.top-news-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-right: 14px;
+  padding: 0 22px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.top-news-button:hover {
+  background: #ffffff;
+  color: #0b4668;
+}
+
+.topbar-news-button {
+  position: fixed;
+  top: 25px;
+  right: 300px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  height: 52px;
+  padding: 0 24px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.topbar-news-button:hover {
+  background: #ffffff;
+  color: #0b4668;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .topbar-news-button {
+    top: 22px;
+    right: 180px;
+    min-width: 86px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-news-button {
+    display: none;
   }
 }
 </style>

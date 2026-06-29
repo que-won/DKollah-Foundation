@@ -173,6 +173,11 @@ const routes = [
     component: () => import('../views/OurImpact.vue')
   },
   {
+    path: '/news',
+    name: 'News',
+    component: () => import('../views/News.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('../views/NotFound.vue'),
