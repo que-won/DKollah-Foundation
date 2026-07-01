@@ -1,502 +1,297 @@
 <template>
-  <main class="impact-page">
-    <!-- Our Team banner -->
-  <section
-    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
-    aria-labelledby="about-banner-title"
-  >
-    <img
-      class="absolute inset-0 -z-20 h-full w-full object-cover"
-      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
-      alt="DKollah Foundation for Hope and Development"
-    />
+  <main class="bg-slate-50 text-slate-900">
+    <section class="relative overflow-hidden bg-[#0A3B5F] text-white">
+      <div class="absolute inset-0 opacity-15">
+        <div class="absolute inset-0 bg-[linear-gradient(120deg,transparent_0%,transparent_58%,#32B9E8_58%,#32B9E8_59%,transparent_59%,transparent_100%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.35)_1px,transparent_0)] bg-[length:28px_28px]"></div>
+      </div>
 
-    <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
-
-    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
-      <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
-       Our Impact
-      </h1>
-      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
-        DKollah Foundation for Hope and Development
-      </p>
-      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
-        Our impact 
-      </span>
-    </div>
-  </section>
-
-    <section class="impact-intro section-padding" aria-labelledby="intro-title">
-      <div class="container impact-intro__grid">
+      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
         <div>
-          <div class="impact-rule" aria-hidden="true"></div>
-          <h2 id="intro-title">Creating lasting change, together</h2>
-        </div>
-        <div class="impact-intro__copy">
-          <p>
-            The DKollah Foundation focuses on support that can be seen and felt:
-            a child returning to class with supplies, a family receiving food
-            and care during a difficult season, a young person finding a mentor,
-            or a community coming together around children who need protection.
+          <p class="mb-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
+            Our Impact
           </p>
-          <p>
-            Our impact grows through relationships. We listen, respond, learn,
-            and keep improving the way support reaches the children and families
-            who need it most.
+          <h1 class="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            Real stories of hope, dignity, and community progress
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-blue-50">
+            Explore how DKollah Foundation for Hope & Development works with families,
+            youth, farmers, and local leaders to create practical change across Liberia.
           </p>
         </div>
-      </div>
-    </section>
 
-    <section class="impact-feature" aria-labelledby="feature-title">
-      <div class="container impact-feature__grid">
-        <div class="impact-feature__image">
+        <div class="overflow-hidden rounded-2xl bg-white/10 p-3 ring-1 ring-white/20">
           <img
-            src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1200&q=80"
-            alt=""
+            :src="heroImage"
+            alt="Community members participating in a development program"
+            class="h-80 w-full rounded-xl object-cover shadow-2xl lg:h-[420px]"
           />
         </div>
-        <div class="impact-feature__copy">
-          <p class="impact-eyebrow">A child-centred promise</p>
-          <h2 id="feature-title">Support that meets children where they are</h2>
-          <p>
-            Every programme begins with a simple question: what would help this
-            child thrive today and keep moving forward tomorrow? The answer may
-            be school materials, nutrition support, mentoring, family outreach,
-            or trusted adults working together to make a child safer.
-          </p>
-          <RouterLink to="/our-work">See our work</RouterLink>
+      </div>
+    </section>
+
+    <section class="border-b border-slate-200 bg-white">
+      <div class="mx-auto grid max-w-7xl gap-5 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div v-for="stat in stats" :key="stat.label" class="rounded-2xl bg-slate-50 p-6 text-center ring-1 ring-slate-200">
+          <p class="text-4xl font-black text-[#0A3B5F]">{{ stat.value }}</p>
+          <p class="mt-2 text-sm font-semibold text-slate-600">{{ stat.label }}</p>
         </div>
       </div>
     </section>
 
-    <section class="impact-metrics section-padding" aria-labelledby="metrics-title">
-      <div class="container">
-        <div class="impact-section-heading">
-          <div class="impact-rule" aria-hidden="true"></div>
-          <h2 id="metrics-title">How we measure impact</h2>
-        </div>
-
-        <div class="impact-metric-grid">
-          <article>
-            <strong>Education</strong>
-            <span>Children supported with learning materials, tutoring, and mentoring.</span>
-          </article>
-          <article>
-            <strong>Care</strong>
-            <span>Families reached with food, essentials, referrals, and practical help.</span>
-          </article>
-          <article>
-            <strong>Safety</strong>
-            <span>Communities engaged around child protection and trusted support.</span>
-          </article>
-          <article>
-            <strong>Partnership</strong>
-            <span>Local groups, donors, and volunteers mobilized around shared goals.</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="impact-stories section-padding" aria-labelledby="stories-title">
-      <div class="container">
-        <div class="impact-section-heading">
-          <div class="impact-rule" aria-hidden="true"></div>
-          <h2 id="stories-title">Stories of impact</h2>
-        </div>
-
-        <div class="impact-story-list">
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Helping children stay connected to school</h3>
-              <p>
-                School support can remove the small barriers that keep children
-                from learning: notebooks, uniforms, tutoring, encouragement, and
-                a caring adult who notices when a child needs help.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Standing with families in difficult seasons</h3>
-              <p>
-                When families face hardship, timely support can help protect
-                children from hunger, stress, unsafe choices, and interrupted
-                education.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Growing impact through partnership</h3>
-              <p>
-                Volunteers, donors, churches, schools, and community partners
-                make the work stronger, more responsive, and more sustainable.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="impact-cta section-padding" aria-labelledby="impact-cta-title">
-      <div class="container impact-cta__inner">
-        <h2 id="impact-cta-title">Help create the next story of impact</h2>
-        <p>
-          Your support helps children receive care, learning, protection, and
-          hope when it matters most.
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-wide text-[#32B9E8]">Featured story</p>
+        <h2 class="mt-2 text-3xl font-bold text-[#0A3B5F]">Community-led change in action</h2>
+        <p class="mt-4 text-slate-600">
+          These stories highlight local voices, measurable results, and the partnerships
+          behind DKollah Foundation's work.
         </p>
-        <div class="impact-cta__actions">
-          <RouterLink to="/donate">Donate now</RouterLink>
-          <RouterLink to="/partner">Partner with us</RouterLink>
+      </div>
+
+      <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:grid lg:grid-cols-[1fr_1fr]">
+        <img
+          :src="featuredStory.image"
+          :alt="featuredStory.title"
+          class="h-80 w-full object-cover lg:h-full"
+        />
+        <div class="flex flex-col justify-center p-6 md:p-8 lg:p-10">
+          <div class="mb-4 flex flex-wrap gap-2">
+            <span class="rounded-full bg-[#0A3B5F]/10 px-3 py-1 text-xs font-bold text-[#0A3B5F]">
+              {{ featuredStory.location }}
+            </span>
+            <span class="rounded-full bg-[#32B9E8]/15 px-3 py-1 text-xs font-bold text-[#087EA4]">
+              {{ featuredStory.category }}
+            </span>
+          </div>
+          <h3 class="text-2xl font-bold leading-snug text-[#0A3B5F] md:text-3xl">
+            {{ featuredStory.title }}
+          </h3>
+          <p class="mt-4 leading-7 text-slate-600">{{ featuredStory.description }}</p>
+          <a
+            href="#stories"
+            class="mt-7 inline-flex w-fit items-center justify-center rounded-xl bg-[#0A3B5F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#32B9E8] hover:text-[#062C47] focus:outline-none focus:ring-4 focus:ring-cyan-100"
+          >
+            Explore More Stories
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section id="stories" class="bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-wide text-[#32B9E8]">Latest impact</p>
+            <h2 class="mt-2 text-3xl font-bold text-[#0A3B5F]">Stories from the field</h2>
+          </div>
+          <p class="max-w-2xl text-slate-600">
+            Read about the people, places, and programs shaping stronger communities
+            through education, health, agriculture, and youth empowerment.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <article
+            v-for="story in stories"
+            :key="story.title"
+            class="group flex h-full flex-col overflow-hidden rounded-2xl bg-slate-50 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div class="overflow-hidden">
+              <img
+                :src="story.image"
+                :alt="story.title"
+                loading="lazy"
+                class="h-60 w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="mb-4 flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-[#32B9E8]/15 px-3 py-1 text-xs font-bold text-[#087EA4]">
+                  {{ story.category }}
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {{ story.location }}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold leading-snug text-[#0A3B5F]">{{ story.title }}</h3>
+              <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{{ story.description }}</p>
+              <a
+                :href="story.link"
+                class="mt-6 inline-flex w-fit items-center justify-center rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-[#0A3B5F] transition hover:border-[#32B9E8] hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100"
+              >
+                Read Story
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
-    <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
-    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
-
-    <div class="relative mx-auto max-w-2xl text-center">
-      <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
-        Stay Updated
-      </h2>
-      <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-700 sm:text-lg">
-        Subscribe to our newsletter for updates on our programs and initiatives.
-      </p>
-
-      <div class="mt-8">
-        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
-          <label class="sr-only" for="team-newsletter-email">Email address</label>
-          <input
-            id="team-newsletter-email"
-            type="email"
-            placeholder="Enter your email"
-            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
-          />
-          <button
-            type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+    <section class="bg-slate-50">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div
+            v-for="pillar in pillars"
+            :key="pillar.title"
+            class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200"
           >
-            Subscribe
-          </button>
-        </form>
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#32B9E8]/15 text-[#0A3B5F]">
+              <component :is="pillar.icon" class="h-6 w-6" />
+            </div>
+            <h3 class="text-xl font-bold text-[#0A3B5F]">{{ pillar.title }}</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-600">{{ pillar.description }}</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <CTASection
-    title="Make a Difference Today"
-    subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
-    primaryCTA="Donate Now"
-    secondaryCTA="Learn More"
-    backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
-  />
- 
+    <section class="bg-[#0A3B5F] text-white">
+      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-bold">Help us create more impact stories</h2>
+          <p class="mt-4 text-lg leading-8 text-blue-50">
+            Partner with DKollah Foundation to expand practical support for children,
+            youth, women, farmers, and underserved communities.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href="/partner"
+            class="inline-flex items-center justify-center rounded-xl bg-[#32B9E8] px-6 py-3 text-sm font-bold text-[#062C47] transition hover:bg-white focus:outline-none focus:ring-4 focus:ring-cyan-200"
+          >
+            Partner With Us
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#0A3B5F] focus:outline-none focus:ring-4 focus:ring-white/30"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </template>
 
 <script setup>
-import CTASection from '@/components/sections/CTASection.vue'
+import { defineComponent, h } from 'vue'
+
+const heroImage =
+  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80'
+
+const stats = [
+  { value: '25+', label: 'Communities Reached' },
+  { value: '8,000+', label: 'Lives Touched' },
+  { value: '40+', label: 'Local Volunteers' },
+  { value: '12', label: 'Program Areas' },
+]
+
+const featuredStory = {
+  title: 'A stronger path for families through local partnership',
+  category: 'Community Development',
+  location: 'Liberia',
+  image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80',
+  description:
+    'Through community listening sessions, targeted support, and partner coordination, families are gaining better access to learning opportunities, health information, and practical resources that support long-term resilience.',
+}
+
+const stories = [
+  {
+    title: 'Keeping children connected to learning',
+    category: 'Education',
+    location: 'Youth Programs',
+    image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Community volunteers and caregivers are helping children stay engaged in school through mentoring, supplies, and family-centered support.',
+    link: '#education-story',
+  },
+  {
+    title: 'Health outreach that starts with trust',
+    category: 'Health',
+    location: 'Community Health',
+    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Local outreach activities make health messages easier to understand and help families connect with prevention and referral services.',
+    link: '#health-story',
+  },
+  {
+    title: 'Farmers building more secure livelihoods',
+    category: 'Agriculture',
+    location: 'Rural Communities',
+    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Training, collaboration, and practical support are helping farmers strengthen food security and improve household income opportunities.',
+    link: '#agriculture-story',
+  },
+  {
+    title: 'Young leaders shaping local solutions',
+    category: 'Gender & Youth',
+    location: 'Leadership',
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Youth participants are gaining confidence, organizing peer activities, and contributing to development priorities in their communities.',
+    link: '#youth-story',
+  },
+  {
+    title: 'Women strengthening community resilience',
+    category: 'Women Empowerment',
+    location: 'Local Groups',
+    image: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Women-led groups are sharing knowledge, supporting families, and creating pathways for stronger participation in community decisions.',
+    link: '#women-story',
+  },
+  {
+    title: 'Partnerships that turn plans into progress',
+    category: 'Partnerships',
+    location: 'Foundation Network',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Collaboration with local stakeholders helps align resources, reduce duplication, and move community priorities from ideas into action.',
+    link: '#partnership-story',
+  },
+]
+
+const pillars = [
+  {
+    title: 'Human-centered storytelling',
+    description:
+      'Stories focus on the people behind the progress, showing dignity, voice, and community ownership.',
+    icon: createIcon('M12 21s-7-4.35-9-9a5.5 5.5 0 0 1 9-6.32A5.5 5.5 0 0 1 21 12c-2 4.65-9 9-9 9Z'),
+  },
+  {
+    title: 'Evidence with context',
+    description:
+      'Impact is presented with program context, local realities, and clear outcomes that partners can understand.',
+    icon: createIcon('M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-7'),
+  },
+  {
+    title: 'Built for partnership',
+    description:
+      'Each story helps donors, partners, and community leaders see where collaboration can deepen results.',
+    icon: createIcon('M8 12h8M12 8v8M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z'),
+  },
+]
+
+function createIcon(path) {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          'svg',
+          {
+            viewBox: '0 0 24 24',
+            fill: 'none',
+            stroke: 'currentColor',
+            'stroke-width': '2',
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            'aria-hidden': 'true',
+          },
+          [h('path', { d: path })],
+        )
+    },
+  })
+}
 </script>
-
-<style scoped>
-.impact-page {
-  background: #ffffff;
-  color: #101820;
-}
-
-.impact-hero {
-  position: relative;
-  min-height: 630px;
-  overflow: hidden;
-  color: #ffffff;
-  isolation: isolate;
-}
-
-.impact-hero img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.impact-hero__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(8, 20, 33, 0.9), rgba(8, 20, 33, 0.5) 58%, rgba(8, 20, 33, 0.16));
-}
-
-.impact-hero__content {
-  display: grid;
-  align-content: center;
-  min-height: 630px;
-  padding-top: 5rem;
-  padding-bottom: 4rem;
-}
-
-.impact-eyebrow {
-  margin: 0 0 0.8rem;
-  color: #ffd45a;
-  font-size: 0.85rem;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.impact-hero h1 {
-  max-width: 850px;
-  margin: 0;
-  font-size: clamp(3rem, 8vw, 6rem);
-  font-weight: 950;
-  line-height: 0.98;
-  text-transform: uppercase;
-}
-
-.impact-hero p:last-child {
-  max-width: 710px;
-  margin: 1.2rem 0 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1.12rem;
-  line-height: 1.7;
-}
-
-.impact-rule {
-  width: 48px;
-  height: 4px;
-  margin-bottom: 0.7rem;
-  background: #e12a20;
-}
-
-.impact-intro__grid,
-.impact-feature__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 6vw, 5rem);
-}
-
-.impact-intro h2,
-.impact-feature h2,
-.impact-metrics h2,
-.impact-stories h2,
-.impact-cta h2 {
-  margin: 0;
-  color: #101820;
-  font-size: clamp(2rem, 4vw, 3.45rem);
-  font-weight: 950;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.impact-intro__copy {
-  display: grid;
-  gap: 1rem;
-}
-
-.impact-intro__copy p,
-.impact-feature p,
-.impact-metric-grid span,
-.impact-story-list p,
-.impact-cta p {
-  margin: 0;
-  color: #36413d;
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-.impact-feature {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
-  background: #f5f2eb;
-}
-
-.impact-feature__image {
-  min-height: 430px;
-  overflow: hidden;
-}
-
-.impact-feature__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.impact-feature__copy {
-  align-self: center;
-}
-
-.impact-feature__copy .impact-eyebrow {
-  color: #e12a20;
-}
-
-.impact-feature p {
-  max-width: 640px;
-  margin-top: 1rem;
-}
-
-.impact-feature a,
-.impact-cta__actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  margin-top: 1.35rem;
-  padding: 0 1.35rem;
-  border-radius: 4px;
-  background: #e12a20;
-  color: #ffffff;
-  font-weight: 950;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.impact-feature a:hover,
-.impact-cta__actions a:hover {
-  background: #c9221a;
-}
-
-.impact-section-heading {
-  max-width: 780px;
-  margin-bottom: 1.4rem;
-}
-
-.impact-metric-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.impact-metric-grid article {
-  min-height: 210px;
-  padding: 1.35rem;
-  border-top: 5px solid #e12a20;
-  border-radius: 8px;
-  background: #f5f2eb;
-}
-
-.impact-metric-grid strong {
-  display: block;
-  margin-bottom: 0.75rem;
-  color: #101820;
-  font-size: 1.45rem;
-  font-weight: 950;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.impact-stories {
-  background: #ffffff;
-}
-
-.impact-story-list {
-  display: grid;
-  gap: 1.15rem;
-}
-
-.impact-story-list article {
-  display: grid;
-  grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
-  gap: 1.4rem;
-  align-items: center;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid #d8d8d8;
-}
-
-.impact-story-list img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-}
-
-.impact-story-list h3 {
-  margin: 0 0 0.55rem;
-  color: #101820;
-  font-size: clamp(1.45rem, 3vw, 2.15rem);
-  font-weight: 950;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.impact-cta {
-  background: #101820;
-  color: #ffffff;
-  text-align: center;
-}
-
-.impact-cta h2,
-.impact-cta p {
-  color: #ffffff;
-}
-
-.impact-cta__inner {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  max-width: 820px;
-}
-
-.impact-cta p {
-  max-width: 620px;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.impact-cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  justify-content: center;
-}
-
-.impact-cta__actions a:last-child {
-  border: 1px solid #ffffff;
-  background: transparent;
-}
-
-.impact-cta__actions a:last-child:hover {
-  background: #ffffff;
-  color: #101820;
-}
-
-@media (max-width: 980px) {
-  .impact-metric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .impact-hero,
-  .impact-hero__content {
-    min-height: 550px;
-  }
-
-  .impact-intro__grid,
-  .impact-feature__grid,
-  .impact-story-list article {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .impact-hero h1 {
-    font-size: clamp(2.45rem, 14vw, 4rem);
-  }
-
-  .impact-metric-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

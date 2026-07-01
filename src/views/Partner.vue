@@ -13,7 +13,7 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-6 w-full max-w-[680px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+    <div class="mx-6 w-full max-w-[680px] bg-[#0f4c81]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
       <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
        Partner with Us
       </h1>
@@ -88,6 +88,103 @@
       </div>
     </section>
 
+    <section class="partner-priorities section-padding" aria-labelledby="priorities-title">
+      <div class="container">
+        <div class="partner-section-heading">
+          <div class="partner-rule" aria-hidden="true"></div>
+          <h2 id="priorities-title">What your partnership can support</h2>
+        </div>
+
+        <div class="partner-priority-grid">
+          <article>
+            <span>01</span>
+            <h3>Education access</h3>
+            <p>
+              Help provide school materials, learning support, scholarships,
+              mentorship, and safe opportunities for young people to keep growing.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Family relief</h3>
+            <p>
+              Support food, clothing, emergency assistance, and practical care
+              for families facing hardship.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Community outreach</h3>
+            <p>
+              Strengthen local programs, youth events, volunteer mobilization,
+              and direct service in communities we work alongside.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner-steps-section" aria-labelledby="partner-steps-title">
+      <div class="partner-steps-header">
+        <p class="partner-steps-kicker">Build with us</p>
+        <h2 id="partner-steps-title">Start a partnership in 3 simple steps</h2>
+        <p>
+          Share your goals, shape a clear plan with our team, and support work
+          that reaches children, families, and communities with care.
+        </p>
+      </div>
+
+      <div class="partner-steps-layout">
+        <div class="partner-steps-images" aria-hidden="true">
+          <img
+            class="partner-steps-image partner-steps-image--main"
+            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=720&q=80"
+            alt=""
+          />
+          <img
+            class="partner-steps-image partner-steps-image--small"
+            src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=520&q=80"
+            alt=""
+          />
+        </div>
+
+        <div class="partner-steps-list">
+          <article class="partner-step">
+            <span class="partner-step-number">1</span>
+            <div>
+              <h3>Step 1: Tell us your vision</h3>
+              <p>
+                Let us know whether you want to fund a program, sponsor a
+                project, organize a drive, or offer professional support.
+              </p>
+            </div>
+          </article>
+
+          <article class="partner-step">
+            <span class="partner-step-number">2</span>
+            <div>
+              <h3>Step 2: Shape the partnership</h3>
+              <p>
+                We work with you to define the focus, timeline, budget, roles,
+                and communication needed for a strong collaboration.
+              </p>
+            </div>
+          </article>
+
+          <article class="partner-step">
+            <span class="partner-step-number">3</span>
+            <div>
+              <h3>Step 3: Launch and track impact</h3>
+              <p>
+                Together we put the plan into action and share meaningful
+                updates about the lives and communities your support reaches.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="partner-impact" aria-labelledby="impact-title">
       <div class="container partner-impact__grid">
         <div class="partner-impact__image">
@@ -120,9 +217,9 @@
       </div>
     </section>
 
-    <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <section class="partner-newsletter relative overflow-hidden border-t-4 border-[#0f4c81] bg-white py-20">
     <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
-    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
+    <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-sky-100/80 md:block"></div>
 
     <div class="relative mx-auto max-w-2xl text-center">
       <h2 class="text-3xl font-extrabold leading-tight tracking-normal text-slate-900 sm:text-4xl">
@@ -139,11 +236,11 @@
             id="team-newsletter-email"
             type="email"
             placeholder="Enter your email"
-            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/20"
           />
           <button
             type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4c81]"
           >
             Subscribe
           </button>
@@ -168,7 +265,7 @@ import CTASection from '@/components/sections/CTASection.vue'
 <style scoped>
 .partner-page {
   background: #ffffff;
-  color: #101820;
+  color: #244056;
 }
 
 .partner-hero {
@@ -232,7 +329,29 @@ import CTASection from '@/components/sections/CTASection.vue'
   width: 48px;
   height: 4px;
   margin-bottom: 0.7rem;
-  background: #e12a20;
+  background: #0f4c81;
+}
+
+.partner-intro,
+.partner-types,
+.partner-priorities,
+.partner-steps-section,
+.partner-impact,
+.partner-cta {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.partner-intro > .container,
+.partner-types > .container,
+.partner-priorities > .container,
+.partner-impact > .container,
+.partner-cta > .container,
+.partner-steps-header,
+.partner-steps-layout,
+.partner-newsletter > div:last-child {
+  width: min(1180px, calc(100% - 48px));
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .partner-intro__grid,
@@ -244,70 +363,314 @@ import CTASection from '@/components/sections/CTASection.vue'
 
 .partner-intro h2,
 .partner-types h2,
+.partner-priorities h2,
 .partner-impact h2,
 .partner-cta h2 {
   margin: 0;
-  color: #101820;
+  color: #0f4c81;
   font-size: clamp(2rem, 4vw, 3.4rem);
   font-weight: 950;
   line-height: 1.05;
   text-transform: uppercase;
 }
 
+.partner-intro h2,
+.partner-types h2 {
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+  letter-spacing: 0;
+}
+
 .partner-intro__copy {
   display: grid;
   gap: 1rem;
+  align-self: center;
 }
 
 .partner-intro__copy p,
 .partner-card-grid p,
 .partner-cta p {
   margin: 0;
-  color: #36413d;
-  font-size: 1rem;
-  line-height: 1.7;
+  color: #244056;
+  font-size: 1.06rem;
+  line-height: 1.75;
 }
 
 .partner-types {
-  background: #f5f2eb;
+  background: #eef6fb;
 }
 
 .partner-section-heading {
   max-width: 720px;
-  margin-bottom: 1.4rem;
+  margin-bottom: 2rem;
 }
 
 .partner-card-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .partner-card-grid article {
-  min-height: 230px;
-  padding: 1.35rem;
-  border-top: 5px solid #e12a20;
+  min-height: 250px;
+  padding: 1.55rem;
+  border: 1px solid rgba(15, 76, 129, 0.14);
+  border-top: 5px solid #0f4c81;
   border-radius: 8px;
   background: #ffffff;
+  box-shadow: 0 18px 38px rgba(15, 76, 129, 0.08);
 }
 
 .partner-card-grid h3 {
   margin: 0 0 0.8rem;
-  color: #101820;
+  color: #0f4c81;
   font-size: 1.2rem;
   font-weight: 950;
   line-height: 1.15;
   text-transform: uppercase;
 }
 
+.partner-priorities {
+  background: #ffffff;
+}
+
+.partner-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.partner-priority-grid article {
+  min-height: 250px;
+  padding: 1.5rem;
+  border: 1px solid rgba(15, 76, 129, 0.14);
+  border-top: 5px solid #0f4c81;
+  border-radius: 8px;
+  background: #f8fbfc;
+  box-shadow: 0 18px 38px rgba(15, 76, 129, 0.08);
+}
+
+.partner-priority-grid span {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: #0f4c81;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 950;
+}
+
+.partner-priority-grid h3 {
+  margin: 0 0 0.8rem;
+  color: #0f4c81;
+  font-size: 1.25rem;
+  font-weight: 950;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.partner-priority-grid p {
+  margin: 0;
+  color: #244056;
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.partner-steps-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 18%, rgba(52, 192, 247, 0.16) 0 90px, transparent 92px),
+    radial-gradient(circle at 88% 20%, rgba(15, 75, 108, 0.12) 0 115px, transparent 117px),
+    radial-gradient(circle at 82% 88%, rgba(249, 168, 38, 0.12) 0 150px, transparent 152px),
+    #eef6fb;
+  color: #171717;
+}
+
+.partner-steps-section::before,
+.partner-steps-section::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border-radius: 999px;
+}
+
+.partner-steps-section::before {
+  top: 72px;
+  left: max(-92px, -7vw);
+  width: 220px;
+  height: 220px;
+  border: 28px solid rgba(52, 192, 247, 0.14);
+}
+
+.partner-steps-section::after {
+  right: max(-120px, -8vw);
+  bottom: 58px;
+  width: 280px;
+  height: 280px;
+  border: 34px solid rgba(15, 75, 108, 0.14);
+}
+
+.partner-steps-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.partner-steps-kicker {
+  margin: 0 0 10px;
+  color: #0f4c81;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.partner-steps-header h2 {
+  margin: 0 0 12px;
+  color: #0f4c81;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 950;
+  line-height: 1.05;
+}
+
+.partner-steps-header p:last-child {
+  margin: 0;
+  color: #5f6b76;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.partner-steps-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.partner-steps-images {
+  position: relative;
+  min-height: 390px;
+}
+
+.partner-steps-images::before,
+.partner-steps-images::after {
+  position: absolute;
+  z-index: 2;
+  border-radius: 999px;
+  background: #0f4c81;
+  content: "";
+}
+
+.partner-steps-images::before {
+  top: 34px;
+  left: 18px;
+  width: 18px;
+  height: 18px;
+  box-shadow: 10px -12px 0 #34c0f7;
+}
+
+.partner-steps-images::after {
+  right: 52px;
+  bottom: 42px;
+  width: 14px;
+  height: 14px;
+  box-shadow: 13px 10px 0 #f9a826;
+}
+
+.partner-steps-image {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+  border: 6px solid #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 22px 45px rgba(17, 24, 39, 0.16);
+}
+
+.partner-steps-image--main {
+  top: 36px;
+  right: 10px;
+  width: min(76%, 330px);
+  aspect-ratio: 0.78;
+}
+
+.partner-steps-image--small {
+  left: 0;
+  bottom: 32px;
+  width: min(52%, 230px);
+  aspect-ratio: 0.86;
+}
+
+.partner-steps-list {
+  display: grid;
+  gap: 26px;
+}
+
+.partner-step {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.partner-step-number {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #0f4c81;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f4c81;
+  font-weight: 950;
+  box-shadow: 0 8px 20px rgba(15, 75, 108, 0.18);
+}
+
+.partner-step h3 {
+  margin: 0 0 7px;
+  color: #0f4c81;
+  font-size: 1rem;
+  font-weight: 950;
+  line-height: 1.3;
+}
+
+.partner-step p {
+  margin: 0;
+  color: #5f6b76;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.partner-newsletter h2 {
+  color: #0f4c81;
+}
+
+.partner-newsletter p {
+  color: #244056;
+}
+
+.partner-newsletter button {
+  background: #0f4c81;
+}
+
+.partner-newsletter button:hover {
+  background: #073b5a;
+}
+
 .partner-impact {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
   background: #ffffff;
 }
 
 .partner-impact__image {
   min-height: 420px;
   overflow: hidden;
+  border-radius: 8px;
 }
 
 .partner-impact__image img {
@@ -331,7 +694,7 @@ import CTASection from '@/components/sections/CTASection.vue'
 .partner-impact li {
   position: relative;
   padding-left: 1.6rem;
-  color: #26332f;
+  color: #244056;
   font-size: 1.02rem;
   font-weight: 750;
   line-height: 1.55;
@@ -344,12 +707,12 @@ import CTASection from '@/components/sections/CTASection.vue'
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: #e12a20;
+  background: #0f4c81;
   content: "";
 }
 
 .partner-cta {
-  background: #e12a20;
+  background: #0f4c81;
   color: #ffffff;
   text-align: center;
 }
@@ -387,11 +750,12 @@ import CTASection from '@/components/sections/CTASection.vue'
 
 .partner-cta a:hover {
   background: #ffffff;
-  color: #e12a20;
+  color: #0f4c81;
 }
 
 @media (max-width: 980px) {
-  .partner-card-grid {
+  .partner-card-grid,
+  .partner-priority-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -402,19 +766,59 @@ import CTASection from '@/components/sections/CTASection.vue'
     min-height: 540px;
   }
 
+  .partner-intro,
+  .partner-types,
+  .partner-priorities,
+  .partner-steps-section,
+  .partner-impact,
+  .partner-cta {
+    padding: 3.5rem 0;
+  }
+
+  .partner-intro > .container,
+  .partner-types > .container,
+  .partner-priorities > .container,
+  .partner-impact > .container,
+  .partner-cta > .container,
+  .partner-steps-header,
+  .partner-steps-layout,
+  .partner-newsletter > div:last-child {
+    width: min(100% - 32px, 1180px);
+  }
+
   .partner-intro__grid,
   .partner-impact__grid {
     grid-template-columns: 1fr;
   }
+
+  .partner-steps-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .partner-steps-images {
+    min-height: 330px;
+  }
 }
 
 @media (max-width: 560px) {
-  .partner-card-grid {
+  .partner-card-grid,
+  .partner-priority-grid {
     grid-template-columns: 1fr;
   }
 
   .partner-hero h1 {
     font-size: clamp(2.8rem, 15vw, 4.2rem);
+  }
+
+  .partner-step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .partner-step-number {
+    width: 38px;
+    height: 38px;
   }
 }
 </style>

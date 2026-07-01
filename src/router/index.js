@@ -8,7 +8,7 @@ import GetInvolved from '../views/GetInvolved.vue'
 import News from '../views/News.vue'
 import Partner from '../views/Partner.vue'
 import Emergencies from '../views/Emergencies.vue'
-import Impact from '../views/Impact.vue'
+import Impact from '../views/OurImpact.vue'
 import Programs from '../views/Programs.vue'
 
 const routes = [
@@ -167,7 +167,7 @@ const routes = [
     component: () => import('../views/BecomeVolunteer.vue')
   },
   {
-    path: '/impact-stories',
+      path: '/impact-stories',
     name: 'ImpactStories',
     alias: ['/impact', '/impactStories'],
     component: () => import('../views/OurImpact.vue')
