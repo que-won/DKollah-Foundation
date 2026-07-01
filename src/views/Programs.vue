@@ -62,34 +62,12 @@
       <div class="container-custom">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           <ProgramCard
-            title="Education Initiative"
-            description="Providing scholarships, school supplies, and educational resources to students from underprivileged backgrounds. We focus on ensuring quality education for all."
-            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Education_zs0u2l.png"
-          />
-          <ProgramCard
-            title="Healthcare Access"
-            description="Mobile clinics, health awareness campaigns, and preventive health services reaching remote areas. We provide essential medical support and health education."
-            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Banner4_licprc.jpg"
-          />
-          <ProgramCard
-            title="Women Empowerment"
-            description="Skills training, entrepreneurship programs, and microfinance support empowering women to achieve economic independence and social equality."
-            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
-          />
-          <ProgramCard
-            title="Community Development"
-            description="Infrastructure projects, livelihood programs, and community-led initiatives building sustainable development and improving quality of life."
-            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-community-working-together.jpg_brev0d.jpg"
-          />
-          <ProgramCard
-            title="Environmental Conservation"
-            description="Tree planting initiatives, water resource management, and sustainable agriculture programs protecting our environment for future generations."
-            image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/download_xqrtge.png"
-          />
-          <ProgramCard
-            title="Youth Development"
-            description="Mentorship programs, vocational training, and leadership development equipping youth with skills for meaningful participation in society."
-            image="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+            v-for="program in programs"
+            :key="program.id"
+            :title="program.title"
+            :description="program.description"
+            :image="program.image"
+            :slug="program.slug"
           />
         </div>
       </div>
@@ -221,8 +199,7 @@
 </template>
 
 <script setup>
-import Hero from '@/components/sections/Hero.vue'
 import CTASection from '@/components/sections/CTASection.vue'
-import Breadcrumb from '@/components/ui/Breadcrumb.vue'
 import ProgramCard from '@/components/cards/ProgramCard.vue'
+import { programs } from '@/data/content'
 </script>

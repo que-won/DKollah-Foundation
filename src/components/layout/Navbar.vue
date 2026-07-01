@@ -90,6 +90,8 @@
               class="site-navbar__dropdown-link"
               :class="{ 'is-current': isCurrentPath(item.to) }"
               role="menuitem"
+              @mouseenter="preloadRoute(item.to)"
+              @focus="preloadRoute(item.to)"
               @click="closeMobileNav"
             >
               {{ item.label }}
@@ -108,6 +110,30 @@ import { RouterLink, useRoute } from 'vue-router'
 const route = useRoute()
 const openDropdown = ref(null)
 const mobileOpen = ref(false)
+
+const routeModules = {
+  '/about': () => import('../../views/About.vue'),
+  '/team': () => import('../../views/Team.vue'),
+  '/contact': () => import('../../views/Contact.vue'),
+  '/programs': () => import('../../views/Programs.vue'),
+  '/projects': () => import('../../views/OurWork.vue'),
+  '/impact-stories': () => import('../../views/OurImpact.vue'),
+  '/news': () => import('../../views/News.vue'),
+  '/reports': () => import('../../views/Report.vue'),
+  '/research': () => import('../../views/News.vue'),
+  '/donate': () => import('../../views/Donate.vue'),
+  '/volunteer': () => import('../../views/BecomeVolunteer.vue'),
+  '/partner': () => import('../../views/Partner.vue'),
+}
+
+const preloadRoute = (path) => {
+  if (!path || import.meta.env.SSR) return
+
+  const loader = routeModules[path]
+  if (loader) {
+    loader().catch(() => {})
+  }
+}
 
 const navSections = [
   {

@@ -54,58 +54,18 @@
         </div>
 
         <div class="work-card-grid">
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Education</h3>
-              <p>
-                We help children access school supplies, learning support,
-                mentoring, and encouragement that keeps education within reach.
-              </p>
+          <RouterLink
+            v-for="project in projects"
+            :key="project.slug"
+            :to="{ name: 'ProjectDetail', params: { slug: project.slug } }"
+            class="overflow-hidden rounded-lg bg-white"
+          >
+            <img :src="project.coverImage" :alt="project.title" class="h-44 w-full object-cover" />
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-slate-900">{{ project.title }}</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">{{ project.description }}</p>
             </div>
-          </article>
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Health and nutrition</h3>
-              <p>
-                We support meals, basic care, health awareness, and referrals
-                that help children grow with dignity and strength.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Child protection</h3>
-              <p>
-                We work with families and trusted adults to create safer,
-                kinder environments where children can be heard and supported.
-              </p>
-            </div>
-          </article>
-          <article>
-            <img
-              src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-            <div>
-              <h3>Family resilience</h3>
-              <p>
-                We connect families with practical help, community care, and
-                resources that make difficult seasons easier to withstand.
-              </p>
-            </div>
-          </article>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -182,6 +142,11 @@
     subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
   />
 </template>
+
+<script setup>
+import { projects } from '@/data/content'
+import CTASection from '@/components/sections/CTASection.vue'
+</script>
 
 <style scoped>
 .work-page {

@@ -116,12 +116,12 @@
               </div>
               <h3 class="text-xl font-bold leading-snug text-[#0A3B5F]">{{ story.title }}</h3>
               <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{{ story.description }}</p>
-              <a
-                :href="story.link"
+              <RouterLink
+                :to="{ name: 'StoryDetail', params: { slug: story.slug } }"
                 class="mt-6 inline-flex w-fit items-center justify-center rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-[#0A3B5F] transition hover:border-[#32B9E8] hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100"
               >
                 Read Story
-              </a>
+              </RouterLink>
             </div>
           </article>
         </div>
@@ -198,58 +198,58 @@ const featuredStory = {
 
 const stories = [
   {
+    slug: 'keeping-children-connected-to-learning',
     title: 'Keeping children connected to learning',
     category: 'Education',
     location: 'Youth Programs',
     image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
     description:
       'Community volunteers and caregivers are helping children stay engaged in school through mentoring, supplies, and family-centered support.',
-    link: '#education-story',
   },
   {
+    slug: 'health-outreach-that-starts-with-trust',
     title: 'Health outreach that starts with trust',
     category: 'Health',
     location: 'Community Health',
     image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
     description:
       'Local outreach activities make health messages easier to understand and help families connect with prevention and referral services.',
-    link: '#health-story',
   },
   {
+    slug: 'farmers-building-more-secure-livelihoods',
     title: 'Farmers building more secure livelihoods',
     category: 'Agriculture',
     location: 'Rural Communities',
     image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
     description:
       'Training, collaboration, and practical support are helping farmers strengthen food security and improve household income opportunities.',
-    link: '#agriculture-story',
   },
   {
+    slug: 'young-leaders-shaping-local-solutions',
     title: 'Young leaders shaping local solutions',
     category: 'Gender & Youth',
     location: 'Leadership',
     image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
     description:
       'Youth participants are gaining confidence, organizing peer activities, and contributing to development priorities in their communities.',
-    link: '#youth-story',
   },
   {
+    slug: 'women-strengthening-community-resilience',
     title: 'Women strengthening community resilience',
     category: 'Women Empowerment',
     location: 'Local Groups',
     image: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80',
     description:
       'Women-led groups are sharing knowledge, supporting families, and creating pathways for stronger participation in community decisions.',
-    link: '#women-story',
   },
   {
+    slug: 'partnerships-that-turn-plans-into-progress',
     title: 'Partnerships that turn plans into progress',
     category: 'Partnerships',
     location: 'Foundation Network',
     image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
     description:
       'Collaboration with local stakeholders helps align resources, reduce duplication, and move community priorities from ideas into action.',
-    link: '#partnership-story',
   },
 ]
 

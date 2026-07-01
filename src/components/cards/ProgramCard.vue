@@ -5,12 +5,17 @@
       :src="image"
       :alt="title"
       loading="lazy"
-      class="w-full h-48 object-cover"
+      class="h-48 w-full object-cover"
     />
     <div class="p-6">
-      <h3 class="font-poppins font-bold text-lg mb-2 text-text">{{ title }}</h3>
-      <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ description }}</p>
-      <a href="#" class="link-underline text-primary font-semibold text-sm">Learn More →</a>
+      <h3 class="mb-2 font-poppins text-lg font-bold text-text">{{ title }}</h3>
+      <p class="mb-4 text-sm text-gray-600 line-clamp-2">{{ description }}</p>
+      <RouterLink
+        :to="{ name: 'ProgramDetail', params: { slug } }"
+        class="text-sm font-semibold text-primary link-underline"
+      >
+        Learn More →
+      </RouterLink>
     </div>
   </div>
 </template>
@@ -28,6 +33,10 @@ defineProps({
   image: {
     type: String,
     default: null,
+  },
+  slug: {
+    type: String,
+    required: true,
   },
 })
 </script>
