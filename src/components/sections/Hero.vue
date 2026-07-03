@@ -73,7 +73,7 @@
               variant="primary"
               size="lg"
               class="mx-auto mt-16 !rounded-none !bg-[#34c0f7] !px-10 !py-3 !text-2xl !font-bold hover:!bg-[#34c0f7]"
-              @click="goToDonatePage"
+              @click="handleDonateClick"
             >
               Donate Now
             </Button>
@@ -159,7 +159,7 @@
                 variant="primary"
                 size="lg"
                 class="mt-6 w-full !rounded-md !bg-blue-900 !py-3 !font-extrabold hover:!bg-blue-900"
-                @click="goToDonatePage"
+                @click="handleDonateClick"
               >
                 Donate Now
               </Button>
@@ -363,6 +363,10 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  onDonateNow: {
+    type: Function,
+    default: null,
+  },
 })
 
 const activeDonationTab = ref('overview')
@@ -398,6 +402,14 @@ const validateLiberianPhone = (phone) => {
 
 const goToDonatePage = () => {
   router.push('/donate')
+}
+
+const handleDonateClick = () => {
+  if (typeof onDonateNow === 'function') {
+    onDonateNow()
+  } else {
+    goToDonatePage()
+  }
 }
 
 const handleMobileMoneyDonation = () => {

@@ -1,5 +1,5 @@
 <template>
-  <form class="donation-card" aria-labelledby="donation-form-title" @submit.prevent>
+  <form class="donation-card" aria-labelledby="donation-form-title" @submit.prevent="submitForm">
     <h2 id="donation-form-title">Your donation can keep care moving</h2>
 
     <div class="donation-tabs" role="tablist" aria-label="Donation frequency">
@@ -73,14 +73,24 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-defineProps({
+const props = defineProps({
   inputId: {
     type: String,
     default: 'custom-donation-amount',
   },
+  initialAmount: {
+    type: Number,
+    default: null,
+  },
+  initialFrequency: {
+    type: String,
+    default: 'monthly',
+  },
 })
+
+const emit = defineEmits(['submit'])
 
 const gifts = {
   monthly: [
@@ -121,9 +131,37 @@ const gifts = {
   ],
 }
 
-const frequency = ref('monthly')
-const selectedAmount = ref(30)
+const frequency = ref(props.initialFrequency)
+const selectedAmount = ref(props.initialAmount || 30)
 const customAmount = ref('')
+
+watch(
+  () => props.initialFrequency,
+  (newFrequency) => {
+    frequency.value = newFrequency || 'monthly'
+  },
+)
+
+watch(
+  () => props.initialAmount,
+  (newAmount) => {
+    if (newAmount === null || newAmount === undefined) {
+      return
+    }
+
+    const amount = Number(newAmount)
+    if (Number.isFinite(amount) && amount > 0) {
+      const matchingGift = gifts[frequency.value].find((item) => item.amount === amount)
+      if (matchingGift) {
+        selectedAmount.value = amount
+        customAmount.value = ''
+      } else {
+        selectedAmount.value = amount
+        customAmount.value = String(amount)
+      }
+    }
+  },
+)
 
 const activeGifts = computed(() => gifts[frequency.value])
 const activeAmount = computed(() => Number(customAmount.value) || selectedAmount.value)
@@ -152,6 +190,15 @@ function selectAmount(amount) {
 function normalizeCustomAmount() {
   const value = Math.max(0, Number(customAmount.value))
   customAmount.value = value ? String(value) : ''
+}
+
+function submitForm() {
+  emit('submit', {
+    amount: activeAmount.value,
+    frequency: frequencyLabel.value,
+    customAmount: customAmount.value ? Number(customAmount.value) : null,
+    selectedAmount: selectedAmount.value,
+  })
 }
 </script>
 

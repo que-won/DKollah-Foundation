@@ -1,27 +1,110 @@
 <template>
   <main class="donate-page">
-    <section class="donate-hero" aria-labelledby="donate-title">
-      <div class="donate-hero__media" aria-hidden="true">
-        <img
-          src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-community-working-together.jpg_brev0d.jpg"
-          alt=""
-        />
-      </div>
+    <Hero
+      title="Hope Today, Development Tomorrow"
+      subtitle="Explore our community empowerment through education, health, youth development and other opportunities"
+      backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/adorable-african-black-kids.jpg_avmj9i"
+      primaryCTA="Read More"
+      :showDonationBox="true"
+      :onDonateNow="handleHeroDonateNow"
+    />
 
-      <div class="donate-hero__content">
-        <div class="donate-copy">
-          <p class="donate-eyebrow">Give today</p>
-          <h1 class=" donationTitle text-3xl font-bold text-blue-500">Your donation can help children thrive</h1>
-          <p>
-            Help the DKollah Foundation provide food, learning support, school
-            supplies, and family care for children and communities who need it
-            most.
-          </p>
-        </div>
-
-        <DonationForm id="donation-form" input-id="hero-donation-amount" class="donate-hero__form" />
+    <section class="donation-form-section" aria-labelledby="donation-form-title">
+      <div class="container donate-form-container">
+        <h2 id="donation-form-title" class="donation-form-title">Start your donation</h2>
+        <DonationForm id="donation-form" input-id="hero-donation-amount" class="donation-form" @submit="handleDonationSubmit" />
       </div>
     </section>
+
+    <div v-if="showDonationModal" class="donation-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="donation-modal-title">
+      <div class="donation-modal">
+        <button class="donation-modal__close" @click="closeDonationModal" aria-label="Close donation dialog">×</button>
+        <h2 id="donation-modal-title" class="donation-modal__title">So close to bringing a smile</h2>
+        <div class="donation-modal__progress" aria-hidden="true">
+          <span></span>
+        </div>
+        <p class="donation-modal__summary">
+          You&apos;re making a <strong>{{ donationSummary.frequency }}</strong> donation of <strong>US ${{ donationSummary.amount }}</strong>
+        </p>
+
+        <template v-if="donationStep === 1">
+          <p class="donation-modal__instruction">Enter your personal details</p>
+              <div class="donation-modal__grid">
+            <div>
+              <input v-model="firstName" type="text" placeholder="First name *" />
+              <p v-if="personalErrors.firstName" class="field-error">{{ personalErrors.firstName }}</p>
+            </div>
+            <div>
+              <input v-model="lastName" type="text" placeholder="Last name *" />
+              <p v-if="personalErrors.lastName" class="field-error">{{ personalErrors.lastName }}</p>
+            </div>
+            <div>
+              <input v-model="email" type="email" placeholder="Email *" />
+              <p v-if="personalErrors.email" class="field-error">{{ personalErrors.email }}</p>
+            </div>
+            <div class="country-select">
+              <label>
+                Country *
+                <select v-model="country">
+                  <option value="Liberia">Liberia</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                </select>
+              </label>
+            </div>
+            <div>
+              <input v-model="phone" type="tel" placeholder="+231 Mobile" />
+              <p v-if="personalErrors.phone" class="field-error">{{ personalErrors.phone }}</p>
+            </div>
+          </div>
+
+          <p class="donation-modal__disclaimer">
+            You confirm that you&apos;re over 18 and agree to receive emails from DKollah Foundation about our work and how you can help. If you provide your phone number, we may also call you. You can opt out anytime.
+          </p>
+
+          <div class="donation-modal__payment-methods">
+            <button type="button" :class="{ 'is-active': paymentMethod === 'card' }" @click="paymentMethod = 'card'">
+              Card
+            </button>
+            <button type="button" :class="{ 'is-active': paymentMethod === 'paypal' }" @click="paymentMethod = 'paypal'">
+              PayPal
+            </button>
+          </div>
+
+          <button type="button" class="donation-modal__action" @click="startPaymentStep">Continue</button>
+        </template>
+
+        <template v-else>
+          <p class="donation-modal__instruction">Review your payment details</p>
+          <div class="donation-modal__review">
+            <p><strong>Donation amount</strong> US ${{ donationSummary.amount }}</p>
+            <p><strong>Frequency</strong> {{ donationSummary.frequency }}</p>
+            <p><strong>Payment method</strong> {{ donationSummary.method === 'card' ? 'Card' : 'PayPal' }}</p>
+          </div>
+
+          <div class="donation-modal__payment-form">
+            <label>
+              Card number
+              <input v-model="cardNumber" type="text" placeholder="1234 5678 9012 3456" />
+            </label>
+            <div class="donation-modal__split">
+              <label>
+                Expiration date
+                <input v-model="cardExpiry" type="text" placeholder="MM/YY" />
+              </label>
+              <label>
+                Security code
+                <input v-model="cardCvc" type="text" placeholder="CVC" />
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="donation-modal__action donation-modal__action--primary" @click="confirmDonation">
+            Donate now
+          </button>
+        </template>
+      </div>
+    </div>
 
     <section class="donate-need" aria-labelledby="need-title">
       <div class="container donate-need__inner">
@@ -86,98 +169,121 @@
 </template>
 
 <script setup>
+import { computed, ref } from 'vue'
 import DonationForm from '../components/DonationForm.vue'
 import DonationSafeSection from '../components/sections/DonationSafeSection.vue'
 import DonationSpendSection from '../components/sections/DonationSpendSection.vue'
+import Hero from '../components/sections/Hero.vue'
+
+const donationSuccessMessage = ref('')
+const showDonationModal = ref(false)
+const donationStep = ref(1)
+const paymentMethod = ref('card')
+const firstName = ref('')
+const lastName = ref('')
+const email = ref('')
+const country = ref('Liberia')
+const phone = ref('')
+const cardNumber = ref('')
+const cardExpiry = ref('')
+const cardCvc = ref('')
+const selectedDonation = ref({
+  amount: 0,
+  frequency: 'monthly',
+  selectedAmount: 0,
+  customAmount: null,
+})
+const personalErrors = ref({
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+})
+
+const donationSummary = computed(() => {
+  const amount = selectedDonation.value.amount || selectedDonation.value.selectedAmount
+  return {
+    amount,
+    frequency: selectedDonation.value.frequency,
+    method: paymentMethod.value,
+  }
+})
+
+const handleDonationSubmit = (data) => {
+  selectedDonation.value = {
+    amount: data.amount,
+    frequency: data.frequency,
+    selectedAmount: data.selectedAmount,
+    customAmount: data.customAmount,
+  }
+  paymentMethod.value = 'card'
+  donationStep.value = 1
+  personalErrors.value = {
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+  }
+  showDonationModal.value = true
+}
+
+const handleHeroDonateNow = () => {
+  const section = document.getElementById('donation-form')
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
+const validatePersonalDetails = () => {
+  const errors = {
+    firstName: firstName.value.trim() ? '' : 'First name is required',
+    lastName: lastName.value.trim() ? '' : 'Last name is required',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) ? '' : 'Valid email is required',
+    phone: phone.value.trim() ? '' : 'Phone number is required',
+  }
+
+  personalErrors.value = errors
+
+  return !errors.firstName && !errors.lastName && !errors.email && !errors.phone
+}
+
+const closeDonationModal = () => {
+  showDonationModal.value = false
+  donationStep.value = 1
+}
+
+const startPaymentStep = () => {
+  if (!validatePersonalDetails()) {
+    return
+  }
+
+  donationStep.value = 2
+}
+
+const resetDonationFlow = () => {
+  paymentMethod.value = 'card'
+  firstName.value = ''
+  lastName.value = ''
+  email.value = ''
+  phone.value = ''
+  country.value = 'Liberia'
+  cardNumber.value = ''
+  cardExpiry.value = ''
+  cardCvc.value = ''
+  donationStep.value = 1
+  showDonationModal.value = false
+}
+
+const confirmDonation = () => {
+  donationSuccessMessage.value = `Donation confirmed: $${donationSummary.value.amount} via ${donationSummary.value.method === 'card' ? 'Card' : 'PayPal'} (${donationSummary.value.frequency}).`
+  closeDonationModal()
+}
 </script>
 
 <style scoped>
 .donate-page {
   background: #fffaf5;
   color: #1d1d1f;
-}
-
-.donate-hero {
-  position: relative;
-  min-height: 760px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.donate-hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.donate-hero__media::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(90deg, rgba(12, 33, 28, 0.88), rgba(12, 33, 28, 0.4) 48%, rgba(12, 33, 28, 0.18)),
-    linear-gradient(0deg, rgba(12, 33, 28, 0.5), rgba(12, 33, 28, 0.05));
-}
-
-.donate-hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.donate-hero__content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  width: min(1180px, calc(100% - 2rem));
-  min-height: 700px;
-  margin: 0 auto;
-  padding: 6rem 0 4rem;
-}
-
-.donate-copy {
-  max-width: 680px;
-  color: #ffffff;
-}
-
-.donate-eyebrow,
-.section-eyebrow {
-  margin: 0 0 0.75rem;
-  color: #043255;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.donate-copy .donate-eyebrow {
-  color: #eeeded;
-}
-
-.donate-copy h1,
-.donate-need h2,
-.donate-repeat h2 {
-  margin: 0;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.donate-copy h1 {
-  max-width: 660px;
-  font-size: clamp(3rem, 8vw, 6.4rem);
-  color: #34c0f7;
-}
-
-.donate-copy p:last-child,
-.donate-repeat p {
-  max-width: 630px;
-  font-size: 1.08rem;
-  line-height: 1.7;
-}
-
-.donate-copy p:last-child {
-  color: rgba(255, 255, 255, 0.9);
 }
 
 .donate-need__callout a:hover {
@@ -268,29 +374,239 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
   text-transform: uppercase;
 }
 
-.donate-need__callout a::before {
-  width: 10px;
-  height: 14px;
-  margin-right: 0.75rem;
-  border-radius: 50% 50% 45% 45%;
+.donation-form-section {
+  padding: 3rem 0;
   background: #ffffff;
-  content: "";
 }
 
-.donate-need__body {
+.donate-form-container {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.donation-form-title {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.donation-form {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+  .field-error {
+    margin-top: 0.3rem;
+    color: #dc2626;
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+.donation-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
   display: grid;
-  gap: 1.1rem;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.donation-modal {
+  width: min(760px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 36px 120px rgba(0, 0, 0, 0.24);
+  position: relative;
+}
+
+.donation-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.donation-modal__title {
+  margin: 0;
+  padding: 1.75rem 2rem 0;
+  text-align: center;
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.donation-modal__progress {
+  margin: 1rem auto 0;
+  width: calc(100% - 4rem);
+  height: 10px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.donation-modal__progress span {
+  display: block;
+  width: 60%;
+  height: 100%;
+  border-radius: 999px;
+  background: #ef4444;
+}
+
+.donation-modal__summary,
+.donation-modal__instruction {
+  margin: 1.5rem 2rem 0;
+  color: #111827;
+  font-size: 1rem;
+}
+
+.donation-modal__summary strong {
+  color: #ef4444;
+}
+
+.donation-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem 0;
+}
+
+.donation-modal__grid input,
+.donation-modal__grid select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.country-select {
+  grid-column: span 2;
+}
+
+.country-select label {
+  display: block;
+  width: 100%;
+  font-weight: 700;
+  color: #111827;
+}
+
+.country-select select {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.donation-modal__disclaimer {
+  margin: 1rem 2rem 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.donation-modal__payment-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem 0;
+}
+
+.donation-modal__payment-methods button {
+  min-height: 64px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 16px;
+  font-weight: 800;
+  color: #111827;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.donation-modal__payment-methods button.is-active,
+.donation-modal__payment-methods button:hover {
+  border-color: #ef4444;
+  background: #fee2e2;
+}
+
+.donation-modal__action {
+  width: calc(100% - 4rem);
+  margin: 1.5rem 2rem 2rem;
+  min-height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: #f3f4f6;
+  color: #111827;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.donation-modal__action--primary {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.donation-modal__review {
+  padding: 1.5rem 2rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.donation-modal__payment-form {
+  padding: 0 2rem 0;
+}
+
+.donation-modal__payment-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.donation-modal__payment-form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.donation-modal__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .donation-modal__grid,
+  .donation-modal__payment-form,
+  .donation-modal__review,
+  .donation-modal__payment-methods,
+  .donation-modal__action {
+    width: 100%;
+  }
+
+  .donation-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .country-select {
+    grid-column: span 1;
+  }
+
+  .donation-modal__split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .donate-need__body .text-red {
   color: #34c0f7;
-}
-
-.donate-need__image {
-  min-height: 560px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #f0efec;
 }
 
 .donate-need__image img {
@@ -300,20 +616,6 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
 }
 
 @media (max-width: 900px) {
-  .donate-hero,
-  .donate-hero__content {
-    min-height: auto;
-  }
-
-  .donate-hero__content,
-  .donate-hero__content {
-    padding-top: 5rem;
-  }
-
-  .donate-copy h1 {
-    font-size: clamp(2.8rem, 15vw, 4.5rem);
-  }
-
   .donate-need__grid {
     grid-template-columns: 1fr;
   }
@@ -334,13 +636,6 @@ import DonationSpendSection from '../components/sections/DonationSpendSection.vu
   }
 }
 
-@media (max-width: 560px) {
-  .donate-hero__content {
-    width: min(100% - 1rem, 1180px);
-    padding-bottom: 2rem;
-  }
-
-}
 @media (max-width: 560px) {
   .donate-need__image {
     min-height: 280px;
