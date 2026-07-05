@@ -34,7 +34,7 @@
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
         <p>
-          Save the Children International's executive team, led by Inger Ashing,
+          Dkollah foundation for hope and Development executive team, led by Inger Ashing,
           oversees our work to deliver on our ambition: a world where every last
           child survives, learns and is protected.
         </p>
@@ -140,7 +140,7 @@
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
         <p>
-          Save the Children International's executive team, led by Inger Ashing,
+          DKOLLAH Foundation for Hope and Development's executive team, led by Inger Ashing,
           oversees our work to deliver on our ambition: a world where every last
           child survives, learns and is protected.
         </p>
