@@ -37,20 +37,44 @@
     <div class="about-intro">
       <div class="about-intro__content">
         <p>
-          DKOLLAH Foundation for Hope and Development is a Liberian nonprofit organization dedicated to
-          improving lives through education, health promotion, community development, youth empowerment,
-          and humanitarian outreach across Liberia. We work with families, communities, and partners to
-          ensure that vulnerable children, women, and youth have the opportunity to survive, learn, and
-          thrive.
+          The DKollah Foundation for Hope and Development was founded by Mr. 
+          Daniel Y. Kollah, who serves as the Chief Executive Officer, Founder, and Chief 
+          Financier of all its projects and activities. His vision for a better Liberia, rooted in 
+          compassion and service, gave birth to an organization that is committed to transforming lives 
+          and communities across the nation. From its inception, the Foundation has stood as a beacon of 
+          hope, driven by the belief that every individual
+           deserves the opportunity to survive, learn, and thrive.  
         </p>
 
         <details class="about-intro__more">
           <summary>Read more</summary>
           <p>
-            Every year, our programs reach communities across Monrovia, Paynesville, and rural counties
-            providing scholarships, skill training, safe housing, and sanitation support. Together, we are
-            building a future where hope leads to lasting development.
+            As a Liberian nonprofit organization, the DKollah Foundation dedicates its 
+            efforts to improving lives through education, health promotion, community development,
+             youth empowerment, and humanitarian outreach. These pillars form the core of its 
+             mission, ensuring that vulnerable children, women, and youth are not left behind in 
+             the pursuit of progress. By working closely with families, communities, and partners, 
+             the Foundation creates sustainable solutions that
+             address immediate needs while laying the groundwork for long‑term development.  
           </p>
+          <p>
+            Education remains at the heart of the Foundation’s work, 
+            with initiatives that provide scholarships, literacy programs, 
+            and vocational training to empower young people. In the area of health, the 
+            Foundation promotes awareness, preventive care, and outreach services to strengthen 
+            community well‑being. Its community development projects focus on housing, sanitation, 
+            and empowerment, while youth empowerment programs nurture leadership, entrepreneurship, 
+            and skills training. Humanitarian outreach ensures that the most vulnerable especially children 
+            and women receive protection, support, and opportunities to rebuild their lives.  
+            </p>
+            The DKollah Foundation is more than an organization; it is a movement 
+            of hope and resilience. Guided by the vision of its founder, Mr. Daniel Y. 
+            Kollah, it continues to inspire change, uplift communities, and build a future where
+             every Liberian can live with dignity and opportunity.
+            <p>
+
+            </p>
+
         </details>
       </div>
 
