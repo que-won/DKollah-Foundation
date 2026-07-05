@@ -200,8 +200,7 @@ const stories = [
   {
     slug: 'keeping-children-connected-to-learning',
     title: 'Keeping children connected to learning',
-    category: 'Education',
-    location: 'Youth Programs',
+    category: 'Education & Capacity Building',
     image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
     description:
       'Community volunteers and caregivers are helping children stay engaged in school through mentoring, supplies, and family-centered support.',
@@ -209,8 +208,7 @@ const stories = [
   {
     slug: 'health-outreach-that-starts-with-trust',
     title: 'Health outreach that starts with trust',
-    category: 'Health',
-    location: 'Community Health',
+    category: 'Health Promotion',
     image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
     description:
       'Local outreach activities make health messages easier to understand and help families connect with prevention and referral services.',
@@ -218,8 +216,7 @@ const stories = [
   {
     slug: 'farmers-building-more-secure-livelihoods',
     title: 'Farmers building more secure livelihoods',
-    category: 'Agriculture',
-    location: 'Rural Communities',
+    category: 'Community Development',
     image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
     description:
       'Training, collaboration, and practical support are helping farmers strengthen food security and improve household income opportunities.',
@@ -227,8 +224,7 @@ const stories = [
   {
     slug: 'young-leaders-shaping-local-solutions',
     title: 'Young leaders shaping local solutions',
-    category: 'Gender & Youth',
-    location: 'Leadership',
+    category: 'Youth Empowerment & Skills Development',
     image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
     description:
       'Youth participants are gaining confidence, organizing peer activities, and contributing to development priorities in their communities.',
@@ -236,8 +232,7 @@ const stories = [
   {
     slug: 'women-strengthening-community-resilience',
     title: 'Women strengthening community resilience',
-    category: 'Women Empowerment',
-    location: 'Local Groups',
+    category: 'Women & Girls Empowerment',
     image: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80',
     description:
       'Women-led groups are sharing knowledge, supporting families, and creating pathways for stronger participation in community decisions.',
@@ -245,8 +240,7 @@ const stories = [
   {
     slug: 'partnerships-that-turn-plans-into-progress',
     title: 'Partnerships that turn plans into progress',
-    category: 'Partnerships',
-    location: 'Foundation Network',
+    category: 'Advocacy & Human Rights',
     image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
     description:
       'Collaboration with local stakeholders helps align resources, reduce duplication, and move community priorities from ideas into action.',

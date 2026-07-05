@@ -296,7 +296,7 @@ export const impactStories = [
   {
     slug: 'keeping-children-connected-to-learning',
     title: 'Keeping children connected to learning',
-    category: 'Education',
+    category: 'Education & Capacity Building',
     location: 'Youth Programs',
     image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
     description:
