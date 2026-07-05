@@ -216,9 +216,10 @@
       <div class="about-accountability__content">
         <h2 id="about-accountability-title">Accountability &amp; Transparency</h2>
         <p>
-          We hold ourselves accountable to the communities we serve and the partners who support us.
-          Our work is funded through donations, partnerships, and local initiatives, and we share
-          openly how resources are used to create impact.
+          We are committed to honesty, openness, and responsible stewardship in all our 
+          actions and decisions. We uphold the highest standards of integrity by ensuring that our 
+          resources are managed efficiently, our processes are transparent, and we remain accountable to our 
+          beneficiaries, partners, donors, and the communities we serve.
         </p>
       </div>
     </div>
