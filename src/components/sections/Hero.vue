@@ -79,7 +79,7 @@
             </Button>
 
             <p class="mt-8 text-1xl leading-8 text-gray-950">
-              Donate via pay pal or Mobile Money
+              Donate via MasterCard, Visa Card, or Mobile Money
             </p>
           </div>
 
