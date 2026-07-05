@@ -66,7 +66,7 @@
 
           <div v-if="activeDonationTab === 'overview'" class="mt-8">
             <p class="mx-auto max-w-sm text-lg leading-7 text-gray-950">
-              $70 could purchase 5 bags of 25 kg of rice to feed kids in local homes, schools or community.
+              $70 USD or its equivalence in Liberian Dollars could purchase 5 bags of 25 Kg rice to feed kids in local homes, schools or community.
             </p>
 
             <Button
