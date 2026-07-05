@@ -59,7 +59,7 @@
             :class="{ 'is-active': openDropdown === section.id || isSectionActive(section) }"
             :aria-expanded="openDropdown === section.id"
             :aria-controls="`nav-dropdown-${section.id}`"
-            @click="toggleDropdown(section.id)"
+            @click="handleSectionClick(section)"
           >
             <span>{{ section.label }}</span>
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -105,9 +105,10 @@
 
 <script setup>
 import { ref } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 const openDropdown = ref(null)
 const mobileOpen = ref(false)
 
@@ -200,6 +201,16 @@ const closeDropdown = () => {
 const closeMobileNav = () => {
   closeDropdown()
   mobileOpen.value = false
+}
+
+const handleSectionClick = (section) => {
+  if (section.id === 'who-we-are') {
+    router.push('/')
+    closeMobileNav()
+    return
+  }
+
+  toggleDropdown(section.id)
 }
 </script>
 
