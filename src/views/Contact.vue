@@ -31,7 +31,7 @@
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Office Location</h2>
         <p class="text-slate-600 leading-relaxed">
           DKollah Foundation for Hope and Development
-          <br />GSA Road, Paynesville 
+          <br />ELWA Junction, Paynesville 
           <br> Montserrado County
           <br />Liberia
         </p>
@@ -40,7 +40,8 @@
       <article class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Phone & Email</h2>
         <p class="text-slate-600 leading-relaxed">
-          <strong>Phone:</strong> <a href="tel:+2348001234567" class="text-primary underline">+234 800 123 4567</a>
+          <strong>Phone:</strong> <a href="tel:+231777282626" class="text-primary underline">+231 777 282 626</a> <br />
+          <strong>WhatsApp:</strong> <a href="tel:+231886 400 476" class="text-primary underline">+231 886 400 476</a>
         </p>
         <p class="mt-3 text-slate-600 leading-relaxed">
           <strong>Email:</strong>
@@ -51,7 +52,7 @@
       <article class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Office Hours</h2>
         <p class="text-slate-600 leading-relaxed">
-          Monday — Friday: 9:00 AM – 6:00 PM
+          Monday — Friday: 9:00 AM – 5:00 PM
           <br />Saturday: 10:00 AM – 2:00 PM
           <br />Sunday: Closed
         </p>
@@ -88,8 +89,9 @@
           </p>
           <div class="space-y-3 text-slate-700">
             <p><strong>General enquiries:</strong> <a href="mailto:info@dkollah.org" class="text-primary underline">info@dkollah.org</a></p>
-            <p><strong>Phone:</strong> <a href="tel:+2348001234567" class="text-primary underline">+234 800 123 4567</a></p>
-            <p><strong>Support hours:</strong> Monday – Friday, 9am – 6pm</p>
+            <p><strong>Phone:</strong> <a href="tel:+231777282626" class="text-primary underline">+231 777 282 626</a></p>
+            <p><strong>WhatsApp:</strong> <a href="tel:+231886 400 476" class="text-primary underline">+231 886 400 476</a></p>
+            <p><strong>Support hours:</strong> Monday – Friday, 9am – 5pm</p>
           </div>
         </div>
       </div>
