@@ -33,8 +33,8 @@
           v-if="showDonationBox"
           class="md:col-span-1 h-fit rounded-[0.75rem] border border-blue-900 bg-white px-5 py-7 text-center shadow-2xl sm:px-7 lg:px-8"
         >
-          <h3 class="font-poppins text-lg font-extrabold uppercase tracking-tight text-gray-950">
-            Donate to help families in crisis
+          <h3 class="font-poppins text-[16px] font-extrabold uppercase tracking-tight text-gray-950">
+             Your donation can change a life. 
           </h3>
 
           <div class="mt-9 grid grid-cols-2 gap-4">
@@ -65,20 +65,20 @@
           </div>
 
           <div v-if="activeDonationTab === 'overview'" class="mt-8">
-            <p class="mx-auto max-w-sm text-lg leading-7 text-gray-950">
-              $70 USD or its equivalence in Liberian Dollars could purchase 5 bags of 25 Kg rice to feed kids in local homes, schools or community.
+            <p class="mx-auto max-w-sm text-[16px] leading-7 text-gray-950">
+            Just $1 can help put a smile on a child's face by giving them access to quality education, hope, and a brighter future. Donate today and join us in making the world a better place.
             </p>
 
             <Button
               variant="primary"
               size="lg"
-              class="mx-auto mt-16 !rounded-none !bg-[#34c0f7] !px-10 !py-3 !text-2xl !font-bold hover:!bg-[#34c0f7]"
+              class="mx-auto mt-16 !bg-[#34c0f7] !px-10 !py-3 !text-1xl !font-bold hover:!bg-[#34c0f7]"
               @click="handleDonateClick"
             >
               Donate Now
             </Button>
 
-            <p class="mt-8 text-2xl leading-8 text-gray-950">
+            <p class="mt-8 text-1xl leading-8 text-gray-950">
               Donate via pay pal or Mobile Money
             </p>
           </div>
