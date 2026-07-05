@@ -97,6 +97,7 @@
       </aside>
 
       <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
+        <h1 class="text-2xl font-bold text-slate-900 sm:text-2xl">About the Founder/CEO</h1>
         <p>
          Daniel Y. Kollah is a Liberian entrepreneur, business executive, and development advocate with over a decade of experience in business leadership, financial management, and community development.
 He is the Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT, a 
