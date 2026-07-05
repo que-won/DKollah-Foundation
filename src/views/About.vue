@@ -201,7 +201,6 @@
 
       <div class="about-vision__content">
         <h2 id="about-vision-title">Vision Statement</h2>
-        <p>DKOLLAH Foundation aims to:</p>
         <p>
           To build a society where every individual has access to quality education, 
           equal opportunities, improved healthcare, sustainable livelihoods, and the hope to 
