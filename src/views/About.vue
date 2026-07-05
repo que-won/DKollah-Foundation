@@ -35,8 +35,8 @@
 
   <section class="about-intro-section" aria-label="About DKollah Foundation">
     <div class="about-intro">
-      <div class="about-intro__content">
-        <p>
+      <div class="about-intro__intro-row">
+        <p class="about-intro__lead">
           The DKollah Foundation for Hope and Development was founded by Mr. 
           Daniel Y. Kollah, who serves as the Chief Executive Officer, Founder, and Chief 
           Financier of all its projects and activities. His vision for a better Liberia, rooted in 
@@ -46,7 +46,10 @@
            deserves the opportunity to survive, learn, and thrive.  
         </p>
 
-        <details class="about-intro__more">
+        <div class="about-intro__image-slot" aria-hidden="true"></div>
+      </div>
+
+      <details class="about-intro__more">
           <summary>Read more</summary>
           <p>
             As a Liberian nonprofit organization, the DKollah Foundation dedicates its 
@@ -67,18 +70,14 @@
             and skills training. Humanitarian outreach ensures that the most vulnerable especially children 
             and women receive protection, support, and opportunities to rebuild their lives.  
             </p>
+            <p>
             The DKollah Foundation is more than an organization; it is a movement 
             of hope and resilience. Guided by the vision of its founder, Mr. Daniel Y. 
             Kollah, it continues to inspire change, uplift communities, and build a future where
-             every Liberian can live with dignity and opportunity.
-            <p>
-
+             every Liberian can live with dignity and opportunit
             </p>
 
         </details>
-      </div>
-
-      <div class="about-intro__image-slot" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -645,18 +644,17 @@ const closeWorkModal = () => {
 
 .about-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
-  align-items: stretch;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 2.25rem);
 }
 
-.about-intro__content {
+.about-intro__intro-row {
   display: grid;
-  align-content: start;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 1.75rem);
 }
 
-.about-intro__content p,
+.about-intro__lead,
 .about-intro__more p {
   margin: 0;
   color: #1f2937;
@@ -695,6 +693,7 @@ const closeWorkModal = () => {
 }
 
 .about-intro__image-slot {
+  width: min(100%, 320px);
   min-height: 260px;
   border-radius: 8px;
   background:
@@ -702,14 +701,16 @@ const closeWorkModal = () => {
     url("https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg") center / contain no-repeat,
     #eef8fc;
   box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  align-self: flex-start;
 }
 
 @media (max-width: 820px) {
-  .about-intro {
+  .about-intro__intro-row {
     grid-template-columns: 1fr;
   }
 
   .about-intro__image-slot {
+    width: 100%;
     min-height: 190px;
   }
 }

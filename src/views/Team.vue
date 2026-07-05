@@ -70,17 +70,18 @@
       <aside class="md:pt-2">
         <img
           class="mb-12 h-[222px] w-[222px] object-cover"
-          src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Scholarship_l2iwn1.png"
-          alt="Inger Ashing"
+          src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg"
+          alt="Daniel Y. Kollah"
         />
 
         <h3 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
-          Inger Ashing
+          Daniel Y. Kollah MBA
         </h3>
-        <p class="mt-1 text-lg leading-7 text-slate-700">Chief Executive Officer</p>
+        <p class="mt-1 text-lg leading-7 text-slate-700">Founder & Chief Executive Officer <br></p> <span class="text-sm text-slate-500">DKollah Foundation for Hope and Development</span>
+        
         <a
           href="#"
-          aria-label="Inger Ashing on X"
+          aria-label="Daniel Y. Kollah on X"
           class="mt-5 inline-flex text-2xl font-light leading-none text-red-600 transition-colors hover:text-red-700"
         >
           X
@@ -89,44 +90,62 @@
 
       <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
         <p>
-          Inger Ashing is Chief Executive Officer (CEO) of Save the Children
-          International - the world's largest independent organisation working to
-          ensure every child survives, learns and is protected. A respected child
-          rights activist, she set up her own youth organisation at the age of
-          12, working against racism and violence at county level. She has been
-          associated with Save the Children for more than 25 years.
+         Daniel Y. Kollah is a Liberian entrepreneur, business executive, and development advocate with over a decade of experience in business leadership, financial management, and community development.
+He is the Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT, a 
+charitable organization dedicated to promoting education, youth empowerment, humanitarian assistance, 
+health initiatives, and sustainable community development.
+
+</p>
+
+        <p>
+         Daniel holds a Bachelor of Science (BSc) degree in Accounting and Economics 
+         and a Master of Business Administration (MBA) in Management. He has further strengthened 
+         his professional expertise through various certifications and training programs in leadership, 
+         financial management, organizational development, and strategic management.
+ </p>
+
+        <p>
+          In addition to his work in the non-profit sector, 
+          Daniel is the Chief Executive Officer of the Dannette Group of Companies, a diversified
+           business group established in 2013 with interests in real estate, transport and logistics, 
+           hospitality, and financial services. Under his leadership, the organization has expanded its 
+           operations and contributed to economic growth and employment opportunities. The financial services 
+           arm of the Group operates under registration and licensing requirements of the Central Bank of Liberia.
         </p>
 
         <p>
-          Previously Inger was Director General at the Swedish Agency against
-          Segregation, a Swedish government agency to reduce segregation and
-          social inequality. She has served as the National Coordinator for Youth
-          Not in Education or Employment, Deputy Director General of the Swedish
-          Agency for Youth and Civil Society and the CEO of the Global Child
-          Forum. Inger is also a member of the Ethics Council at The Swedish
-          Migration Agency.
+          Daniel's leadership journey began during his academic years at Cuttington University, 
+          where he served as a student leader and actively participated in initiatives that promoted 
+          student engagement, leadership development, and institutional advancement.
         </p>
+         
+        <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+          Professional Achievements
+        </h1>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT.</li>
+          <li>Chief Executive Officer of Dannette Group of Companies, a diversified enterprise operating since 2013.</li>
+          <li>Led business operations across multiple sectors, including real estate, transport and logistics, hospitality, and financial services.
+Contributed to job creation and entrepreneurship development through private sector investment and business growth initiatives.</li>
+          <li>Earned a BSc in Accounting and Economics and an MBA in Management.
+Completed professional development programs in leadership, financial management, organizational effectiveness, and strategic leadership.
+Served in student leadership roles at Cuttington University, demonstrating an early commitment to leadership and service.</li>
+          <li>Promotes ethical leadership, transparency, accountability, and sustainable development in both business and community initiatives.
+Advocates for youth empowerment, education, economic inclusion, and community transformation.</li>
+        </ul>
 
-        <p>
-          She has been an expert to and board member of several authorities and
-          committees such as the Delegation for Human Rights, the Swedish
-          National Knowledge Centre on Violence against Children, the Delegation
-          for the Employment of Young People and Newly Arrived Migrants, the
-          Swedish Enforcement Authority, the National Board of Institutional
-          Care, and the Monitoring Committee for The European Social Fund.
-        </p>
+        <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+          Leadership Philosophy
+        </h1>
+          <p>Daniel believes that sustainable progress is achieved when business success is combined with social responsibility. 
+            Through entrepreneurship, leadership, and service, he is committed to creating opportunities that empower individuals,
+             strengthen communities, and contribute to national development.
+            </p>
 
-        <p>
-          She served as Chair of 'Joining Forces' - an alliance of the six
-          largest child-focused international NGOs, is a Principal for the
-          Steering Committee for Humanitarian Response (SCHR) and was appointed
-          by United Nations Secretary-General as a member of the Scaling Up
-          Nutrition (SUN) Movement Lead Group. She is a Founder Director on the
-          Board of Save the Children Global Ventures to leverage new finance
-          models and catalyse private sector investment with the goal of
-          transforming the lives of the world's most disadvantaged children and
-          their communities.
-        </p>
+           <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-blue-900">
+          Personal Motto
+        </h1>
+            <span class="text-primary italic"> "Creating opportunities, empowering people, and building a legacy of impact."</span>
       </div>
     </div>
   </section>
