@@ -4,7 +4,7 @@ export const programs = [
     slug: 'Education & Capacity Building',
     title: 'Education & Capacity Building',
     description: 'Providing scholarships, school supplies, and educational resources to students from underprivileged backgrounds.',
-    image: 'https://images.unsplash.com/photo-1427504494785-cdcdfe45671?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
     beneficiaries: 5000,
     budget: 500000,
     status: 'active',
@@ -76,7 +76,7 @@ export const programs = [
     slug: 'Youth Empowerment and Skills Development',
     title: 'Youth Empowerment and Skills Development',
     description: 'Infrastructure projects and livelihood programs building sustainable development.',
-    image: 'https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
     beneficiaries: 8000,
     budget: 600000,
     status: 'active',
@@ -216,6 +216,78 @@ export const projects = [
       'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&h=900&fit=crop',
       'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+    ],
+  },
+  {
+    id: 4,
+    slug: 'safe-water-access',
+    title: 'Safe Water Access',
+    description: 'Clean water and sanitation support for rural communities, reducing illness and improving daily life.',
+    coverImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
+    location: 'Rural communities',
+    timeline: '2024 - Present',
+    status: 'Active',
+    overview:
+      'This project brings safe water points, hygiene education, and sanitation improvements to remote villages that need reliable, healthy water access.',
+    impact:
+      'Access to clean water reduces disease, saves families time, and supports better health and school attendance for children.',
+    focusAreas: ['Water access', 'Sanitation training', 'Community hygiene'],
+    highlights: [
+      { title: 'Water kiosks', description: 'New water sources are established in locations with limited access to safe drinking water.' },
+      { title: 'Hygiene education', description: 'Families learn better sanitation habits to prevent waterborne illness.' },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1508685096480-969550b7d13b?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1509460913899-0f8a2d0ae6e8?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1514474959185-0e8ef3adad5d?w=1200&h=900&fit=crop',
+    ],
+  },
+  {
+    id: 5,
+    slug: 'youth-leadership-hub',
+    title: 'Youth Leadership Hub',
+    description: 'A space for young people to build leadership skills, confidence, and community impact through training and mentoring.',
+    coverImage: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
+    location: 'City youth centres',
+    timeline: '2024 - Present',
+    status: 'Active',
+    overview:
+      'The hub empowers young people with practical leadership, teamwork, and career readiness skills that strengthen local communities and future opportunity.',
+    impact:
+      'Youth gain confidence, real-world skills, and stronger connections with mentors and civic partners.',
+    focusAreas: ['Leadership training', 'Mentorship', 'Community action'],
+    highlights: [
+      { title: 'Leadership sessions', description: 'Young people take part in workshops that build communication, planning, and problem-solving skills.' },
+      { title: 'Volunteer opportunities', description: 'Participants engage in community projects that deepen their leadership experience.' },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
+    ],
+  },
+  {
+    id: 6,
+    slug: 'emergency-relief-response',
+    title: 'Emergency Relief Response',
+    description: 'Rapid support for families affected by crisis, including food, shelter, and essential supplies.',
+    coverImage: 'https://images.unsplash.com/photo-1520697222867-20f5a329af38?w=1200&h=900&fit=crop',
+    location: 'Crisis-affected regions',
+    timeline: 'Ongoing',
+    status: 'Active',
+    overview:
+      'This response project delivers urgent relief assistance to communities facing displacement, natural disasters, or sudden economic hardship.',
+    impact:
+      'Families receive immediate help to stabilize their situation and begin rebuilding with dignity and safety.',
+    focusAreas: ['Emergency aid', 'Shelter support', 'Food distribution'],
+    highlights: [
+      { title: 'Rapid response', description: 'Teams deliver emergency supplies quickly when families need them most.' },
+      { title: 'Stabilising support', description: 'Relief assistance helps families move from crisis toward recovery.' },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1505751660239-1705f18a6d5a?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1520697222867-20f5a329af38?w=1200&h=900&fit=crop',
     ],
   },
 ]

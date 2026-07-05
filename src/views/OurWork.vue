@@ -58,12 +58,26 @@
             v-for="project in projects"
             :key="project.slug"
             :to="{ name: 'ProjectDetail', params: { slug: project.slug } }"
-            class="overflow-hidden rounded-lg bg-white"
+            class="project-card group overflow-hidden rounded-3xl bg-white text-slate-900 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
           >
-            <img :src="project.coverImage" :alt="project.title" class="h-44 w-full object-cover" />
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-900">{{ project.title }}</h3>
-              <p class="mt-2 text-sm leading-7 text-slate-600">{{ project.description }}</p>
+            <div class="project-card__image-wrapper relative overflow-hidden">
+              <img
+                :src="project.coverImage"
+                :alt="project.title"
+                class="project-card__image h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div class="project-card__label absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-5 py-4 text-white">
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">Project</p>
+                <h3 class="mt-2 text-xl font-black leading-tight">{{ project.title }}</h3>
+              </div>
+            </div>
+
+            <div class="project-card__body p-6">
+              <p class="text-sm leading-7 text-slate-600">{{ project.description }}</p>
+              <div class="mt-5 flex items-center justify-between gap-3 text-sm font-semibold text-[#0f4b6c]">
+                <span>View details</span>
+                <span aria-hidden="true">→</span>
+              </div>
             </div>
           </RouterLink>
         </div>
@@ -130,17 +144,6 @@
       </div>
     </div>
   </section>
-
-   <!-- CTA -->
-    <CTASection
-      title="Become Part of Our Programs"
-      subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
-    />
-  <!-- CTA -->
-  <CTASection
-    title="Become Part of Our Programs"
-    subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
-  />
 </template>
 
 <script setup>
@@ -213,36 +216,74 @@ import CTASection from '@/components/sections/CTASection.vue'
 
 .work-card-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
-.work-card-grid article {
+.project-card {
   display: grid;
-  grid-template-rows: 180px 1fr;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 1.5rem;
   background: #ffffff;
+  min-height: 420px;
+  padding: 1rem;
 }
 
-.work-card-grid img {
+.project-card__image-wrapper {
+  position: relative;
+  min-height: 240px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.project-card__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
-.work-card-grid article > div {
-  padding: 1.2rem;
-  border-top: 5px solid #34c0f7;
+.project-card__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(180deg, rgba(15, 75, 108, 0) 0%, rgba(15, 75, 108, 0.92) 100%);
 }
 
-.work-card-grid h3 {
-  margin: 0 0 0.7rem;
-  color: #101820;
-  font-size: 1.2rem;
-  font-weight: 950;
-  line-height: 1.15;
-  text-transform: uppercase;
+.project-card__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .work-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .work-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card__body p {
+  margin: 0;
+  color: #4f5d6a;
+}
+
+.project-card__body span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.04);
 }
 
 .work-approach {
