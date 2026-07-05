@@ -69,13 +69,31 @@
         </h3>
         <p class="mt-1 text-lg leading-7 text-slate-700">Founder & Chief Executive Officer <br></p> <span class="text-sm text-slate-500">DKollah Foundation for Hope and Development</span>
         
-        <a
-          href="#"
-          aria-label="Daniel Y. Kollah on X"
-          class="mt-5 inline-flex text-2xl font-light leading-none text-red-600 transition-colors hover:text-red-700"
-        >
-          X
-        </a>
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/dkollahsr?igsh=MWl1aTBjdXlqN2VjcA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Daniel Y. Kollah on Instagram"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xl text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-700"
+          >
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5.25-2.75a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://www.facebook.com/share/1CDc79JARK/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Daniel Y. Kollah on Facebook"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xl text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-700"
+          >
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V4.7c0-.9.2-1.5 1.5-1.5h1.6V.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5v8h3Z"/>
+            </svg>
+          </a>
+        </div>
       </aside>
 
       <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
