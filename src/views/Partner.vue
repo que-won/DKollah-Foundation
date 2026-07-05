@@ -213,7 +213,37 @@
           Tell us what you want to make possible, and we will help shape a
           partnership around shared goals and real community needs.
         </p>
-        <a href="/contact">Partner with us</a>
+        <form class="mt-8 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" @submit.prevent="handleSubmit">
+          <div class="grid gap-4 md:grid-cols-2">
+            <label class="text-sm font-semibold text-slate-800">
+              Full name
+              <input v-model="form.name" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" type="text" required />
+            </label>
+            <label class="text-sm font-semibold text-slate-800">
+              Email
+              <input v-model="form.email" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" type="email" required />
+            </label>
+            <label class="text-sm font-semibold text-slate-800">
+              Organization
+              <input v-model="form.organization" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" type="text" />
+            </label>
+            <label class="text-sm font-semibold text-slate-800">
+              Phone
+              <input v-model="form.phone" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2" type="tel" />
+            </label>
+          </div>
+          <label class="mt-4 block text-sm font-semibold text-slate-800">
+            How would you like to partner?
+            <textarea v-model="form.message" class="mt-2 min-h-32 w-full rounded-lg border border-slate-300 px-3 py-2" required />
+          </label>
+          <input v-model="form.honeypot" class="hidden" tabindex="-1" autocomplete="off" aria-label="Leave this blank" />
+          <button class="mt-6 rounded-lg bg-[#0f4c81] px-5 py-3 font-semibold text-white" type="submit" :disabled="isSubmitting">
+            {{ isSubmitting ? 'Submitting...' : 'Send partnership request' }}
+          </button>
+          <p v-if="statusMessage" class="mt-3 text-sm" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'">
+            {{ statusMessage }}
+          </p>
+        </form>
       </div>
     </section>
 
@@ -260,7 +290,56 @@
   </main>
 </template>
 <script setup>
+import { reactive, ref } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
+import { formsService } from '@/services/api/index'
+
+const isSubmitting = ref(false)
+const statusMessage = ref('')
+const statusType = ref('success')
+
+const form = reactive({
+  name: '',
+  email: '',
+  organization: '',
+  phone: '',
+  message: '',
+  honeypot: '',
+})
+
+const handleSubmit = async () => {
+  if (!form.name || !form.email || !form.message || form.honeypot) {
+    statusMessage.value = 'Please provide your name, email, and a brief note about your partnership idea.'
+    statusType.value = 'error'
+    return
+  }
+
+  isSubmitting.value = true
+  statusMessage.value = ''
+
+  const response = await formsService.submit({
+    type: 'partnership',
+    name: form.name,
+    email: form.email,
+    phone: form.phone,
+    subject: 'Partnership request',
+    message: `${form.organization ? `Organization: ${form.organization}\n` : ''}${form.message}`,
+    organization: form.organization,
+    source: window.location.href,
+    userAgent: navigator.userAgent,
+  })
+
+  if (response.success) {
+    statusMessage.value = response.message || 'Thank you for your partnership request.'
+    statusType.value = 'success'
+    Object.assign(form, { name: '', email: '', organization: '', phone: '', message: '', honeypot: '' })
+  } else {
+    statusMessage.value = response.message || 'We could not submit your request right now.'
+    statusType.value = 'error'
+  }
+
+  isSubmitting.value = false
+}
 </script>
 <style scoped>
 .partner-page {

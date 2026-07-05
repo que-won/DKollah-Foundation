@@ -174,9 +174,12 @@ import DonationForm from '../components/DonationForm.vue'
 import DonationSafeSection from '../components/sections/DonationSafeSection.vue'
 import DonationSpendSection from '../components/sections/DonationSpendSection.vue'
 import Hero from '../components/sections/Hero.vue'
+import { formsService } from '@/services/api/index'
 
 const donationSuccessMessage = ref('')
 const showDonationModal = ref(false)
+const isSubmittingDonation = ref(false)
+const donationStatusMessage = ref('')
 const donationStep = ref(1)
 const paymentMethod = ref('card')
 const firstName = ref('')
@@ -274,9 +277,34 @@ const resetDonationFlow = () => {
   showDonationModal.value = false
 }
 
-const confirmDonation = () => {
-  donationSuccessMessage.value = `Donation confirmed: $${donationSummary.value.amount} via ${donationSummary.value.method === 'card' ? 'Card' : 'PayPal'} (${donationSummary.value.frequency}).`
-  closeDonationModal()
+const confirmDonation = async () => {
+  isSubmittingDonation.value = true
+  donationStatusMessage.value = ''
+
+  const response = await formsService.submit({
+    type: 'donation',
+    name: `${firstName.value} ${lastName.value}`.trim(),
+    email: email.value,
+    phone: phone.value,
+    amount: donationSummary.value.amount,
+    currency: 'NGN',
+    frequency: donationSummary.value.frequency,
+    paymentMethod: donationSummary.value.method,
+    gateway: donationSummary.value.method === 'card' ? 'manual' : 'paypal',
+    notes: `Donation from ${country.value}`,
+    source: window.location.href,
+    userAgent: navigator.userAgent,
+  })
+
+  if (response.success) {
+    donationSuccessMessage.value = `Donation confirmed: $${donationSummary.value.amount} via ${donationSummary.value.method === 'card' ? 'Card' : 'PayPal'} (${donationSummary.value.frequency}).`
+    donationStatusMessage.value = response.message || 'Thank you for your donation.'
+    closeDonationModal()
+  } else {
+    donationStatusMessage.value = response.message || 'We could not process your donation right now.'
+  }
+
+  isSubmittingDonation.value = false
 }
 </script>
 

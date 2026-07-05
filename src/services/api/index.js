@@ -60,6 +60,22 @@ export const contactService = {
   },
 }
 
+export const formsService = {
+  submit: async (data) => {
+    try {
+      const response = await apiClient.post('/forms', data)
+      return {
+        success: response.data.success,
+        message: response.data.message,
+        data: response.data.data,
+        status: response.status,
+      }
+    } catch (error) {
+      return handleError(error)
+    }
+  },
+}
+
 /**
  * Newsletter Service
  */

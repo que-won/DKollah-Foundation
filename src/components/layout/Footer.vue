@@ -58,12 +58,15 @@
         <!-- Social Links -->
         <div class="flex justify-center space-x-6 mb-6">
           <a href="#" aria-label="Facebook" class="hover:text-[#34c0f7] transition-colors">
+            <span class="sr-only">Facebook</span>
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="#" aria-label="Twitter" class="hover:text-[#34c0f7] transition-colors">
+            <span class="sr-only">Twitter</span>
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 002.856-3.986 10.009 10.009 0 01-2.836.794 4.994 4.994 0 00-8.604 4.582c-4.15-.175-7.83-2.207-10.298-5.272-1.429 2.494-.71 5.76 1.53 7.918a4.993 4.993 0 01-2.261-.588v.06c0 2.42 1.72 4.44 3.994 4.909a4.995 4.995 0 01-2.254.086c.674 2.075 2.626 3.586 4.93 3.627A10.007 10.007 0 012 19.892a14.997 14.997 0 008.105 2.38c9.727 0 15.028-8.055 14.732-15.263a10.512 10.512 0 002.579-2.718z"/></svg>
           </a>
           <a href="#" aria-label="Instagram" class="hover:text-[#34c0f7] transition-colors">
+            <span class="sr-only">Instagram</span>
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0m5.521 17.621h-11.04V10.08h11.04v7.541zm-5.52-13.053a2.896 2.896 0 110-5.792 2.896 2.896 0 010 5.792z"/></svg>
           </a>
         </div>
@@ -84,13 +87,38 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { newsletterService } from '@/services/api/index'
 
 const email = ref('')
+const isSubmitting = ref(false)
+const statusMessage = ref('')
+const statusType = ref('success')
 
-const handleNewsletterSubmit = () => {
-  // Placeholder for newsletter API integration
-  console.log('Newsletter signup:', email.value)
-  email.value = ''
-  alert('Thank you for subscribing!')
+const handleNewsletterSubmit = async () => {
+  if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+    statusMessage.value = 'Please enter a valid email.'
+    statusType.value = 'error'
+    return
+  }
+
+  isSubmitting.value = true
+  statusMessage.value = ''
+
+  try {
+    const response = await newsletterService.subscribe(email.value)
+    if (response.success) {
+      email.value = ''
+      statusMessage.value = response.message || 'Thank you for subscribing.'
+      statusType.value = 'success'
+    } else {
+      statusMessage.value = response.message || 'Subscription failed. Please try again.'
+      statusType.value = 'error'
+    }
+  } catch (error) {
+    statusMessage.value = 'Subscription failed. Please try again.'
+    statusType.value = 'error'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>

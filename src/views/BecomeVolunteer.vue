@@ -127,18 +127,22 @@
       <div class="volunteer-form-panel">
         <p class="section-kicker">Volunteer interest</p>
         <h2 id="volunteer-form-title">Raise your hand to serve</h2>
-        <form class="volunteer-form" @submit.prevent="volunteerSubmitted = true">
+        <form class="volunteer-form" @submit.prevent="handleSubmit">
           <label>
             Full name
-            <input type="text" name="name" autocomplete="name" required />
+            <input v-model="form.name" type="text" name="name" autocomplete="name" required />
           </label>
           <label>
             Email address
-            <input type="email" name="email" autocomplete="email" required />
+            <input v-model="form.email" type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Phone number
+            <input v-model="form.phone" type="tel" name="phone" autocomplete="tel" />
           </label>
           <label>
             Area of interest
-            <select name="volunteerArea" required>
+            <select v-model="form.area" name="volunteerArea" required>
               <option value="">Select one</option>
               <option>Community outreach</option>
               <option>Events and logistics</option>
@@ -149,15 +153,18 @@
           </label>
           <label>
             Availability
-            <input type="text" name="availability" placeholder="Weekends, weekdays, monthly, etc." />
+            <input v-model="form.availability" type="text" name="availability" placeholder="Weekends, weekdays, monthly, etc." />
           </label>
           <label>
             Message
-            <textarea name="message" rows="4" placeholder="Tell us about your skills or interests"></textarea>
+            <textarea v-model="form.message" name="message" rows="4" placeholder="Tell us about your skills or interests"></textarea>
           </label>
-          <button type="submit">Submit volunteer interest</button>
-          <p v-if="volunteerSubmitted" class="form-note" role="status">
-            Thank you. Your volunteer interest has been noted on this page.
+          <input v-model="form.honeypot" class="hidden" tabindex="-1" autocomplete="off" aria-label="Leave this blank" />
+          <button type="submit" :disabled="isSubmitting">
+            {{ isSubmitting ? 'Submitting...' : 'Submit volunteer interest' }}
+          </button>
+          <p v-if="statusMessage" class="form-note" role="status" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'">
+            {{ statusMessage }}
           </p>
         </form>
       </div>
@@ -206,9 +213,58 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
-const volunteerSubmitted = ref(false)
+import { formsService } from '@/services/api/index'
+
+const isSubmitting = ref(false)
+const statusMessage = ref('')
+const statusType = ref('success')
+
+const form = reactive({
+  name: '',
+  email: '',
+  phone: '',
+  area: '',
+  availability: '',
+  message: '',
+  honeypot: '',
+})
+
+const handleSubmit = async () => {
+  if (!form.name || !form.email || !form.area || !form.message || form.honeypot) {
+    statusMessage.value = 'Please fill in your name, email, interest area, and message.'
+    statusType.value = 'error'
+    return
+  }
+
+  isSubmitting.value = true
+  statusMessage.value = ''
+
+  const response = await formsService.submit({
+    type: 'volunteer',
+    name: form.name,
+    email: form.email,
+    phone: form.phone,
+    subject: 'Volunteer application',
+    message: `${form.area}\nAvailability: ${form.availability}`,
+    availability: form.availability,
+    area: form.area,
+    source: window.location.href,
+    userAgent: navigator.userAgent,
+  })
+
+  if (response.success) {
+    statusMessage.value = response.message || 'Thank you. Your volunteer interest has been received.'
+    statusType.value = 'success'
+    Object.assign(form, { name: '', email: '', phone: '', area: '', availability: '', message: '', honeypot: '' })
+  } else {
+    statusMessage.value = response.message || 'We could not submit your request right now.'
+    statusType.value = 'error'
+  }
+
+  isSubmitting.value = false
+}
 
 const opportunities = [
   {

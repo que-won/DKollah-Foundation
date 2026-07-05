@@ -6,7 +6,7 @@
 
 import { handleCors } from './middleware/cors.js';
 import { checkRateLimit, getClientIp, rateLimitResponse } from './middleware/rateLimiter.js';
-import { validateNewsletter, sanitizeInput } from './utils/validation.js';
+import { validateNewsletter, sanitizeInput, buildSubmissionMetadata } from './utils/validation.js';
 import { saveNewsletterSubscriber } from './utils/supabase.js';
 import { sendNewsletterWelcomeEmail } from './utils/email.js';
 import { success, validationError, serverError } from './utils/response.js';
@@ -50,16 +50,16 @@ export const handler = async (event) => {
       return validationError(validation.errors);
     }
 
+    const metadata = buildSubmissionMetadata(event);
     const email = sanitizeInput(body.email);
 
-    // Save subscriber
     const subscriber = await saveNewsletterSubscriber(email);
 
-    // Send welcome email
     await sendNewsletterWelcomeEmail(email);
 
-    // TODO: Sync with Brevo for email campaign management
-    // const brevoContact = await syncBrevoContact(email);
+    if (process.env.BREVO_API_KEY) {
+      console.info('[NEWSLETTER_SUBMISSION]', { email, sourcePage: metadata.sourcePage, ipAddress: metadata.ipAddress });
+    }
 
     return success(
       { id: subscriber.id, email },

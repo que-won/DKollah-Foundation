@@ -1,18 +1,20 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="flex flex-col sm:flex-row gap-3">
+  <form class="flex flex-col gap-3 sm:flex-row" @submit.prevent="handleSubmit">
     <input
       v-model="email"
-      type="email"
+      class="flex-grow rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
       placeholder="Enter your email"
+      type="email"
+      autocomplete="email"
       required
-      class="flex-grow px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
     />
-    <Button type="submit" variant="primary" :disabled="isSubmitting" class="whitespace-nowrap">
+    <Button class="whitespace-nowrap" type="submit" variant="primary" :disabled="isSubmitting">
       {{ isSubmitting ? 'Subscribing...' : 'Subscribe' }}
     </Button>
   </form>
-  <p v-if="success" class="text-green-600 text-sm mt-2">✓ Thank you for subscribing!</p>
-  <p v-if="error" class="text-red-600 text-sm mt-2">{{ error }}</p>
+  <p v-if="statusMessage" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'" class="mt-2 text-sm">
+    {{ statusMessage }}
+  </p>
 </template>
 
 <script setup>
@@ -22,35 +24,33 @@ import { newsletterService } from '@/services/api/index'
 
 const email = ref('')
 const isSubmitting = ref(false)
-const success = ref(false)
-const error = ref('')
+const statusMessage = ref('')
+const statusType = ref('success')
 
 const handleSubmit = async () => {
-  if (!email.value || !/^\S+@\S+\.\S+$/.test(email.value)) {
-    error.value = 'Please enter a valid email'
+  if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+    statusMessage.value = 'Please enter a valid email.'
+    statusType.value = 'error'
     return
   }
 
   isSubmitting.value = true
-  error.value = ''
+  statusMessage.value = ''
 
   try {
-    // Call backend API
     const response = await newsletterService.subscribe(email.value)
-    
-    if (response.success) {
-      success.value = true
-      email.value = ''
 
-      setTimeout(() => {
-        success.value = false
-      }, 3000)
+    if (response.success) {
+      email.value = ''
+      statusMessage.value = response.message || 'Thank you for subscribing.'
+      statusType.value = 'success'
     } else {
-      error.value = response.message || 'Subscription failed. Please try again.'
+      statusMessage.value = response.message || 'Subscription failed. Please try again.'
+      statusType.value = 'error'
     }
   } catch (err) {
-    error.value = 'Subscription failed. Please try again.'
-    console.error('Newsletter subscription error:', err)
+    statusMessage.value = 'Subscription failed. Please try again.'
+    statusType.value = 'error'
   } finally {
     isSubmitting.value = false
   }

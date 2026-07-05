@@ -76,8 +76,11 @@
       <div class="about-mission__content">
         <h2 id="about-mission-title">Our Mission</h2>
         <p>
-          To bring hope today and build lasting development tomorrow by empowering families,
-          educating children, and strengthening communities across Liberia.
+          Our mission is to empower vulnerable individuals and communities through quality education, 
+          youth and women empowerment, sports development, healthcare support, skills training, 
+          environmental sustainability, and humanitarian assistance. We are committed to promoting hope, 
+          self-reliance, and sustainable development by 
+          creating opportunities that improve lives and strengthen communities across Liberia.
         </p>
       </div>
     </div>
@@ -197,14 +200,14 @@
       </div>
 
       <div class="about-vision__content">
-        <h2 id="about-vision-title">Our Vision for 2030</h2>
-        <p>By 2030, DKOLLAH Foundation aims to:</p>
-        <ul>
-          <li>Ensure every child has access to education.</li>
-          <li>Expand clean water and sanitation projects across rural Liberia.</li>
-          <li>Empower 10,000 youth and women with vocational and leadership skills.</li>
-          <li>Provide safe housing solutions for displaced and vulnerable families.</li>
-        </ul>
+        <h2 id="about-vision-title">Vision Statement</h2>
+        <p>DKOLLAH Foundation aims to:</p>
+        <p>
+          To build a society where every individual has access to quality education, 
+          equal opportunities, improved healthcare, sustainable livelihoods, and the hope to 
+          achieve their full potential, creating resilient, 
+          empowered, and prosperous communities across Liberia and beyond.
+        </p>
       </div>
     </div>
   </section>

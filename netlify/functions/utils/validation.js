@@ -42,12 +42,28 @@ const sanitizeInput = (input) => {
   if (typeof input !== 'string') return '';
   return input
     .trim()
-    .replace(/[<>]/g, '') // Remove angle brackets
+    .replace(/[<>]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#x27;')
     .replace(/\//g, '&#x2F;')
-    .slice(0, 1000); // Limit length
+    .slice(0, 1000);
+};
+
+/**
+ * Derive a safe submission metadata payload from event context.
+ * @param {Object} event - Netlify event object
+ * @returns {Object} Metadata object
+ */
+const buildSubmissionMetadata = (event = {}) => {
+  const headers = event.headers || {};
+  const userAgent = headers['user-agent'] || headers['User-Agent'] || '';
+  const forwardedFor = headers['x-forwarded-for'] || headers['cf-connecting-ip'] || '';
+  return {
+    ipAddress: forwardedFor.split(',')[0].trim(),
+    userAgent,
+    sourcePage: headers.referer || headers.origin || 'unknown',
+  };
 };
 
 /**
@@ -137,6 +153,7 @@ export {
   validatePhone,
   validateString,
   sanitizeInput,
+  buildSubmissionMetadata,
   validateContactForm,
   validateNewsletter,
   validateComment,

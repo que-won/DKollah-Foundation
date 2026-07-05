@@ -1,85 +1,89 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="space-y-6">
-    <!-- Name -->
+  <form class="space-y-6" @submit.prevent="handleSubmit">
     <div>
-      <label class="block text-sm font-medium text-text mb-2">Name *</label>
+      <label class="mb-2 block text-sm font-medium text-text" for="contact-name">Name *</label>
       <input
+        id="contact-name"
         v-model="form.name"
-        type="text"
-        required
         class="input-base"
         placeholder="Your full name"
+        type="text"
+        autocomplete="name"
+        required
       />
-      <span v-if="errors.name" class="text-red-500 text-sm mt-1">{{ errors.name }}</span>
+      <span v-if="errors.name" class="mt-1 text-sm text-red-500">{{ errors.name }}</span>
     </div>
 
-    <!-- Email -->
     <div>
-      <label class="block text-sm font-medium text-text mb-2">Email *</label>
+      <label class="mb-2 block text-sm font-medium text-text" for="contact-email">Email *</label>
       <input
+        id="contact-email"
         v-model="form.email"
-        type="email"
-        required
         class="input-base"
         placeholder="your@email.com"
+        type="email"
+        autocomplete="email"
+        required
       />
-      <span v-if="errors.email" class="text-red-500 text-sm mt-1">{{ errors.email }}</span>
+      <span v-if="errors.email" class="mt-1 text-sm text-red-500">{{ errors.email }}</span>
     </div>
 
-    <!-- Phone -->
     <div>
-      <label class="block text-sm font-medium text-text mb-2">Phone</label>
+      <label class="mb-2 block text-sm font-medium text-text" for="contact-phone">Phone</label>
       <input
+        id="contact-phone"
         v-model="form.phone"
-        type="tel"
         class="input-base"
         placeholder="+1 (555) 000-0000"
+        type="tel"
+        autocomplete="tel"
       />
     </div>
 
-    <!-- Subject -->
     <div>
-      <label class="block text-sm font-medium text-text mb-2">Subject *</label>
+      <label class="mb-2 block text-sm font-medium text-text" for="contact-subject">Subject *</label>
       <input
+        id="contact-subject"
         v-model="form.subject"
-        type="text"
-        required
         class="input-base"
         placeholder="How can we help?"
+        type="text"
+        required
       />
-      <span v-if="errors.subject" class="text-red-500 text-sm mt-1">{{ errors.subject }}</span>
+      <span v-if="errors.subject" class="mt-1 text-sm text-red-500">{{ errors.subject }}</span>
     </div>
 
-    <!-- Message -->
     <div>
-      <label class="block text-sm font-medium text-text mb-2">Message *</label>
+      <label class="mb-2 block text-sm font-medium text-text" for="contact-message">Message *</label>
       <textarea
+        id="contact-message"
         v-model="form.message"
-        required
-        rows="5"
         class="input-base resize-none"
         placeholder="Your message here..."
-      ></textarea>
-      <span v-if="errors.message" class="text-red-500 text-sm mt-1">{{ errors.message }}</span>
+        rows="5"
+        required
+      />
+      <span v-if="errors.message" class="mt-1 text-sm text-red-500">{{ errors.message }}</span>
     </div>
 
-    <!-- Submit Button -->
-    <Button type="submit" variant="primary" fullWidth :disabled="isSubmitting">
+    <input v-model="form.honeypot" aria-label="Leave this blank" class="hidden" tabindex="-1" autocomplete="off" />
+
+    <Button full-width type="submit" variant="primary" :disabled="isSubmitting">
       {{ isSubmitting ? 'Sending...' : 'Send Message' }}
     </Button>
 
-    <!-- Success Message -->
     <div
-      v-if="isSubmitted"
-      class="bg-green-50 border border-green-200 rounded-lg p-4 text-green-800"
+      v-if="statusMessage"
+      :class="statusType === 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800'"
+      class="rounded-lg border p-4"
     >
-      Thank you for your message. We'll get back to you soon!
+      {{ statusMessage }}
     </div>
   </form>
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import Button from '@/components/ui/Button.vue'
 import { contactService } from '@/services/api/index'
 
@@ -89,6 +93,7 @@ const form = reactive({
   phone: '',
   subject: '',
   message: '',
+  honeypot: '',
 })
 
 const errors = reactive({
@@ -99,39 +104,56 @@ const errors = reactive({
 })
 
 const isSubmitting = ref(false)
-const isSubmitted = ref(false)
+const statusMessage = ref('')
+const statusType = ref('success')
 
 const validateForm = () => {
-  errors.name = form.name.trim() === '' ? 'Name is required' : ''
-  errors.email = form.email.trim() === '' ? 'Email is required' : !/^\S+@\S+\.\S+$/.test(form.email) ? 'Invalid email' : ''
-  errors.subject = form.subject.trim() === '' ? 'Subject is required' : ''
-  errors.message = form.message.trim() === '' ? 'Message is required' : ''
+  errors.name = form.name.trim().length < 2 ? 'Name must be at least 2 characters' : ''
+  errors.email = !/^\S+@\S+\.\S+$/.test(form.email) ? 'Please enter a valid email' : ''
+  errors.subject = form.subject.trim().length < 5 ? 'Subject must be at least 5 characters' : ''
+  errors.message = form.message.trim().length < 10 ? 'Message must be at least 10 characters' : ''
 
   return !errors.name && !errors.email && !errors.subject && !errors.message
 }
 
 const handleSubmit = async () => {
-  if (!validateForm()) return
+  if (!validateForm()) {
+    statusMessage.value = 'Please fix the highlighted fields and try again.'
+    statusType.value = 'error'
+    return
+  }
+
+  if (form.honeypot) {
+    statusMessage.value = 'Submission rejected.'
+    statusType.value = 'error'
+    return
+  }
 
   isSubmitting.value = true
+  statusMessage.value = ''
 
   try {
-    // Call backend API
-    const response = await contactService.send(form)
-    
-    if (response.success) {
-      isSubmitted.value = true
-      Object.assign(form, { name: '', email: '', phone: '', subject: '', message: '' })
+    const response = await contactService.send({
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      subject: form.subject,
+      message: form.message,
+      source: window.location.href,
+      userAgent: navigator.userAgent,
+    })
 
-      setTimeout(() => {
-        isSubmitted.value = false
-      }, 5000)
+    if (response.success) {
+      Object.assign(form, { name: '', email: '', phone: '', subject: '', message: '', honeypot: '' })
+      statusMessage.value = response.message || 'Your message was sent successfully.'
+      statusType.value = 'success'
     } else {
-      errors.message = response.message || 'Failed to send message'
+      statusMessage.value = response.message || 'Unable to send your message right now.'
+      statusType.value = 'error'
     }
   } catch (error) {
-    errors.message = 'Failed to send message. Please try again.'
-    console.error('Form submission error:', error)
+    statusMessage.value = 'Unable to send your message right now.'
+    statusType.value = 'error'
   } finally {
     isSubmitting.value = false
   }

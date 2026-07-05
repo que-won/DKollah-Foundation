@@ -6,7 +6,7 @@
 
 import { handleCors } from './middleware/cors.js';
 import { checkRateLimit, getClientIp, rateLimitResponse } from './middleware/rateLimiter.js';
-import { validateContactForm, sanitizeInput } from './utils/validation.js';
+import { validateContactForm, sanitizeInput, buildSubmissionMetadata } from './utils/validation.js';
 import { saveContactMessage } from './utils/supabase.js';
 import { sendContactConfirmationEmail, sendContactNotificationEmail } from './utils/email.js';
 import { success, validationError, serverError } from './utils/response.js';
@@ -50,7 +50,8 @@ export const handler = async (event) => {
       return validationError(validation.errors);
     }
 
-    // Sanitize inputs
+    const metadata = buildSubmissionMetadata(event);
+
     const messageData = {
       name: sanitizeInput(body.name),
       email: sanitizeInput(body.email),
@@ -58,16 +59,20 @@ export const handler = async (event) => {
       subject: sanitizeInput(body.subject),
       message: sanitizeInput(body.message),
       status: 'new',
+      source_page: body.source || metadata.sourcePage,
+      user_agent: metadata.userAgent,
+      ip_address: metadata.ipAddress,
+      submitted_at: new Date().toISOString(),
     };
 
-    // Save to database
     const savedMessage = await saveContactMessage(messageData);
 
-    // Send confirmation email to sender
     await sendContactConfirmationEmail(messageData.email, messageData.name);
-
-    // Send notification email to organization
-    await sendContactNotificationEmail(messageData);
+    await sendContactNotificationEmail({
+      ...messageData,
+      submittedAt: messageData.submitted_at,
+      sourcePage: messageData.source_page,
+    });
 
     return success(
       { id: savedMessage.id },
