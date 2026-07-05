@@ -34,30 +34,58 @@
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
          <p>
-          The DKOLLAH Foundation for Hope and Development (DFoHD) is led by its Founder and Chief Executive Officer, 
-          Mr. Daniel Y. Kollah, whose vision of a better Liberia inspired the establishment of the Foundation. Rooted in 
-          compassion, service, and sustainable development, the Foundation is dedicated to transforming lives through 
-          education, healthcare, community development, youth empowerment, sports development, and humanitarian outreach.
-As the Foundation's initial donor and principal financier, Mr. Kollah has personally provided the financial support 
-that launched and sustained its early projects and activities. His commitment extends beyond leadership, as he 
-continues to invest his time, resources, and energy to ensure that every initiative reflects the Foundation's 
-values of hope, integrity, accountability, and sustainable development.
+          The DKOLLAH Foundation for Hope and Development (DFoHD) is led by its Founder and Chief Executive Officer 
+          (CEO), Mr. Daniel Y. Kollah, whose vision of a better Liberia inspired the establishment of the Foundation. 
+          Built on the principles of compassion, service, integrity, and sustainable development, the Foundation is committed to 
+          improving lives through education, healthcare, community development, youth and women empowerment, sports development, 
+          environmental sustainability, 
+          and humanitarian outreach. values of hope, integrity, accountability, and sustainable development.
+        </p>
+<details>
+          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide text-sky-700 hover:text-sky-800">
+            Learn more
+          </summary>
+          <div class="mt-4 space-y-5">
+            <p>
+          As the Foundation's Founder and initial donor, Mr. Kollah personally provided the financial support that launched 
+          its operations and continues to play a leading role in advancing its mission. His dedication, leadership, and 
+          commitment to serving humanity remain the driving force behind the Foundation's
+           growth and impact.
         </p>
 
-        <p>
-          While the Foundation was established through the generosity of its Founder, DFoHD 
-          remains open to partnerships and support from individuals, institutions, corporations, development 
-          partners, and all people of goodwill who share its vision of creating lasting change. Through collective 
-          effort and shared responsibility, the Foundation seeks 
-          to expand its impact and reach more vulnerable communities across Liberia.
+           <p>
+          Supporting the Chief Executive Officer is a team of experienced and dedicated professionals
+           who work collaboratively to ensure the Foundation achieves its strategic goals. The executive 
+           
+           leadership includes the Programs Director, who oversees the planning, implementation, monitoring, and evaluation 
+           of all programs and projects; the Chief Financial Officer (CFO), who manages the Foundation's financial planning, 
+           budgeting, accountability, and compliance; the Director of Administration and Human Resources, who oversees personnel, 
+           organizational administration, and institutional development; the Communications and Public Relations Director, 
+           who manages public engagement, media relations, branding, and stakeholder communications; the Monitoring, Evaluation and 
+           Learning (MEL) Director, who ensures that programs are effectively monitored, evaluated, and continuously improved; 
+           and the Legal and Compliance Advisor, who provides legal guidance and ensures adherence to applicable 
+          laws, policies, and governance standards.
         </p>
         <p>
-          Under Mr. Kollah's stewardship, the Foundation continues to grow as a trusted partner for 
-          families, communities, and organizations. Working alongside a dedicated executive team, volunteers, partners,
-           and stakeholders, DFoHD remains committed to creating opportunities that empower children, women, youth, and 
-           underserved populations, fostering hope, resilience,
-           and sustainable development for generations to come.
+         Together, this executive team provides strategic leadership, operational oversight, and 
+         sound governance, ensuring that the Foundation remains accountable, transparent, and responsive to 
+         the needs of the communities it serves.
         </p>
+        <p>
+          While DFoHD was established through the generosity of its Founder, the Foundation warmly welcomes 
+          support from individuals, corporations, development partners, philanthropic organizations, and all 
+          people of goodwill who share its vision of creating lasting change. Through collaboration and shared 
+          responsibility, the Foundation seeks to expand its reach and deliver sustainable solutions that empower 
+          vulnerable children, women, youth, and
+           underserved communities across Liberia and beyond.
+        </p>
+        <p>
+          United by a common purpose, the executive team remains committed to advancing hope, promoting opportunity, 
+          and building resilient communities where every 
+          individual has the chance to reach their full potential.
+        </p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
