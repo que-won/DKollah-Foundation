@@ -34,22 +34,29 @@
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
          <p>
-          The DKOLLAH Foundation for Hope and Development is led by its founder, Mr. Daniel Y. Kollah, who serves as 
-          the Chief Executive Officer, Founder, and Chief Financier of all projects and activities. His vision for a 
-          better Liberia, rooted in compassion and service, gave birth to an organization that is committed to transforming 
-          lives through education, health promotion, community development, youth empowerment, and humanitarian outreach. 
-          Mr. Kollah’s leadership is not only strategic but deeply personal, as he invests his own resources and energy 
-          into ensuring that every initiative reflects the values of hope, resilience, and sustainable development.
+          The DKOLLAH Foundation for Hope and Development (DFoHD) is led by its Founder and Chief Executive Officer, 
+          Mr. Daniel Y. Kollah, whose vision of a better Liberia inspired the establishment of the Foundation. Rooted in 
+          compassion, service, and sustainable development, the Foundation is dedicated to transforming lives through 
+          education, healthcare, community development, youth empowerment, sports development, and humanitarian outreach.
+As the Foundation's initial donor and principal financier, Mr. Kollah has personally provided the financial support 
+that launched and sustained its early projects and activities. His commitment extends beyond leadership, as he 
+continues to invest his time, resources, and energy to ensure that every initiative reflects the Foundation's 
+values of hope, integrity, accountability, and sustainable development.
         </p>
 
         <p>
-          Under his stewardship, the Foundation has grown into a trusted partner for 
-          families, communities, and organizations across Liberia. While the team is primarily centered 
-          on Mr. Kollah, his leadership inspires collaboration and collective action, bringing together 
-          volunteers, partners, and stakeholders who share in the mission of empowering vulnerable children,
-           women, and youth. His dedication ensures that the Foundation remains focused, impactful, and true to 
-           its vision of creating opportunities for survival, learning, and thriving in every community it serves.
-        
+          While the Foundation was established through the generosity of its Founder, DFoHD 
+          remains open to partnerships and support from individuals, institutions, corporations, development 
+          partners, and all people of goodwill who share its vision of creating lasting change. Through collective 
+          effort and shared responsibility, the Foundation seeks 
+          to expand its impact and reach more vulnerable communities across Liberia.
+        </p>
+        <p>
+          Under Mr. Kollah's stewardship, the Foundation continues to grow as a trusted partner for 
+          families, communities, and organizations. Working alongside a dedicated executive team, volunteers, partners,
+           and stakeholders, DFoHD remains committed to creating opportunities that empower children, women, youth, and 
+           underserved populations, fostering hope, resilience,
+           and sustainable development for generations to come.
         </p>
       </div>
     </div>
@@ -122,39 +129,43 @@ health initiatives, and sustainable community development.
            arm of the Group operates under registration and licensing requirements of the Central Bank of Liberia.
         </p>
 
-        <p>
-          Daniel's leadership journey began during his academic years at Cuttington University, 
-          where he served as a student leader and actively participated in initiatives that promoted 
-          student engagement, leadership development, and institutional advancement.
-        </p>
-         
-        <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
-          Professional Achievements
-        </h1>
-        <ul class="list-disc pl-5 space-y-2">
-          <li>Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT.</li>
-          <li>Chief Executive Officer of Dannette Group of Companies, a diversified enterprise operating since 2013.</li>
-          <li>Led business operations across multiple sectors, including real estate, transport and logistics, hospitality, and financial services.
-Contributed to job creation and entrepreneurship development through private sector investment and business growth initiatives.</li>
-          <li>Earned a BSc in Accounting and Economics and an MBA in Management.
-Completed professional development programs in leadership, financial management, organizational effectiveness, and strategic leadership.
-Served in student leadership roles at Cuttington University, demonstrating an early commitment to leadership and service.</li>
-          <li>Promotes ethical leadership, transparency, accountability, and sustainable development in both business and community initiatives.
-Advocates for youth empowerment, education, economic inclusion, and community transformation.</li>
-        </ul>
-
-        <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
-          Leadership Philosophy
-        </h1>
-          <p>Daniel believes that sustainable progress is achieved when business success is combined with social responsibility. 
-            Through entrepreneurship, leadership, and service, he is committed to creating opportunities that empower individuals,
-             strengthen communities, and contribute to national development.
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide text-sky-700 hover:text-sky-800">
+            Read more
+          </summary>
+          <div class="mt-4 space-y-5">
+            <p>
+              Daniel's leadership journey began during his academic years at Cuttington University,
+              where he served as a student leader and actively participated in initiatives that promoted
+              student engagement, leadership development, and institutional advancement.
             </p>
 
-           <h1 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-blue-900">
-          Personal Motto
-        </h1>
-            <span class="text-primary italic"> "Creating opportunities, empowering people, and building a legacy of impact."</span>
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+              Professional Achievements
+            </h2>
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT.</li>
+              <li>Chief Executive Officer of Dannette Group of Companies, a diversified enterprise operating since 2013.</li>
+              <li>Led business operations across multiple sectors, including real estate, transport and logistics, hospitality, and financial services. Contributed to job creation and entrepreneurship development through private sector investment and business growth initiatives.</li>
+              <li>Earned a BSc in Accounting and Economics and an MBA in Management. Completed professional development programs in leadership, financial management, organizational effectiveness, and strategic leadership. Served in student leadership roles at Cuttington University, demonstrating an early commitment to leadership and service.</li>
+              <li>Promotes ethical leadership, transparency, accountability, and sustainable development in both business and community initiatives. Advocates for youth empowerment, education, economic inclusion, and community transformation.</li>
+            </ul>
+
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
+              Leadership Philosophy
+            </h2>
+            <p>
+              Daniel believes that sustainable progress is achieved when business success is combined with social responsibility.
+              Through entrepreneurship, leadership, and service, he is committed to creating opportunities that empower individuals,
+              strengthen communities, and contribute to national development.
+            </p>
+
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-blue-900">
+              Personal Motto
+            </h2>
+            <span class="text-primary italic">"Creating opportunities, empowering people, and building a legacy of impact."</span>
+          </div>
+        </details>
       </div>
     </div>
   </section>
