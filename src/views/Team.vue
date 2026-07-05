@@ -33,33 +33,23 @@
       </h2>
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
-        <p>
-          Dkollah foundation for hope and Development executive team, led by Inger Ashing,
-          oversees our work to deliver on our ambition: a world where every last
-          child survives, learns and is protected.
+         <p>
+          The DKOLLAH Foundation for Hope and Development is led by its founder, Mr. Daniel Y. Kollah, who serves as 
+          the Chief Executive Officer, Founder, and Chief Financier of all projects and activities. His vision for a 
+          better Liberia, rooted in compassion and service, gave birth to an organization that is committed to transforming 
+          lives through education, health promotion, community development, youth empowerment, and humanitarian outreach. 
+          Mr. Kollah’s leadership is not only strategic but deeply personal, as he invests his own resources and energy 
+          into ensuring that every initiative reflects the values of hope, resilience, and sustainable development.
         </p>
 
         <p>
-          We are committed to being open and accountable to our supporters,
-          partners, and most of all, children.
-        </p>
-
-        <p>
-          For more information about our executive team, global strategy and
-          financial statements, please see our latest
-          <a
-            href="#"
-            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
-          >
-            Trustees' Report
-          </a>
-          and
-          <a
-            href="#"
-            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
-          >
-            Accountability Report
-          </a>.
+          Under his stewardship, the Foundation has grown into a trusted partner for 
+          families, communities, and organizations across Liberia. While the team is primarily centered 
+          on Mr. Kollah, his leadership inspires collaboration and collective action, bringing together 
+          volunteers, partners, and stakeholders who share in the mission of empowering vulnerable children,
+           women, and youth. His dedication ensures that the Foundation remains focused, impactful, and true to 
+           its vision of creating opportunities for survival, learning, and thriving in every community it serves.
+        
         </p>
       </div>
     </div>
@@ -69,7 +59,7 @@
     <div class="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[240px_1fr] lg:gap-16">
       <aside class="md:pt-2">
         <img
-          class="mb-12 h-[222px] w-[222px] object-cover"
+          class="mb-12 h-[222px] w-[222px] rounded-full border-4 border-sky-100 object-contain bg-slate-50 p-2 shadow-lg"
           src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg"
           alt="Daniel Y. Kollah"
         />
@@ -158,34 +148,7 @@ Advocates for youth empowerment, education, economic inclusion, and community tr
       </h2>
 
       <div class="space-y-6 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
-        <p>
-          DKOLLAH Foundation for Hope and Development's executive team, led by Inger Ashing,
-          oversees our work to deliver on our ambition: a world where every last
-          child survives, learns and is protected.
-        </p>
-
-        <p>
-          We are committed to being open and accountable to our supporters,
-          partners, and most of all, children.
-        </p>
-
-        <p>
-          For more information about our executive team, global strategy and
-          financial statements, please see our latest
-          <a
-            href="#"
-            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
-          >
-            Trustees' Report
-          </a>
-          and
-          <a
-            href="#"
-            class="text-red-600 underline-offset-2 transition-colors hover:text-red-700 hover:underline"
-          >
-            Accountability Report
-          </a>.
-        </p>
+       
       </div>
     </div>
   </section>
@@ -193,7 +156,7 @@ Advocates for youth empowerment, education, economic inclusion, and community tr
     <div class="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[240px_1fr] lg:gap-16">
       <aside class="md:pt-2">
         <img
-          class="mb-12 h-[222px] w-[222px] object-cover"
+          class="mb-12 h-[222px] w-[222px] rounded-full border-4 border-sky-100 object-contain bg-slate-50 p-2 shadow-lg"
           src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80"
           alt="Inger Ashing"
         />
