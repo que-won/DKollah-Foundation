@@ -27,7 +27,7 @@
 
   <section class="py-16 bg-slate-50">
     <div class="container-custom grid gap-6 lg:grid-cols-3">
-      <article class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <article class="rounded-1xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Office Location</h2>
         <p class="text-slate-600 leading-relaxed">
           DKollah Foundation for Hope and Development
@@ -37,7 +37,7 @@
         </p>
       </article>
 
-      <article class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <article class="rounded-1xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Phone & Email</h2>
         <p class="text-slate-600 leading-relaxed">
           <strong>Phone:</strong> <a href="tel:+231777282626" class="text-primary underline">+231 777 282 626</a> <br />
@@ -49,7 +49,7 @@
         </p>
       </article>
 
-      <article class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <article class="rounded-1xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="text-xl font-semibold text-slate-900 mb-4">Office Hours</h2>
         <p class="text-slate-600 leading-relaxed">
           Monday — Friday: 9:00 AM – 5:00 PM
@@ -62,7 +62,7 @@
 
   <section class="py-20">
     <div class="container-custom grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-      <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h2 class="section-title mb-4">Send Us a Message</h2>
         <p class="text-slate-600 mb-8 max-w-2xl">
           Use the form below to send a message directly to our team. We will respond to all inquiries as soon as possible.
@@ -71,7 +71,7 @@
       </div>
 
       <div class="space-y-6">
-        <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-1xl border border-slate-200 bg-white shadow-sm">
           <iframe
             class="h-96 w-full"
             src="https://www.google.com/maps?q=6.259694,-10.683528&hl=en&z=14&output=embed"
@@ -82,7 +82,7 @@
           <p class="px-4 py-3 text-xs text-slate-500">Map data © Google Maps.</p>
         </div>
 
-        <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div class="rounded-1xl border border-slate-200 bg-white p-8 shadow-sm">
           <h3 class="text-xl font-semibold text-slate-900 mb-4">Visit or Connect</h3>
           <p class="text-slate-600 leading-relaxed mb-4">
             We welcome visitors and partners. Reach out first so we can ensure the right team member is available to assist you.
