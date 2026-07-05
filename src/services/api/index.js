@@ -17,7 +17,11 @@
 import axios from 'axios'
 
 // Configure base URL for API calls
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/.netlify/functions'
+const defaultApiBase = import.meta.env.DEV
+  ? 'http://localhost:3000/.netlify/functions'
+  : '/.netlify/functions'
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || defaultApiBase
 
 // Create axios instance
 const apiClient = axios.create({

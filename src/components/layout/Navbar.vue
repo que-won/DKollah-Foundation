@@ -32,8 +32,6 @@
           Donate
         </RouterLink>
       </section>
-     
-      
     </div>
 
     <nav
@@ -57,15 +55,13 @@
             r="6.2"
             stroke="currentColor"
             stroke-width="2.5"
-          >
-          </circle>
+          />
           <path
             d="M15.2 15.2 21 21"
             stroke="currentColor"
             stroke-width="2.5"
             stroke-linecap="round"
-          >
-          </path>
+          />
         </svg>
       </button>
 
@@ -100,7 +96,11 @@
             @click="handleSectionClick(section)"
           >
             <span>{{ section.label }}</span>
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path
                 fill-rule="evenodd"
                 d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
@@ -116,7 +116,10 @@
             role="menu"
             :aria-label="section.label"
           >
-            <div v-if="currentPageFor(section)" class="site-navbar__current">
+            <div
+              v-if="currentPageFor(section)"
+              class="site-navbar__current"
+            >
               <span>Current page</span>
               <strong>{{ currentPageFor(section)?.label }}</strong>
             </div>
@@ -150,7 +153,7 @@
       <div class="site-search-dialog">
         <div class="site-search-dialog__header">
           <div>
-              <p
+            <p
               id="site-search-title"
               class="site-search-dialog__title"
             >
@@ -162,9 +165,7 @@
               Search across pages, programs, projects, and stories.
             </p>
           </div>
-              <button
-            type="button"
-            class="site-search-dialog__close"
+          <button
             aria-label="Close search"
             @click="closeSearch"
           >
@@ -178,11 +179,11 @@
         >
           <input
             ref="searchInput"
+            v-model="searchQuery"
             type="search"
             placeholder="Search for programs, projects, news..."
             class="site-search-input"
             aria-label="Search the site"
-            v-model="searchQuery"
             @keydown.enter.prevent="submitSearch"
           >
         </form>
@@ -200,10 +201,10 @@
               class="site-search-suggestion"
             >
               <button
-              type="button"
-              class="site-search-suggestion__button"
-              @click="selectSearch(item)"
-            >
+                type="button"
+                class="site-search-suggestion__button"
+                @click="selectSearch(item)"
+              >
                 <span class="site-search-suggestion__title">{{ item.title }}</span>
                 <span class="site-search-suggestion__meta">{{ item.subtitle }}</span>
               </button>
