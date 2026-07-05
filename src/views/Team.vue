@@ -42,7 +42,7 @@
           and humanitarian outreach. values of hope, integrity, accountability, and sustainable development.
         </p>
 <details>
-          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide text-sky-700 hover:text-sky-800">
+          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide">
             Learn more
           </summary>
           <div class="mt-4 space-y-5">
@@ -158,7 +158,7 @@ health initiatives, and sustainable community development.
         </p>
 
         <details class="mt-4">
-          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide text-sky-700 hover:text-sky-800">
+          <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wide">
             Read more
           </summary>
           <div class="mt-4 space-y-5">
@@ -246,3 +246,30 @@ health initiatives, and sustainable community development.
 <script setup>
 import CTASection from '@/components/sections/CTASection.vue'
 </script>
+<style scope>
+ summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  background: #13afe3;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 900;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+ summary::-webkit-details-marker {
+  display: none;
+}
+
+[open] summary {
+  margin-bottom: 1rem;
+  background: #34c0f7;
+  color: white
+}
+</style>
