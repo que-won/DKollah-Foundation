@@ -1,35 +1,73 @@
 <template>
   <header class="site-navbar">
     <div class="site-navbar__top">
-      <RouterLink to="/" class="site-navbar__brand" aria-label="DKollah Foundation home">
-        <span class="site-navbar__brand-mark" aria-hidden="true">
+      <RouterLink
+        to="/"
+        class="site-navbar__brand"
+        aria-label="DKollah Foundation home"
+      >
+        <span
+          class="site-navbar__brand-mark"
+          aria-hidden="true"
+        >
           <img
             src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg"
             alt=""
-          />
+          >
         </span>
         <span class="site-navbar__brand-name">DKollah Foundation for Hope & Development</span>
       </RouterLink>
 
       <section class="site-navbar__donate-section">
-      <RouterLink to="/news" class="site-navbar__news">
+        <RouterLink
+          to="/news"
+          class="site-navbar__news"
+        >
           News
-      </RouterLink>
-      <RouterLink to="/donate" class="site-navbar__donate">
+        </RouterLink>
+        <RouterLink
+          to="/donate"
+          class="site-navbar__donate"
+        >
           Donate
-      </RouterLink>
+        </RouterLink>
       </section>
      
       
     </div>
 
-    <nav class="site-navbar__bar" aria-label="Main navigation">
-      <RouterLink to="/search" class="site-navbar__search" aria-label="Search">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2.5" />
-          <path d="M15.2 15.2 21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    <nav
+      class="site-navbar__bar"
+      aria-label="Main navigation"
+    >
+      <button
+        type="button"
+        class="site-navbar__search"
+        aria-label="Open site search"
+        @click="openSearch"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="10.5"
+            cy="10.5"
+            r="6.2"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+          </circle>
+          <path
+            d="M15.2 15.2 21 21"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+          </path>
         </svg>
-      </RouterLink>
+      </button>
 
       <button
         type="button"
@@ -100,17 +138,173 @@
         </li>
       </ul>
     </nav>
+
+    <div
+      v-if="searchOpen"
+      class="site-search-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="site-search-title"
+      @click.self="closeSearch"
+    >
+      <div class="site-search-dialog">
+        <div class="site-search-dialog__header">
+          <div>
+              <p
+              id="site-search-title"
+              class="site-search-dialog__title"
+            >
+              Search the site
+            </p>
+            <p
+              class="site-search-dialog__subtitle"
+            >
+              Search across pages, programs, projects, and stories.
+            </p>
+          </div>
+              <button
+            type="button"
+            class="site-search-dialog__close"
+            aria-label="Close search"
+            @click="closeSearch"
+          >
+            ×
+          </button>
+        </div>
+
+        <form
+          class="site-search-form"
+          @submit.prevent="submitSearch"
+        >
+          <input
+            ref="searchInput"
+            type="search"
+            placeholder="Search for programs, projects, news..."
+            class="site-search-input"
+            aria-label="Search the site"
+            v-model="searchQuery"
+            @keydown.enter.prevent="submitSearch"
+          >
+        </form>
+
+        <div class="site-search-suggestions">
+          <p
+            class="site-search-suggestions__label"
+          >
+            Suggestions
+          </p>
+          <ul class="site-search-suggestions__list">
+            <li
+              v-for="item in filteredSearchItems"
+              :key="item.to"
+              class="site-search-suggestion"
+            >
+              <button
+              type="button"
+              class="site-search-suggestion__button"
+              @click="selectSearch(item)"
+            >
+                <span class="site-search-suggestion__title">{{ item.title }}</span>
+                <span class="site-search-suggestion__meta">{{ item.subtitle }}</span>
+              </button>
+            </li>
+          </ul>
+          <p
+            v-if="!filteredSearchItems.length"
+            class="site-search-empty"
+          >
+            No matching pages found.
+          </p>
+        </div>
+      </div>
+    </div>
   </header>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { programs, projects, impactStories } from '@/data/content'
 
 const route = useRoute()
 const router = useRouter()
 const openDropdown = ref(null)
 const mobileOpen = ref(false)
+const searchOpen = ref(false)
+const searchQuery = ref('')
+const searchInput = ref(null)
+
+const routeSearchItems = [
+  { title: 'Home', subtitle: 'Go to homepage', to: '/' },
+  { title: 'About Us', subtitle: 'Learn about our mission', to: '/about' },
+  { title: 'Our Team', subtitle: 'Meet the team', to: '/team' },
+  { title: 'Contact', subtitle: 'Get in touch', to: '/contact' },
+  { title: 'Programs', subtitle: 'Explore our programs', to: '/programs' },
+  { title: 'Projects', subtitle: 'View our projects', to: '/projects' },
+  { title: 'Impact Stories', subtitle: 'Read our stories', to: '/impact-stories' },
+  { title: 'News', subtitle: 'Latest news and updates', to: '/news' },
+  { title: 'Reports', subtitle: 'Browse reports', to: '/reports' },
+  { title: 'Research', subtitle: 'Research and insight', to: '/research' },
+  { title: 'Donate', subtitle: 'Support our work', to: '/donate' },
+  { title: 'Volunteer', subtitle: 'Volunteer opportunities', to: '/volunteer' },
+  { title: 'Partner With Us', subtitle: 'Partner opportunities', to: '/partner' },
+  { title: 'Emergencies', subtitle: 'Emergency response', to: '/emergencies' },
+  { title: 'Our Impact', subtitle: 'Impact overview', to: '/impact' },
+]
+
+const searchItems = computed(() => [
+  ...routeSearchItems,
+  ...programs.map((program) => ({
+    title: program.title,
+    subtitle: program.description,
+    to: { name: 'ProgramDetail', params: { slug: program.slug } },
+  })),
+  ...projects.map((project) => ({
+    title: project.title,
+    subtitle: project.description,
+    to: { name: 'ProjectDetail', params: { slug: project.slug } },
+  })),
+  ...impactStories.map((story) => ({
+    title: story.title,
+    subtitle: story.category || story.location || 'Impact story',
+    to: { name: 'StoryDetail', params: { slug: story.slug } },
+  })),
+])
+
+const searchIndex = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+  return searchItems.value.filter((item) => {
+    if (!query) return true
+    const title = String(item.title).toLowerCase()
+    const subtitle = String(item.subtitle).toLowerCase()
+    return title.includes(query) || subtitle.includes(query)
+  })
+})
+
+const filteredSearchItems = computed(() => searchIndex.value.slice(0, 8))
+
+const openSearch = async () => {
+  searchOpen.value = true
+  await nextTick()
+  searchInput.value?.focus()
+}
+
+const closeSearch = () => {
+  searchOpen.value = false
+  searchQuery.value = ''
+}
+
+const selectSearch = (item) => {
+  router.push(item.to)
+  closeSearch()
+}
+
+const submitSearch = () => {
+  const item = searchIndex.value[0]
+  if (item) {
+    selectSearch(item)
+  }
+}
 
 const routeModules = {
   '/about': () => import('../../views/About.vue'),
@@ -325,6 +519,136 @@ const handleSectionClick = (section) => {
 .site-navbar__search svg {
   width: 28px;
   height: 28px;
+}
+
+.site-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 19, 43, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.site-search-dialog {
+  width: min(100%, 720px);
+  max-height: min(100%, 760px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 32px 80px rgba(11, 37, 77, 0.28);
+}
+
+.site-search-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 1.75rem 0.75rem;
+}
+
+.site-search-dialog__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.site-search-dialog__subtitle {
+  margin: 0.5rem 0 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.site-search-dialog__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.site-search-form {
+  padding: 0 1.75rem 1rem;
+}
+
+.site-search-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  font-size: 1rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.site-search-input:focus {
+  border-color: #0f4b6c;
+  box-shadow: 0 0 0 4px rgba(52, 192, 247, 0.18);
+}
+
+.site-search-suggestions {
+  border-top: 1px solid #e2e8f0;
+  padding: 1rem 1.75rem 1.75rem;
+}
+
+.site-search-suggestions__label {
+  margin: 0 0 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.site-search-suggestions__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-search-suggestion__button {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.site-search-suggestion__button:hover,
+.site-search-suggestion__button:focus-visible {
+  background: #e2e8f0;
+  outline: none;
+}
+
+.site-search-suggestion__title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.site-search-suggestion__meta {
+  display: block;
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.94rem;
+}
+
+.site-search-empty {
+  margin: 1rem 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
 }
 
 .site-navbar__mobile-toggle {
