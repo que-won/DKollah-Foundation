@@ -95,19 +95,19 @@ const emit = defineEmits(['submit'])
 const gifts = {
   monthly: [
     {
-      amount: 15,
+      amount: 5,
       impact: '$15 monthly can help keep school supplies available.',
     },
     {
-      amount: 30,
+      amount: 10,
       impact: '$30 monthly can help provide steady meal support.',
     },
     {
-      amount: 60,
+      amount: 15,
       impact: '$60 monthly can support tutoring and mentoring.',
     },
     {
-      amount: 100,
+      amount: 20,
       impact: '$100 monthly can help sustain family outreach.',
     },
   ],
@@ -117,15 +117,15 @@ const gifts = {
       impact: '$25 can help provide learning materials for a child.',
     },
     {
-      amount: 50,
+      amount: 30,
       impact: '$50 can help provide meals and essentials.',
     },
     {
-      amount: 100,
+      amount: 35,
       impact: '$100 can support school and family care.',
     },
     {
-      amount: 250,
+      amount: 40,
       impact: '$250 can help fund a community support day.',
     },
   ],

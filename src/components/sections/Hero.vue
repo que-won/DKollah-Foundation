@@ -150,8 +150,8 @@
 
               <p class="mt-4 text-center text-sm leading-5 text-gray-600">
                 {{ visaDonationType === 'monthly'
-                  ? 'A monthly gift helps us keep food, school, and health support available for families.'
-                  : '$100 could purchase 50 kg of chlorine to disinfect health facilities, schools or water points.'
+                  ? 'Just $1 can help put a smile on a child face by giving them access to quality education, hope, and a brighter future.'
+                  : 'Just $1 can help put a smile on a child face by giving them access to quality education, hope, and a brighter future.'
                 }}
               </p>
 
@@ -373,8 +373,8 @@ const activeDonationTab = ref('overview')
 const visaDonationType = ref('one-time')
 const selectedVisaAmount = ref(100)
 const visaCustomAmount = ref(0)
-const oneTimeVisaAmounts = [75, 100, 168, 550]
-const monthlyVisaAmounts = [25, 50, 100, 250]
+const oneTimeVisaAmounts = [1, 2, 4, 5]
+const monthlyVisaAmounts = [10, 15, 20, 25]
 const currentVisaAmounts = computed(() =>
   visaDonationType.value === 'monthly' ? monthlyVisaAmounts : oneTimeVisaAmounts,
 )
