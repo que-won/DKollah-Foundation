@@ -12,6 +12,32 @@
     ></div>
     <div class="absolute inset-0 bg-black bg-opacity-40 z-1"></div>
 
+    <div v-if="slides && slides.length > 1" class="absolute inset-y-0 left-4 z-20 flex items-center">
+      <button
+        type="button"
+        @click="prevSlide"
+        class="rounded-full bg-white/20 p-3 text-white shadow-lg transition hover:bg-white/30 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+      >
+        <span class="sr-only">Previous slide</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+          <path fill-rule="evenodd" d="M12.293 16.293a1 1 0 0 1-1.414 0L4.586 10l6.293-6.293a1 1 0 1 1 1.414 1.414L7.414 10l4.879 4.879a1 1 0 0 1 0 1.414z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+
+    <div v-if="slides && slides.length > 1" class="absolute inset-y-0 right-4 z-20 flex items-center">
+      <button
+        type="button"
+        @click="nextSlide"
+        class="rounded-full bg-white/20 p-3 text-white shadow-lg transition hover:bg-white/30 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+      >
+        <span class="sr-only">Next slide</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+          <path fill-rule="evenodd" d="M7.707 3.707a1 1 0 0 0-1.414-1.414L1.586 7.999l4.707 4.707a1 1 0 0 0 1.414-1.414L4.414 8.999H18a1 1 0 1 0 0-2H4.414l3.293-3.292z" clip-rule="evenodd" />
+        </svg>
+      </button>
+    </div>
+
     <!-- Content -->
     <div class="container-custom relative z-10 w-full">
       <div class="grid md:grid-cols-3 gap-8 items-center">
@@ -373,7 +399,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from '@/components/ui/Button.vue'
 
@@ -426,8 +452,29 @@ const currentSlide = computed(() => {
 
 const slides = computed(() => props.slides || [])
 const touchStartX = ref(null)
+let slideTimer = null
+const SLIDE_DELAY = 10000
 
-const setSlide = (index) => {
+const stopSlideRotation = () => {
+  if (slideTimer !== null) {
+    clearTimeout(slideTimer)
+    slideTimer = null
+  }
+}
+
+const restartSlideRotation = () => {
+  stopSlideRotation()
+  if (slides.value.length > 1) {
+    slideTimer = setTimeout(() => {
+      currentSlideIndex.value = (currentSlideIndex.value + 1) % slides.value.length
+      restartSlideRotation()
+    }, SLIDE_DELAY)
+  }
+}
+
+const setSlide = (index, restart = true) => {
+  if (slides.value.length === 0) return
+
   if (index < 0) {
     currentSlideIndex.value = slides.value.length - 1
   } else if (index >= slides.value.length) {
@@ -435,6 +482,8 @@ const setSlide = (index) => {
   } else {
     currentSlideIndex.value = index
   }
+
+  if (restart) restartSlideRotation()
 }
 
 const prevSlide = () => setSlide(currentSlideIndex.value - 1)
@@ -467,6 +516,26 @@ const handleBannerCTA = () => {
     goToDonatePage()
   }
 }
+
+onMounted(() => {
+  restartSlideRotation()
+})
+
+watch(
+  () => slides.value.length,
+  (length) => {
+    if (length > 1) {
+      restartSlideRotation()
+    } else {
+      stopSlideRotation()
+    }
+  },
+  { immediate: true }
+)
+
+onBeforeUnmount(() => {
+  stopSlideRotation()
+})
 
 const activeDonationTab = ref('overview')
 const visaDonationType = ref('one-time')

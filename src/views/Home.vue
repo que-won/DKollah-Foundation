@@ -24,7 +24,7 @@
               alt="Education Program" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-bold text-blue-900">Education Program</span>
+                <span class="font-bold text-blue-900">Education & Capacity Building</span>
               </p>
               <h3 class="text-xl font-simibold mb-3">Many children in Liberia still lack access to quality education due to
                 poverty...</h3>
@@ -39,7 +39,7 @@
               alt="Community & Health Support" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-bold text-blue-900">Community & Health Support</span>
+                <span class="font-bold text-blue-900">Health Promotion</span>
 
               </p>
               <h3 class="text-xl font-simibold mb-3">Communities face rising health challenges from poor sanitation, limited
@@ -55,7 +55,7 @@
               alt="Youth Empowerment" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-bold text-blue-900">Youth Empowerment</span>
+                <span class="font-bold text-blue-900">Youth Empowerment & Skills Development</span>
               </p>
               <h3 class="text-xl font-simibold mb-3">Unemployment and lack of vocational opportunities leave many young
                 people without...</h3>
@@ -70,7 +70,7 @@
               alt="Women & Children Empowerment" class="w-full h-48 object-cover" />
             <div class="p-6 bg-white">
               <p class="text-sm text-gray-600 mb-2">
-                <span class="font-bold text-blue-900">Women & Children Empowerment</span>
+                <span class="font-bold text-blue-900">Women & Girls Empowerment</span>
               </p>
               <h3 class="text-xl font-simibold mb-3">Women and children remain vulnerable to inequality, limited economic
                 opportunities...</h3>

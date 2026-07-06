@@ -377,6 +377,90 @@ export const impactStories = [
       'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200&h=900&fit=crop',
     ],
   },
+  {
+    slug: 'young-leaders-shaping-local-solutions',
+    title: 'Young leaders shaping local solutions',
+    category: 'Youth Empowerment & Skills Development',
+    location: 'Youth Programs',
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Youth participants are gaining confidence, organizing peer activities, and contributing to development priorities in their communities.',
+    summary:
+      'Emerging youth leaders are driving solutions that reflect local priorities and build community resilience.',
+    highlight:
+      'Young people are gaining the skills and confidence to take on leadership roles in their communities.',
+    highlights: [
+      'Youth-led activities are creating safe spaces for learning and participation.',
+      'Participants are building skills in leadership, advocacy, and teamwork.',
+      'Local young leaders are shaping programs that better meet community needs.',
+    ],
+    story: [
+      'Young people in participating communities were supported to step into leadership roles, helping to organize activities and contribute ideas for local development.',
+      'The initiative emphasized practical skills, peer support, and community engagement so that youth could build confidence and ownership.',
+      'As the program progressed, participants began leading their own projects and inspiring other young people to get involved.',
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
+    ],
+  },
+  {
+    slug: 'women-strengthening-community-resilience',
+    title: 'Women strengthening community resilience',
+    category: 'Women & Girls Empowerment',
+    location: 'Women Programs',
+    image: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Women-led groups are sharing knowledge, supporting families, and creating pathways for stronger participation in community decisions.',
+    summary:
+      'Empowered women are helping their communities become more resilient and connected.',
+    highlight:
+      'Women’s leadership is strengthening community resilience through shared learning and mutual support.',
+    highlights: [
+      'Women participated in learning circles focused on leadership and wellbeing.',
+      'Family support and shared knowledge helped communities respond more effectively to challenges.',
+      'The program created stronger connections between women, families, and local decision-makers.',
+    ],
+    story: [
+      'Women participating in the program formed supportive groups where they could share experiences and practical advice on household resilience.',
+      'The initiative combined leadership training with family-focused support so that women could take part in local planning and advocacy.',
+      'Stronger relationships and collective action helped communities feel more capable of facing challenges together.',
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1089733361836-6d0ea719bc57?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&h=900&fit=crop',
+    ],
+  },
+  {
+    slug: 'partnerships-that-turn-plans-into-progress',
+    title: 'Partnerships that turn plans into progress',
+    category: 'Advocacy & Human Rights',
+    location: 'Community Partnerships',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Collaboration with local stakeholders helps align resources, reduce duplication, and move community priorities from ideas into action.',
+    summary:
+      'Strong partnerships are turning ambitious plans into practical progress on the ground.',
+    highlight:
+      'Local partnerships are helping the foundation deliver coordinated, sustainable results in communities.',
+    highlights: [
+      'Stakeholders worked together to align goals and resources around shared priorities.',
+      'Collaborative planning helped translate plans into real community action.',
+      'Partnerships strengthened local accountability and sustainability.',
+    ],
+    story: [
+      'The initiative brought together local leaders, volunteers, and partners to focus resources on community priorities and avoid duplication.',
+      'By aligning support around common goals, the partnership helped programs move more quickly from planning to implementation.',
+      'The collaborative approach also built trust and shared ownership among the people involved.',
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1497493292307-31c376b6e479?w=1200&h=900&fit=crop',
+    ],
+  },
 ]
 
 export const newsItems = [
