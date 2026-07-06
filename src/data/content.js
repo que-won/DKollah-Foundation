@@ -3,24 +3,47 @@ export const programs = [
     id: 1,
     slug: 'Education & Capacity Building',
     title: 'Education & Capacity Building',
-    description: 'Providing scholarships, school supplies, and educational resources to students from underprivileged backgrounds.',
+    description:
+      'We believe that education is one of the most powerful tools for transforming lives and building stronger communities. Our Education & Capacity Building Program is designed to improve access to quality education while equipping individuals with the knowledge, skills, and confidence needed to achieve personal and professional success.',
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
     beneficiaries: 5000,
     budget: 500000,
     status: 'active',
     overview:
-      'Our education initiative combines immediate learning support with long-term school retention strategies so children can thrive academically and socially.',
+      'We support children and young people through scholarships, educational materials, school improvement initiatives, mentorship, and academic support. We also provide training, workshops, leadership development, literacy programs, and professional capacity-building opportunities for youth, educators, community leaders, and local organizations to strengthen their ability to create lasting impact.',
     impact:
       'Every scholarship, textbook pack, and classroom support activity helps children stay in school and build a stronger future for their families.',
-    focusAreas: ['Scholarships and school materials', 'Teacher and parent engagement', 'Learning support for at-risk students'],
+    focusAreas: [
+      'Scholarships and school materials',
+      'School improvement initiatives',
+      'Mentorship and academic support',
+      'Leadership development',
+      'Literacy programs',
+      'Capacity-building for educators and community leaders',
+    ],
     highlights: [
-      { title: 'Learning support', description: 'We provide tutoring, reading materials, and mentoring for students who need extra encouragement.' },
-      { title: 'School access', description: 'Families receive help with uniforms, transport, and fees so children can stay enrolled.' },
+      {
+        title: 'Learning support',
+        description: 'We provide tutoring, reading materials, and mentoring for students who need extra encouragement.',
+      },
+      {
+        title: 'Capacity-building',
+        description: 'We train youth, educators, and community leaders to strengthen local education systems and lasting impact.',
+      },
     ],
     steps: [
-      { title: 'Needs assessment', description: 'We visit communities to understand barriers to school attendance and learning.' },
-      { title: 'Targeted support', description: 'We tailor gifts, mentorship, and academic help to each child’s needs.' },
-      { title: 'Measure progress', description: 'We track attendance, retention, and learner outcomes every term.' },
+      {
+        title: 'Needs assessment',
+        description: 'We visit communities to understand barriers to school attendance and learning.',
+      },
+      {
+        title: 'Targeted support',
+        description: 'We tailor scholarships, mentorship, and academic resources to each learner’s needs.',
+      },
+      {
+        title: 'Measure progress',
+        description: 'We track attendance, retention, and learner outcomes every term to ensure sustainable growth.',
+      },
     ],
   },
   {
