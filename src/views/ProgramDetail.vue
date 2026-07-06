@@ -24,16 +24,8 @@
           {{ program.description }}
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <span class="rounded-full bg-cyan-400/20 px-4 py-2 text-sm font-semibold text-cyan-200">
-            {{ program.status }} program
-          </span>
-          <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100">
-            {{ program.beneficiaries.toLocaleString() }} people reached
-          </span>
-          <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100">
-            Budget: {{ formatCurrency(program.budget) }}
-          </span>
+        <div class="mt-8">
+          <!-- Program metadata removed per request -->
         </div>
       </div>
     </section>

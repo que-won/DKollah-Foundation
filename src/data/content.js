@@ -6,9 +6,6 @@ export const programs = [
     description:
       'We believe that education is one of the most powerful tools for transforming lives and building stronger communities. Our Education & Capacity Building Program is designed to improve access to quality education while equipping individuals with the knowledge, skills, and confidence needed to achieve personal and professional success.',
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
-    beneficiaries: 5000,
-    budget: 500000,
-    status: 'active',
     overview:
       'We support children and young people through scholarships, educational materials, school improvement initiatives, mentorship, and academic support. We also provide training, workshops, leadership development, literacy programs, and professional capacity-building opportunities for youth, educators, community leaders, and local organizations to strengthen their ability to create lasting impact.',
     impact:
@@ -53,9 +50,6 @@ export const programs = [
     description:
       'We recognize that good health is essential for individuals and communities to thrive. Our Health Promotion Program is dedicated to improving health awareness, encouraging healthy lifestyles, and increasing access to basic health information and services, particularly for vulnerable and underserved populations.',
     image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop',
-    beneficiaries: 30000,
-    budget: 750000,
-    status: 'active',
     overview:
       'Through community health education, disease prevention campaigns, maternal and child health initiatives, mental health awareness, nutrition education, sanitation and hygiene promotion, and partnerships with healthcare providers, we empower individuals to make informed decisions about their health and well-being.',
     impact:
@@ -90,9 +84,6 @@ export const programs = [
     title: 'Community Development',
     description: 'Skills training and microfinance support empowering women to achieve economic independence.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
-    beneficiaries: 2000,
-    budget: 350000,
-    status: 'active',
     overview:
       'This initiative supports women with training, small business tools, and leadership opportunities so they can increase income and decision-making power.',
     impact:
@@ -115,9 +106,6 @@ export const programs = [
     description:
       'We believe that empowered youth are the foundation of a prosperous nation. Our Youth Empowerment & Skills Development Program equips young people with the knowledge, practical skills, and opportunities they need to succeed in today\'s world.',
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
-    beneficiaries: 8000,
-    budget: 600000,
-    status: 'active',
     overview:
       'Through vocational training, entrepreneurship development, digital literacy, leadership development, mentorship, career guidance, financial literacy, and life skills training, we help young people build confidence, become self-reliant, and create sustainable livelihoods.',
     impact:
@@ -162,9 +150,6 @@ export const programs = [
     description:
       'We are committed to empowering women and girls to realize their full potential and become leaders, innovators, and agents of positive change in their communities. We believe that when women and girls are empowered, families prosper, communities grow stronger, and nations develop.',
     image: 'https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=600&h=400&fit=crop',
-    beneficiaries: 5000,
-    budget: 200000,
-    status: 'active',
     overview:
       'Our Women & Girls Empowerment Program promotes equal opportunities through education, skills development, entrepreneurship, leadership training, mentorship, and advocacy. We support initiatives that enhance economic independence, promote gender equality, protect the rights of women and girls, and increase their participation in decision-making processes at the family, community, and national levels.',
     impact:
@@ -209,9 +194,6 @@ export const programs = [
     title: 'Advocacy & Human Rights',
     description: 'Programs focused on promoting and protecting the rights of marginalized communities.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
-    beneficiaries: 3000,
-    budget: 400000,
-    status: 'active',
     overview:
       'This program helps young people build confidence, career skills, and leadership capacity through mentorship and practical training.',
     impact:
