@@ -32,13 +32,13 @@
             </Button>
           </div>
           <div v-if="slides && slides.length > 1" class="mt-6 flex items-center gap-3">
-            <button
+            <!-- <button
               type="button"
               class="rounded-full bg-white/20 px-3 py-2 text-sm text-white transition hover:bg-white/30"
               @click="prevSlide"
             >
               Prev
-            </button>
+            </button> -->
             <div class="flex items-center gap-2">
               <button
                 v-for="(slide, index) in slides"
@@ -51,13 +51,13 @@
                 @click="setSlide(index)"
               />
             </div>
-            <button
+            <!-- <button
               type="button"
               class="rounded-full bg-white/20 px-3 py-2 text-sm text-white transition hover:bg-white/30"
               @click="nextSlide"
             >
               Next
-            </button>
+            </button> -->
           </div>
         </div>
 
@@ -457,31 +457,6 @@ const onTouchEnd = (event) => {
   }
   touchStartX.value = null
 }
-
-const slideInterval = ref(null)
-const startAutoRotate = () => {
-  if (slideInterval.value) return
-  slideInterval.value = window.setInterval(() => {
-    if (slides.value.length > 1) {
-      nextSlide()
-    }
-  }, 6000)
-}
-
-const stopAutoRotate = () => {
-  if (slideInterval.value) {
-    window.clearInterval(slideInterval.value)
-    slideInterval.value = null
-  }
-}
-
-onMounted(() => {
-  startAutoRotate()
-})
-
-onBeforeUnmount(() => {
-  stopAutoRotate()
-})
 
 const handleBannerCTA = () => {
   if (currentSlide.value?.to) {
