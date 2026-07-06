@@ -34,13 +34,20 @@
       </div>
       <div class="volunteer-intro__copy">
         <p>
-          Volunteering is for people who want to be close to the work. Some volunteers serve at
-          events, some help organize supplies, and others offer professional skills behind the scenes.
+          At DKollah Foundation for HOPE & Development (DFoHD), volunteers are at the heart of our mission. We welcome passionate individuals who 
+          are willing to give their time, skills, and energy to support meaningful change in communities across Liberia.
         </p>
         <p>
-          Every role matters when it is done with consistency, respect, and a willingness to serve
-          alongside the community.
+          As a volunteer, you will have the opportunity to contribute to impactful programs in education, youth empowerment, health promotion, women and girls’ empowerment, community development, and human rights advocacy. Whether you are a student, professional, or 
+          community member, your involvement can make a real difference in the lives of others.
         </p>
+        <p>
+          Volunteering with DFoHD also provides a platform for personal growth, leadership development, and hands-on experience in community service and development work. You will 
+          work alongside dedicated teams, gain valuable skills, and help create lasting positive impact.
+        </p>
+        <p>We believe that every contribution matters, no matter 
+          how small, and together we can
+           build stronger and more resilient communities.</p>
       </div>
     </section>
 
@@ -64,10 +71,10 @@
     <section class="volunteer-steps-section">
     <div class="volunteer-steps-header">
       <p class="volunteer-steps-kicker">Join our volunteer community</p>
-      <h2>Make a difference in 3 simple steps</h2>
+      <h2>5 Steps to Become a Volunteer</h2>
       <p>
-        Choose where you want to serve, connect with our team, and help support
-        families and communities through hands-on action.
+        Becoming a volunteer with DKollah Foundation for HOPE & Development (DFoHD) is a simple process designed to welcome 
+        individuals who are passionate about making a difference.
       </p>
     </div>
 
@@ -89,10 +96,11 @@
         <article class="volunteer-step">
           <span class="volunteer-step-number">1</span>
           <div>
-            <h3>Step 1: Choose an Opportunity</h3>
+            <h3> Express Interest</h3>
             <p>
-              Pick a program or service area that matches your skills,
-              interests, and availability.
+              Reach out to our team through phone, email, or our 
+              office to indicate your interest in volunteering.
+
             </p>
           </div>
         </article>
@@ -100,10 +108,10 @@
         <article class="volunteer-step">
           <span class="volunteer-step-number">2</span>
           <div>
-            <h3>Step 2: Connect With Our Team</h3>
+            <h3>Submit Your Information</h3>
             <p>
-              Send your details so we can guide you through orientation,
-              scheduling, and the best place to serve.
+              Provide your basic personal details, skills, interests, and areas 
+              where you would like to contribute.
             </p>
           </div>
         </article>
@@ -111,10 +119,32 @@
         <article class="volunteer-step">
           <span class="volunteer-step-number">3</span>
           <div>
-            <h3>Step 3: Serve With Impact</h3>
+            <h3>Orientation & Introduction</h3>
             <p>
-              Join local outreach, support community programs, and help create
-              meaningful change.
+              Attend a short orientation session to 
+              learn about DFoHD, our mission, values, and ongoing programs.
+            </p>
+          </div>
+        </article>
+
+         <article class="volunteer-step">
+          <span class="volunteer-step-number">4</span>
+          <div>
+            <h3>Placement & Role Assignment</h3>
+            <p>
+              Based on your skills and availability, you will be assigned to a
+               suitable program or activity area.
+            </p>
+          </div>
+        </article>
+
+         <article class="volunteer-step">
+          <span class="volunteer-step-number">5</span>
+          <div>
+            <h3>Active Participation & Impact</h3>
+            <p>
+              Begin volunteering, participate in activities, and contribute meaningfully to community development 
+              while gaining experience and skills.
             </p>
           </div>
         </article>
