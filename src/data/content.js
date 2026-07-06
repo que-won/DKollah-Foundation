@@ -50,24 +50,38 @@ export const programs = [
     id: 2,
     slug: 'Health Promotion',
     title: 'Health Promotion',
-    description: 'Mobile clinics and health awareness programs reaching remote areas with essential medical services.',
+    description:
+      'We recognize that good health is essential for individuals and communities to thrive. Our Health Promotion Program is dedicated to improving health awareness, encouraging healthy lifestyles, and increasing access to basic health information and services, particularly for vulnerable and underserved populations.',
     image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop',
     beneficiaries: 30000,
     budget: 750000,
     status: 'active',
     overview:
-      'Our healthcare program brings preventive care, health education, and basic treatment to communities that would otherwise have limited access to medical services.',
+      'Through community health education, disease prevention campaigns, maternal and child health initiatives, mental health awareness, nutrition education, sanitation and hygiene promotion, and partnerships with healthcare providers, we empower individuals to make informed decisions about their health and well-being.',
     impact:
-      'Timely screenings and health education help families prevent disease, reduce avoidable suffering, and strengthen community resilience.',
-    focusAreas: ['Mobile clinic outreach', 'Maternal and child health', 'Community health education'],
+      'By promoting preventive healthcare and fostering healthier communities, we aim to reduce health disparities, improve quality of life, and contribute to a healthier and more productive society. Together, we are creating healthier communities and a brighter future for all.',
+    focusAreas: [
+      'Community health education',
+      'Disease prevention campaigns',
+      'Maternal and child health initiatives',
+      'Mental health awareness',
+      'Nutrition education',
+      'Sanitation and hygiene promotion',
+    ],
     highlights: [
-      { title: 'Preventive care', description: 'We deliver screenings, vaccinations, and nutrition guidance where clinics are far away.' },
-      { title: 'Community outreach', description: 'Local health workers and volunteers help reach more families with practical guidance.' },
+      {
+        title: 'Health education',
+        description: 'We equip communities with the knowledge they need to make healthy choices and prevent illness.',
+      },
+      {
+        title: 'Community outreach',
+        description: 'Our outreach activities bring screenings, medical support, and resilience-building services closer to underserved populations.',
+      },
     ],
     steps: [
       { title: 'Community mapping', description: 'We identify underserved zones and coordinate outreach plans with partners.' },
-      { title: 'Service delivery', description: 'Mobile teams provide checkups, medicines, and counseling on-site.' },
-      { title: 'Follow-up care', description: 'We track referrals and repeat visits to improve continuity of care.' },
+      { title: 'Service delivery', description: 'Health teams provide education, screenings, and support in accessible locations.' },
+      { title: 'Follow-up care', description: 'We support continuity through referrals, follow-up visits, and community health partnerships.' },
     ],
   },
   {
