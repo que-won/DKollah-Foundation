@@ -1,10 +1,14 @@
 <template>
-  <section class="relative min-h-screen flex items-center overflow-hidden pt-20">
+  <section
+    class="relative min-h-screen flex items-center overflow-hidden pt-20"
+    @touchstart.passive="onTouchStart"
+    @touchend.passive="onTouchEnd"
+  >
     <!-- Background Image with Overlay -->
     <div
-      v-if="backgroundImage"
+      v-if="currentSlide.backgroundImage"
       class="absolute inset-0 z-0"
-      :style="{ backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover', backgroundPosition: 'center right' }"
+      :style="{ backgroundImage: `url(${currentSlide.backgroundImage})`, backgroundSize: 'cover', backgroundPosition: 'center right' }"
     ></div>
     <div class="absolute inset-0 bg-black bg-opacity-40 z-1"></div>
 
@@ -14,13 +18,46 @@
         <!-- Left Content -->
         <div class="text-white md:col-span-1">
           <h1 class="font-poppins text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            {{ title }}
+            {{ currentSlide.title }}
           </h1>
-          <p class="text-lg text-gray-100 mb-8 leading-relaxed italic">{{ subtitle }}</p>
+          <p class="text-lg text-gray-100 mb-8 leading-relaxed italic">{{ currentSlide.subtitle }}</p>
           <div class="flex flex-col sm:flex-row gap-4">
-            <Button v-if="primaryCTA" variant="primary" size="lg">
-              {{ primaryCTA }}
+            <Button
+              v-if="currentSlide.ctaLabel || primaryCTA"
+              variant="primary"
+              size="lg"
+              @click="handleBannerCTA"
+            >
+              {{ currentSlide.ctaLabel || primaryCTA }}
             </Button>
+          </div>
+          <div v-if="slides && slides.length > 1" class="mt-6 flex items-center gap-3">
+            <button
+              type="button"
+              class="rounded-full bg-white/20 px-3 py-2 text-sm text-white transition hover:bg-white/30"
+              @click="prevSlide"
+            >
+              Prev
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                v-for="(slide, index) in slides"
+                :key="index"
+                type="button"
+                :class="[
+                  'h-3 w-3 rounded-full transition-all',
+                  index === currentSlideIndex ? 'bg-white' : 'bg-white/50'
+                ]"
+                @click="setSlide(index)"
+              />
+            </div>
+            <button
+              type="button"
+              class="rounded-full bg-white/20 px-3 py-2 text-sm text-white transition hover:bg-white/30"
+              @click="nextSlide"
+            >
+              Next
+            </button>
           </div>
         </div>
 
@@ -336,13 +373,13 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from '@/components/ui/Button.vue'
 
 const router = useRouter()
 
-defineProps({
+const props = defineProps({
   title: {
     type: String,
     required: true,
@@ -367,7 +404,94 @@ defineProps({
     type: Function,
     default: null,
   },
+  slides: {
+    type: Array,
+    default: () => [],
+  },
 })
+
+const currentSlideIndex = ref(0)
+const currentSlide = computed(() => {
+  if (props.slides && props.slides.length > 0) {
+    return props.slides[currentSlideIndex.value]
+  }
+  return {
+    title: props.title,
+    subtitle: props.subtitle,
+    backgroundImage: props.backgroundImage,
+    ctaLabel: props.primaryCTA,
+    to: null,
+  }
+})
+
+const slides = computed(() => props.slides || [])
+const touchStartX = ref(null)
+
+const setSlide = (index) => {
+  if (index < 0) {
+    currentSlideIndex.value = slides.value.length - 1
+  } else if (index >= slides.value.length) {
+    currentSlideIndex.value = 0
+  } else {
+    currentSlideIndex.value = index
+  }
+}
+
+const prevSlide = () => setSlide(currentSlideIndex.value - 1)
+const nextSlide = () => setSlide(currentSlideIndex.value + 1)
+
+const onTouchStart = (event) => {
+  touchStartX.value = event.changedTouches?.[0]?.clientX || null
+}
+
+const onTouchEnd = (event) => {
+  const touchEndX = event.changedTouches?.[0]?.clientX || 0
+  if (touchStartX.value === null) return
+  const delta = touchEndX - touchStartX.value
+  if (Math.abs(delta) > 50) {
+    if (delta < 0) {
+      nextSlide()
+    } else {
+      prevSlide()
+    }
+  }
+  touchStartX.value = null
+}
+
+const slideInterval = ref(null)
+const startAutoRotate = () => {
+  if (slideInterval.value) return
+  slideInterval.value = window.setInterval(() => {
+    if (slides.value.length > 1) {
+      nextSlide()
+    }
+  }, 6000)
+}
+
+const stopAutoRotate = () => {
+  if (slideInterval.value) {
+    window.clearInterval(slideInterval.value)
+    slideInterval.value = null
+  }
+}
+
+onMounted(() => {
+  startAutoRotate()
+})
+
+onBeforeUnmount(() => {
+  stopAutoRotate()
+})
+
+const handleBannerCTA = () => {
+  if (currentSlide.value?.to) {
+    router.push(currentSlide.value.to)
+  } else if (typeof props.onDonateNow === 'function') {
+    props.onDonateNow()
+  } else {
+    goToDonatePage()
+  }
+}
 
 const activeDonationTab = ref('overview')
 const visaDonationType = ref('one-time')

@@ -1,9 +1,11 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <Hero title="Hope Today, Development Tomorrow"subtitle="Explore our community empowerment through education, health, youth development and other opportunities"
-      backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/adorable-african-black-kids.jpg_avmj9i"
-      primaryCTA="Read More" :showDonationBox="true" />
+    <Hero
+      :slides="heroSlides"
+      primaryCTA="Read More"
+      :showDonationBox="true"
+    />
 
     <!-- Mission Section -->
     <section class="home-section home-section-light py-20">
@@ -553,6 +555,93 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import Hero from '@/components/sections/Hero.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
+
+const heroSlides = [
+  {
+    title: 'Hope Today, Development Tomorrow',
+    subtitle: 'Explore our community empowerment through education, health, youth development and other opportunities',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/adorable-african-black-kids.jpg_avmj9i',
+    ctaLabel: 'Learn More',
+    to: '/about',
+  },
+  {
+    title: 'Meet Our Team',
+    subtitle: 'See the people driving change across communities in Liberia',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg',
+    ctaLabel: 'View Team',
+    to: '/team',
+  },
+  {
+    title: 'Reach Out to Us',
+    subtitle: 'Contact us for partnership, volunteering, or support opportunities',
+    backgroundImage: 'https://images.unsplash.com/photo-1498797010374-89bb4cf16017?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Contact Us',
+    to: '/contact',
+  },
+  {
+    title: 'Our Programs',
+    subtitle: 'Explore the education, health, and empowerment programs we run',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg',
+    ctaLabel: 'View Programs',
+    to: '/programs',
+  },
+  {
+    title: 'Projects in Action',
+    subtitle: 'Discover our active projects and the communities they serve',
+    backgroundImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'See Projects',
+    to: '/projects',
+  },
+  {
+    title: 'Impact Stories',
+    subtitle: 'Read real stories of change brought by our programs',
+    backgroundImage: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Read Stories',
+    to: '/impact-stories',
+  },
+  {
+    title: 'Latest News',
+    subtitle: 'Stay informed with the latest updates and announcements',
+    backgroundImage: 'https://images.unsplash.com/photo-1522881451255-f59ad836fdfb?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Read News',
+    to: '/news',
+  },
+  {
+    title: 'Reports & Research',
+    subtitle: 'Browse our latest reports and research insights',
+    backgroundImage: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'View Reports',
+    to: '/reports',
+  },
+  {
+    title: 'Research & Insight',
+    subtitle: 'Explore research that helps shape our programs and impact',
+    backgroundImage: 'https://images.unsplash.com/photo-1518085250887-5caa652ae8b9?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Explore Research',
+    to: '/research',
+  },
+  {
+    title: 'Donate Today',
+    subtitle: 'Support our mission and help vulnerable children and families',
+    backgroundImage: 'https://images.unsplash.com/photo-1532074205216-d0e1f0a14d9f?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Donate Now',
+    to: '/donate',
+  },
+  {
+    title: 'Volunteer With Us',
+    subtitle: 'Join our team and help transform lives across Liberia',
+    backgroundImage: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Volunteer Now',
+    to: '/volunteer',
+  },
+  {
+    title: 'Partner With Us',
+    subtitle: 'Work together to scale our impact across communities',
+    backgroundImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+    ctaLabel: 'Partner With Us',
+    to: '/partner',
+  },
+]
 
 const flipped = ref([false, false, false, false])
 const activeTab = ref('education')
