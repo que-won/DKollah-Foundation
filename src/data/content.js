@@ -75,24 +75,47 @@ export const programs = [
     id: 4,
     slug: 'Youth Empowerment and Skills Development',
     title: 'Youth Empowerment and Skills Development',
-    description: 'Infrastructure projects and livelihood programs building sustainable development.',
+    description:
+      'We believe that empowered youth are the foundation of a prosperous nation. Our Youth Empowerment & Skills Development Program equips young people with the knowledge, practical skills, and opportunities they need to succeed in today\'s world.',
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
     beneficiaries: 8000,
     budget: 600000,
     status: 'active',
     overview:
-      'We invest in community-led projects that improve daily living conditions while creating opportunities for long-term resilience.',
+      'Through vocational training, entrepreneurship development, digital literacy, leadership development, mentorship, career guidance, financial literacy, and life skills training, we help young people build confidence, become self-reliant, and create sustainable livelihoods.',
     impact:
-      'Better infrastructure and livelihood support strengthen local economies and create safer, more dignified environments for families.',
-    focusAreas: ['Infrastructure improvements', 'Livelihood strengthening', 'Community planning'],
+      'By investing in the potential of our youth, we are reducing unemployment, promoting innovation, and raising a generation of responsible leaders who will drive positive change in their communities and contribute to Liberia\'s sustainable development.',
+    focusAreas: [
+      'Vocational training',
+      'Entrepreneurship development',
+      'Digital literacy',
+      'Leadership development',
+      'Mentorship and career guidance',
+      'Financial literacy and life skills training',
+    ],
     highlights: [
-      { title: 'Local projects', description: 'We support practical initiatives shaped by community priorities and leadership.' },
-      { title: 'Sustainable growth', description: 'Programs are designed to remain useful beyond the initial implementation period.' },
+      {
+        title: 'Skills and opportunity',
+        description: 'Young people gain practical training, mentorship, and digital skills that prepare them for real-world careers and entrepreneurship.',
+      },
+      {
+        title: 'Self-reliance and leadership',
+        description: 'Participants build confidence, self-reliance, and leadership capacity to contribute meaningfully to their communities.',
+      },
     ],
     steps: [
-      { title: 'Planning', description: 'Community members help define the highest-priority needs and solutions.' },
-      { title: 'Delivery', description: 'We coordinate implementation with local partners and volunteers.' },
-      { title: 'Maintenance', description: 'We support ongoing stewardship so assets continue to serve the community.' },
+      {
+        title: 'Skills training',
+        description: 'We deliver vocational and digital literacy training tailored to local opportunities and youth interests.',
+      },
+      {
+        title: 'Mentorship and guidance',
+        description: 'Young people receive mentorship, career guidance, and financial literacy support to make informed choices.',
+      },
+      {
+        title: 'Sustainable pathways',
+        description: 'We help participants connect to jobs, businesses, and leadership roles that create lasting impact.',
+      },
     ],
   },
   {
