@@ -34,15 +34,28 @@
         </div>
         <div class="partner-intro__copy">
           <p>
-            The DKollah Foundation believes meaningful change is built through
-            trusted relationships. Our partners bring resources, expertise,
-            networks, and local knowledge that help us respond to urgent needs
-            while building long-term support around children and families.
+            Meaningful change is achieved through strong partnerships. At DKollah
+            Foundation for HOPE & Development (DFoHD), we welcome collaborations
+            with individuals, businesses, government institutions, non-governmental
+            organizations, development partners, and philanthropic organizations
+            that share our vision of creating lasting impact.
           </p>
           <p>
-            Whether you want to fund a project, volunteer your skills, sponsor
-            school supplies, or build a long-term community programme, we can
-            shape a partnership that is practical, transparent, and impact-led.
+            By partnering with us, you can help expand access to education,
+            empower youth and women, improve community health, strengthen
+            livelihoods, advance human rights, and support sustainable community
+            development across Liberia. Whether through financial support,
+            technical expertise, in-kind donations, volunteer service, or
+            strategic collaboration, your partnership can transform lives and
+            create opportunities for those who need them most.
+          </p>
+          <p>
+            Together, we can build stronger communities, inspire hope, and
+            create a future where everyone has the opportunity to thrive.
+          </p>
+          <p>
+            Join us today and become a partner in transforming lives and building
+            a better tomorrow.
           </p>
         </div>
       </div>
@@ -98,7 +111,7 @@
         <div class="partner-priority-grid">
           <article>
             <span>01</span>
-            <h3>Education access</h3>
+            <h3>Education & Capacity Building</h3>
             <p>
               Help provide school materials, learning support, scholarships,
               mentorship, and safe opportunities for young people to keep growing.
@@ -106,7 +119,7 @@
           </article>
           <article>
             <span>02</span>
-            <h3>Family relief</h3>
+            <h3>Health Promotion</h3>
             <p>
               Support food, clothing, emergency assistance, and practical care
               for families facing hardship.
@@ -114,7 +127,31 @@
           </article>
           <article>
             <span>03</span>
-            <h3>Community outreach</h3>
+            <h3>Community Development</h3>
+            <p>
+              Strengthen local programs, youth events, volunteer mobilization,
+              and direct service in communities we work alongside.
+            </p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Youth Empowerment and Skills Development</h3>
+            <p>
+              Strengthen local programs, youth events, volunteer mobilization,
+              and direct service in communities we work alongside.
+            </p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Woment & Girls Empowerment</h3>
+            <p>
+              Strengthen local programs, youth events, volunteer mobilization,
+              and direct service in communities we work alongside.
+            </p>
+          </article>
+          <article>
+            <span>06</span>
+            <h3>Advocacy & Human Rights</h3>
             <p>
               Strengthen local programs, youth events, volunteer mobilization,
               and direct service in communities we work alongside.
@@ -127,10 +164,10 @@
     <section class="partner-steps-section" aria-labelledby="partner-steps-title">
       <div class="partner-steps-header">
         <p class="partner-steps-kicker">Build with us</p>
-        <h2 id="partner-steps-title">Start a partnership in 3 simple steps</h2>
+        <h2 id="partner-steps-title">Start a partnership in 5 simple steps</h2>
         <p>
-          Share your goals, shape a clear plan with our team, and support work
-          that reaches children, families, and communities with care.
+          Becoming a volunteer with DKollah Foundation for HOPE & Development 
+          (DFoHD) is a simple process designed to welcome individuals who are passionate about making a difference.
         </p>
       </div>
 
@@ -152,10 +189,10 @@
           <article class="partner-step">
             <span class="partner-step-number">1</span>
             <div>
-              <h3>Step 1: Tell us your vision</h3>
+              <h3>Express Interest</h3>
               <p>
-                Let us know whether you want to fund a program, sponsor a
-                project, organize a drive, or offer professional support.
+               Reach out to our team through phone, email, or our office to 
+               indicate your interest in volunteering.
               </p>
             </div>
           </article>
@@ -163,10 +200,11 @@
           <article class="partner-step">
             <span class="partner-step-number">2</span>
             <div>
-              <h3>Step 2: Shape the partnership</h3>
+              <h3>Submit Your Information</h3>
               <p>
-                We work with you to define the focus, timeline, budget, roles,
-                and communication needed for a strong collaboration.
+               Provide your basic personal details,
+                skills, interests, and areas where you would like to contribute.
+
               </p>
             </div>
           </article>
@@ -174,10 +212,32 @@
           <article class="partner-step">
             <span class="partner-step-number">3</span>
             <div>
-              <h3>Step 3: Launch and track impact</h3>
+              <h3>Orientation & Introduction</h3>
               <p>
-                Together we put the plan into action and share meaningful
-                updates about the lives and communities your support reaches.
+                Attend a short orientation session to learn about DFoHD, our mission, 
+                values, and ongoing programs.
+              </p>
+            </div>
+          </article>
+
+          <article class="partner-step">
+            <span class="partner-step-number">4</span>
+            <div>
+              <h3>Placement & Role Assignment</h3>
+              <p>
+                Based on your skills and availability, you will be assigned to a
+                 suitable program or activity area.
+              </p>
+            </div>
+          </article>
+
+          <article class="partner-step">
+            <span class="partner-step-number">5</span>
+            <div>
+              <h3>Active Participation & Impact</h3>
+              <p>
+               Begin volunteering, participate in activities, and contribute meaningfully to community development while 
+               gaining experience and skills.
               </p>
             </div>
           </article>
@@ -435,7 +495,7 @@ const handleSubmit = async () => {
 
 .partner-intro__grid,
 .partner-impact__grid {
-  display: grid;
+  display:;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(2rem, 6vw, 5rem);
 }
@@ -455,8 +515,11 @@ const handleSubmit = async () => {
 
 .partner-intro h2,
 .partner-types h2 {
-  font-size: clamp(2.3rem, 5vw, 4.6rem);
+  font-size: clamp(1.3rem, 3vw, 2.6rem);
   letter-spacing: 0;
+}
+.partner-intro h2{
+  margin-bottom: 1rem;
 }
 
 .partner-intro__copy {

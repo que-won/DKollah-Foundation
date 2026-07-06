@@ -38,15 +38,15 @@
       </div>
     </section>
 
-    <section v-if="project.heroTitle || project.stats?.length || project.howTitle" class="border-t border-slate-200 bg-white">
+    <section class="border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <div class="max-w-5xl">
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Our focus</p>
-          <h2 class="mt-4 text-3xl font-black text-slate-900 sm:text-5xl">
-            {{ project.heroTitle }}
+        <div class="max-w-4xl">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Project focus</p>
+          <h2 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            {{ project.heroTitle || project.title }}
           </h2>
-          <p class="mt-6 text-base leading-8 text-slate-700">
-            {{ project.heroDescription }}
+          <p class="mt-6 text-lg leading-8 text-slate-700">
+            {{ project.heroDescription || project.description }}
           </p>
           <RouterLink
             v-if="project.ctaText"
@@ -57,21 +57,21 @@
           </RouterLink>
         </div>
 
-        <div v-if="project.stats?.length" class="mt-16 grid gap-6 sm:grid-cols-2">
+        <div v-if="project.stats?.length" class="mt-14 grid gap-6 sm:grid-cols-2">
           <div
             v-for="item in project.stats"
             :key="item.value"
-            class="rounded-3xl border border-slate-200 bg-slate-50 p-8 text-center shadow-sm"
+            class="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm"
           >
             <img :src="item.icon" :alt="item.value + ' icon'" class="mx-auto h-16 w-16" />
             <p class="mt-8 text-5xl font-black leading-none text-slate-900">{{ item.value }}</p>
-            <p class="mt-4 text-sm leading-7 text-slate-600">{{ item.label }}</p>
+            <p class="mt-4 text-base leading-7 text-slate-600">{{ item.label }}</p>
           </div>
         </div>
 
-        <div v-if="project.howTitle" class="mt-16">
-          <h3 class="text-2xl font-black text-slate-900">{{ project.howTitle }}</h3>
-          <p class="mt-4 max-w-3xl text-base leading-8 text-slate-700">
+        <div v-if="project.howTitle" class="mt-16 rounded-3xl border border-slate-200 bg-slate-50 p-10">
+          <h3 class="text-3xl font-black text-slate-900">{{ project.howTitle }}</h3>
+          <p class="mt-5 text-lg leading-8 text-slate-700">
             {{ project.howDescription }}
           </p>
         </div>
