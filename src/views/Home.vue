@@ -28,7 +28,7 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Many children in Liberia still lack access to quality education due to
                 poverty...</h3>
-              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Education & Capacity Building' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
@@ -44,7 +44,7 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Communities face rising health challenges from poor sanitation, limited
                 medical...</h3>
-              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Health Promotion' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
@@ -59,7 +59,7 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Unemployment and lack of vocational opportunities leave many young
                 people without...</h3>
-              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Youth Empowerment and Skills Development' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
@@ -74,7 +74,7 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Women and children remain vulnerable to inequality, limited economic
                 opportunities...</h3>
-              <a href="#" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</a>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Women & Girls Empowerment' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
         </div>
