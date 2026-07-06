@@ -33,7 +33,7 @@
       >
         <span class="sr-only">Next slide</span>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
-          <path fill-rule="evenodd" d="M7.707 3.707a1 1 0 0 0-1.414-1.414L1.586 7.999l4.707 4.707a1 1 0 0 0 1.414-1.414L4.414 8.999H18a1 1 0 1 0 0-2H4.414l3.293-3.292z" clip-rule="evenodd" />
+          <path fill-rule="evenodd" d="M7 4.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6A1 1 0 017 16.707L12.293 11 7 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
         </svg>
       </button>
     </div>
