@@ -54,6 +54,14 @@ export const programs = [
       'Through community health education, disease prevention campaigns, maternal and child health initiatives, mental health awareness, nutrition education, sanitation and hygiene promotion, and partnerships with healthcare providers, we empower individuals to make informed decisions about their health and well-being.',
     impact:
       'By promoting preventive healthcare and fostering healthier communities, we aim to reduce health disparities, improve quality of life, and contribute to a healthier and more productive society. Together, we are creating healthier communities and a brighter future for all.',
+    heroTitle: 'We’re working to ensure every child has a healthy start in life',
+    heroDescription:
+      'We believe that every child deserves access to high-quality healthcare, nutrition, and protection. Our Health Promotion Program reaches vulnerable families with prevention, education, and support that help children survive and thrive.',
+    ctaText: 'Donate today and ensure every child reaches their fifth birthday.',
+    ctaLink: '/donate',
+    howTitle: 'How are we working to ensure every child has a healthy start in life?',
+    howDescription:
+      'We work with governments and partners to keep children healthy and safe throughout pregnancy and birth, with the nutrition and medical care they need to reach their fifth birthday and thrive into adulthood. Our teams deliver healthcare in some of the toughest, hardest-to-reach places, provide guidance on maternal and child health, and support communities with the information and services they need to stay healthy.',
     focusAreas: [
       'Community health education',
       'Disease prevention campaigns',
@@ -82,21 +90,44 @@ export const programs = [
     id: 3,
     slug: 'Community Development',
     title: 'Community Development',
-    description: 'Skills training and microfinance support empowering women to achieve economic independence.',
+    description:
+      'We believe that sustainable development begins with empowered communities. Our Community Development Program works to improve the social, economic, and environmental well-being of communities by promoting local participation, strengthening community institutions, and supporting initiatives that address pressing local needs.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
     overview:
-      'This initiative supports women with training, small business tools, and leadership opportunities so they can increase income and decision-making power.',
+      'We collaborate with community leaders, local organizations, government institutions, and development partners to implement projects that improve education, healthcare, livelihoods, water and sanitation, environmental sustainability, and social inclusion. Through community engagement, capacity building, volunteerism, and advocacy, we empower individuals and communities to identify challenges, develop local solutions, and take ownership of their development.',
     impact:
-      'When women gain skills and income, households become more stable and entire communities see stronger economic participation.',
-    focusAreas: ['Vocational training', 'Savings and microfinance support', 'Entrepreneurship coaching'],
+      'Our program also supports infrastructure improvement, community outreach, disaster preparedness, and initiatives that promote peace, unity, and resilience. By fostering partnerships and encouraging active citizen participation, we help build stronger, more inclusive, and self-reliant communities.',
+    focusAreas: [
+      'Community engagement and participation',
+      'Institutional strengthening',
+      'Education and healthcare support',
+      'Livelihoods and economic inclusion',
+      'Water, sanitation, and environmental sustainability',
+      'Disaster preparedness and resilience',
+    ],
     highlights: [
-      { title: 'Skill building', description: 'Participants receive practical training aligned with local market opportunities.' },
-      { title: 'Business support', description: 'We help women start or grow income-generating activities with mentorship and resources.' },
+      {
+        title: 'Local leadership',
+        description: 'We work with community leaders and partners to design and deliver locally-led solutions that reflect community priorities.',
+      },
+      {
+        title: 'Inclusive development',
+        description: 'Our projects support social inclusion, peacebuilding, and citizen participation while strengthening community institutions.',
+      },
     ],
     steps: [
-      { title: 'Training', description: 'We deliver hands-on workshops and business coaching for participants.' },
-      { title: 'Resource access', description: 'Women receive starter tools, seed funding, or savings support where needed.' },
-      { title: 'Growth tracking', description: 'We monitor income gains and business sustainability over time.' },
+      {
+        title: 'Community consultation',
+        description: 'We engage stakeholders to understand needs, priorities, and opportunities for collective action.',
+      },
+      {
+        title: 'Capacity building',
+        description: 'We equip communities, organizations, and leaders with the skills and tools needed to manage and sustain development activities.',
+      },
+      {
+        title: 'Sustainable implementation',
+        description: 'We support locally owned projects in infrastructure, health, education, and resilience to create lasting change.',
+      },
     ],
   },
   {
@@ -192,21 +223,43 @@ export const programs = [
     id: 6,
     slug: 'Advocacy & Human Rights',
     title: 'Advocacy & Human Rights',
-    description: 'Programs focused on promoting and protecting the rights of marginalized communities.',
+    description:
+      'We are committed to promoting justice, equality, and the protection of human rights for all. We believe that every individual deserves to live with dignity, freedom, and equal opportunities regardless of gender, age, disability, ethnicity, religion, or socioeconomic background.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
     overview:
-      'This program helps young people build confidence, career skills, and leadership capacity through mentorship and practical training.',
+      'Our Advocacy & Human Rights Program works to raise awareness of fundamental human rights, promote civic education, and advocate for policies and practices that protect the rights and well-being of vulnerable and marginalized populations. Through public awareness campaigns, community dialogues, legal rights education, stakeholder engagement, and strategic partnerships, we empower individuals and communities to understand, claim, and defend their rights.',
     impact:
-      'By investing in young people today, we create stronger pathways to employment, civic engagement, and long-term opportunity.',
-    focusAreas: ['Mentorship', 'Vocational training', 'Leadership development'],
+      'We support initiatives that promote gender equality, child protection, social justice, peaceful coexistence, good governance, and inclusive participation in decision-making. By engaging with communities, civil society, and public institutions, we strive to amplify the voices of those who are often unheard and contribute to building a more just, peaceful, and equitable society.',
+    focusAreas: [
+      'Human rights awareness and civic education',
+      'Legal rights education and advocacy',
+      'Gender equality and child protection',
+      'Social justice and peaceful coexistence',
+      'Good governance and inclusive participation',
+    ],
     highlights: [
-      { title: 'Mentorship', description: 'Young people receive guidance from experienced role models and professionals.' },
-      { title: 'Future readiness', description: 'Training helps them prepare for school, work, and community leadership.' },
+      {
+        title: 'Voice and dignity',
+        description: 'We help marginalized people understand their rights and access the support needed to defend them.',
+      },
+      {
+        title: 'Equity and inclusion',
+        description: 'Our programs promote gender equality, social justice, and inclusive participation in community decisions.',
+      },
     ],
     steps: [
-      { title: 'Engagement', description: 'We connect with youth groups and identify priority needs and interests.' },
-      { title: 'Training', description: 'Workshops and mentoring sessions build practical skills and confidence.' },
-      { title: 'Opportunity pathways', description: 'We link participants to further education, work, or community roles.' },
+      {
+        title: 'Community engagement',
+        description: 'We run awareness campaigns, dialogues, and partnerships to foster understanding and support for human rights.',
+      },
+      {
+        title: 'Capacity building',
+        description: 'We train leaders, advocates, and individuals on legal rights, civic participation, and protective practices.',
+      },
+      {
+        title: 'Policy advocacy',
+        description: 'We work with institutions and stakeholders to promote policies that protect rights and strengthen social justice.',
+      },
     ],
   },
 ]
@@ -253,6 +306,20 @@ export const projects = [
     highlights: [
       { title: 'Screenings', description: 'We deliver basic health screenings and identify needs early.' },
       { title: 'Local partnerships', description: 'We coordinate with clinics and community health workers to provide follow-up support.' },
+    ],
+    stats: [
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
+        value: '12.1 million',
+        label: 'children were provided with lifesaving prevention of or treatment for under nutrition.',
+      },
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
+        value: '15 million',
+        label: 'children were reached through our essential health services.',
+      },
     ],
     gallery: [
       'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&h=900&fit=crop',
