@@ -30,32 +30,31 @@
       <div class="container partner-intro__grid">
         <div>
           <div class="partner-rule" aria-hidden="true"></div>
-          <h2 id="intro-title">Together, we can reach more children</h2>
+          <h2 id="intro-title">Why Partner With DKOLLAH FOUNDATION FOR HOPE & DEVELOPMENT (DFoHD)</h2>
         </div>
         <div class="partner-intro__copy">
           <p>
-            Meaningful change is achieved through strong partnerships. At DKollah
-            Foundation for HOPE & Development (DFoHD), we welcome collaborations
-            with individuals, businesses, government institutions, non-governmental
-            organizations, development partners, and philanthropic organizations
-            that share our vision of creating lasting impact.
+            Partnering with DKOLL AH Foundation for HOPE & Development 
+            (DFoHD) means joining a trusted, community-driven organization committed to transforming lives and creating sustainable impact across Liberia. Our work focuses on practical solutions that address real community needs in education, youth empowerment, health, 
+            women and girls’ empowerment, human rights, and community development.
           </p>
           <p>
-            By partnering with us, you can help expand access to education,
-            empower youth and women, improve community health, strengthen
-            livelihoods, advance human rights, and support sustainable community
-            development across Liberia. Whether through financial support,
-            technical expertise, in-kind donations, volunteer service, or
-            strategic collaboration, your partnership can transform lives and
-            create opportunities for those who need them most.
+            We are guided by transparency, accountability,
+             and a strong commitment to delivering measurable results. Every partnership is built on shared goals, mutual respect, and a clear focus on
+             improving the lives of vulnerable and underserved populations.
           </p>
           <p>
-            Together, we can build stronger communities, inspire hope, and
-            create a future where everyone has the opportunity to thrive.
+            By partnering with DFoHD, you become part of initiatives 
+            that directly empower communities, build capacity, create opportunities, and promote long-term development. Whether you are an individual, organization, or institution, your support helps expand our
+             reach and strengthen our impact where it is needed most.
           </p>
           <p>
-            Join us today and become a partner in transforming lives and building
-            a better tomorrow.
+            We also value collaboration and innovation, working closely with partners to design and implement 
+            programs that are effective, inclusive, and sustainable.
+          </p>
+          <p>
+            Together, we can create lasting change and build a
+             brighter future for communities across Liberia.
           </p>
         </div>
       </div>
@@ -166,8 +165,9 @@
         <p class="partner-steps-kicker">Build with us</p>
         <h2 id="partner-steps-title">Start a partnership in 5 simple steps</h2>
         <p>
-          Becoming a volunteer with DKollah Foundation for HOPE & Development 
-          (DFoHD) is a simple process designed to welcome individuals who are passionate about making a difference.
+          Becoming a partner of DKollah Foundation 
+          for HOPE & Development (DFoHD) is simple and impactful. We welcome individuals, organizations, and institutions who are ready to support 
+          meaningful change in our communities.
         </p>
       </div>
 
@@ -189,10 +189,10 @@
           <article class="partner-step">
             <span class="partner-step-number">1</span>
             <div>
-              <h3>Express Interest</h3>
+              <h3>Reach Out to Us</h3>
               <p>
-               Reach out to our team through phone, email, or our office to 
-               indicate your interest in volunteering.
+               Contact our team through email, phone, or our office to express your interest in partnership 
+               and share your area of support.
               </p>
             </div>
           </article>
@@ -200,10 +200,10 @@
           <article class="partner-step">
             <span class="partner-step-number">2</span>
             <div>
-              <h3>Submit Your Information</h3>
+              <h3>Share Your Proposal or Interest</h3>
               <p>
-               Provide your basic personal details,
-                skills, interests, and areas where you would like to contribute.
+               Let us know how you would like to partner—whether through funding, programs, technical 
+               support, volunteering, or in-kind contributions.
 
               </p>
             </div>
@@ -212,10 +212,10 @@
           <article class="partner-step">
             <span class="partner-step-number">3</span>
             <div>
-              <h3>Orientation & Introduction</h3>
+              <h3>Discussion & Alignment</h3>
               <p>
-                Attend a short orientation session to learn about DFoHD, our mission, 
-                values, and ongoing programs.
+                We engage with you to discuss shared goals, align expectations,
+                 and identify areas where your partnership will create the greatest impact.
               </p>
             </div>
           </article>
@@ -223,10 +223,10 @@
           <article class="partner-step">
             <span class="partner-step-number">4</span>
             <div>
-              <h3>Placement & Role Assignment</h3>
+              <h3>Agreement & Planning</h3>
               <p>
-                Based on your skills and availability, you will be assigned to a
-                 suitable program or activity area.
+                We formalize the partnership through mutual agreement and develop a 
+                clear plan for implementation, roles, and responsibilities.
               </p>
             </div>
           </article>
@@ -234,10 +234,10 @@
           <article class="partner-step">
             <span class="partner-step-number">5</span>
             <div>
-              <h3>Active Participation & Impact</h3>
+              <h3>Collaboration & Impact Delivery</h3>
               <p>
-               Begin volunteering, participate in activities, and contribute meaningfully to community development while 
-               gaining experience and skills.
+               We begin working together to implement activities, monitor progress, and ensure that your 
+               partnership creates real, measurable impact in communities.
               </p>
             </div>
           </article>
