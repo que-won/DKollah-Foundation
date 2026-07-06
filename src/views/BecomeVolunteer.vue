@@ -386,7 +386,6 @@ const opportunities = [
 }
 
 .volunteer-intro {
-  display: grid;
   grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
   gap: 56px;
   padding: 88px 0 76px;
@@ -396,12 +395,19 @@ const opportunities = [
   color: #0f766e;
 }
 
-.volunteer-intro h2,
+
 .section-heading h2,
 .volunteer-form-panel h2 {
   margin: 0;
   color: #102a43;
   font-size: clamp(2rem, 4vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.volunteer-intro h2{
+  margin-bottom: 2.1rem;
+  color: #102a43;
+  font-size: clamp(1.5rem, 2vw, 2.45rem);
   line-height: 1.08;
   letter-spacing: 0;
 }
