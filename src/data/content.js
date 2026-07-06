@@ -159,24 +159,48 @@ export const programs = [
     id: 5,
     slug: 'Women & Girls Empowerment',
     title: 'Women & Girls Empowerment',
-    description: 'Programs focused on enhancing the economic and social opportunities for women and girls.',
+    description:
+      'We are committed to empowering women and girls to realize their full potential and become leaders, innovators, and agents of positive change in their communities. We believe that when women and girls are empowered, families prosper, communities grow stronger, and nations develop.',
     image: 'https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=600&h=400&fit=crop',
     beneficiaries: 5000,
     budget: 200000,
     status: 'active',
     overview:
-      'Our conservation work promotes climate resilience through tree planting, soil protection, and sustainable land use practices.',
+      'Our Women & Girls Empowerment Program promotes equal opportunities through education, skills development, entrepreneurship, leadership training, mentorship, and advocacy. We support initiatives that enhance economic independence, promote gender equality, protect the rights of women and girls, and increase their participation in decision-making processes at the family, community, and national levels.',
     impact:
-      'Healthy ecosystems improve food security, protect water sources, and help communities respond to environmental stress.',
-    focusAreas: ['Reforestation', 'Water stewardship', 'Climate-smart agriculture'],
+      'By investing in the empowerment of women and girls, we are helping to build inclusive communities, reduce inequality, and create lasting social and economic change. Together, we are empowering women and girls to lead, succeed, and shape a better future.',
+    focusAreas: [
+      'Education and skills development',
+      'Entrepreneurship and economic independence',
+      'Leadership training and mentorship',
+      'Advocacy for gender equality and rights',
+      'Gender-based violence awareness and prevention',
+      'Sexual and reproductive health education',
+      'Financial literacy and personal development',
+    ],
     highlights: [
-      { title: 'Restoration efforts', description: 'We coordinate tree planting and protection activities that restore degraded land.' },
-      { title: 'Sustainable farming', description: 'Training helps households use environmentally friendly farming practices.' },
+      {
+        title: 'Equal opportunity',
+        description: 'We support programs that expand access to education, leadership, and economic opportunities for women and girls.',
+      },
+      {
+        title: 'Safe spaces and advocacy',
+        description: 'We create supportive environments for learning, healing, and growth while raising awareness of women\'s rights and protection.',
+      },
     ],
     steps: [
-      { title: 'Site selection', description: 'We identify areas where conservation efforts will deliver the greatest benefit.' },
-      { title: 'Implementation', description: 'Volunteers and local teams plant, monitor, and protect the sites.' },
-      { title: 'Community ownership', description: 'We train communities to maintain the work and sustain the results.' },
+      {
+        title: 'Program design',
+        description: 'We develop initiatives that center women and girls, focusing on education, entrepreneurship, and leadership.',
+      },
+      {
+        title: 'Community engagement',
+        description: 'We partner with local leaders, organizations, and beneficiaries to build inclusive, context-sensitive solutions.',
+      },
+      {
+        title: 'Empowerment outcomes',
+        description: 'We monitor progress through increased participation, confidence, skills, and community influence.',
+      },
     ],
   },
   {
