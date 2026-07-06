@@ -106,59 +106,52 @@
       </div>
     </div>
 
-    <section class="donate-need" aria-labelledby="need-title">
-      <div class="container donate-need__inner">
-        <div class="donate-need__grid">
-          <div class="donate-need__content">
-            <div class="donate-need__rule" aria-hidden="true"></div>
-            <h2 id="need-title">Children need your help today</h2>
+    <section class="donation-guide" aria-labelledby="donation-guide-title">
+      <div class="container donation-guide__inner">
+        <div class="donation-guide__header">
+          <div class="donation-guide__rule" aria-hidden="true"></div>
+          <h2 id="donation-guide-title">How to Donate</h2>
+          <p>
+            Follow these simple steps to make a meaningful contribution to our
+            work with children, families, and communities.
+          </p>
+        </div>
+
+        <div class="donation-guide__grid">
+          <article class="donation-guide__card">
+            <h3>1. Choose an amount</h3>
             <p>
-              Every minute, children face hunger, unsafe conditions, interrupted
-              education, and preventable hardship. Right now, many are
-              experiencing crisis amid poverty, conflict, and natural disasters.
-              For children in vulnerable communities, every day can be a battle
-              for simple survival.
+              Select a preset donation amount or enter a custom gift that works
+              best for you.
             </p>
+          </article>
 
-            <div class="donate-need__callout">
-              <p>
-                Your <strong>$100 gift</strong> can feed four malnourished
-                children for a month
-              </p>
-              <a href="#donation-form" aria-label="Donate now">Donate now</a>
-            </div>
+          <article class="donation-guide__card">
+            <h3>2. Pick the frequency</h3>
+            <p>
+              Decide whether your support is a one-time gift or a recurring
+              monthly donation.
+            </p>
+          </article>
 
-            <div class="donate-need__body">
-              <p>
-                <strong>
-                  Marginalised children are the most vulnerable as they lack
-                  access to quality healthcare, such as vaccines, medicines, or
-                  nutrients - all of which save lives.
-                </strong>
-                This is especially true in conflict and emergencies, or in poor
-                and deprived areas, where the challenge of keeping children alive
-                is heightened.
-              </p>
-              <p>
-                <strong class="text-red">With your generous support,</strong>
-                the DKollah Foundation can stand with children and families.
-                Every day, support like yours helps deliver
-                <strong>lifesaving aid, protection, and education</strong> to
-                give children the childhood they deserve.
-              </p>
-              <p>
-                <strong>Your gift today can provide lifesaving relief.</strong>
-                <strong class="text-red">Please donate now.</strong>
-              </p>
-            </div>
-          </div>
+          <article class="donation-guide__card">
+            <h3>3. Submit your details</h3>
+            <p>
+              Provide your contact information securely so we can send donation
+              confirmation and updates.
+            </p>
+          </article>
 
-          <div class="donate-need__image" aria-hidden="true">
-            <img
-              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80"
-              alt=""
-            />
-          </div>
+          <article class="donation-guide__card">
+            <h3>4. Complete your donation</h3>
+            <p>
+              Confirm your payment method and complete the transaction to start
+              helping today.
+            </p>
+            <p class="donation-guide__note">
+              Your support helps us create lasting change in communities.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -316,6 +309,144 @@ const confirmDonation = async () => {
 
 .donate-need__callout a:hover {
   background: #043255;
+}
+
+.donation-guide {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  background: #ffffff;
+}
+
+.donation-guide__inner {
+  width: min(1180px, calc(100% - 2rem));
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.donation-guide__header {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+
+.donation-guide__rule {
+  width: 48px;
+  height: 4px;
+  margin-bottom: 0.75rem;
+  background: #34c0f7;
+}
+
+.donation-guide h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 900;
+  color: #07111f;
+}
+
+.donation-guide p {
+  margin: 0;
+  color: #06111f;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.donation-guide__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.donation-guide__card {
+  padding: 1.5rem;
+  background: #f8fbff;
+  border: 1px solid #e5eff7;
+  border-radius: 1rem;
+}
+
+.donation-guide__card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.donation-guide__card p {
+  margin: 0;
+  color: #2f3d4d;
+  line-height: 1.65;
+}
+
+.donation-guide__note {
+  margin-top: 1rem;
+  color: #03435f;
+  font-weight: 700;
+}
+
+.donation-guide {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  background: #ffffff;
+}
+
+.donation-guide__inner {
+  width: min(1180px, calc(100% - 2rem));
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.donation-guide__header {
+  max-width: 760px;
+  margin-bottom: 2rem;
+}
+
+.donation-guide__rule {
+  width: 48px;
+  height: 4px;
+  margin-bottom: 0.75rem;
+  background: #34c0f7;
+}
+
+.donation-guide h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 900;
+  color: #07111f;
+}
+
+.donation-guide p {
+  margin: 0;
+  color: #06111f;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.donation-guide__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.donation-guide__card {
+  padding: 1.5rem;
+  background: #f8fbff;
+  border: 1px solid #e5eff7;
+  border-radius: 1rem;
+}
+
+.donation-guide__card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.donation-guide__card p {
+  margin: 0;
+  color: #2f3d4d;
+  line-height: 1.65;
+}
+
+.donation-guide__note {
+  margin-top: 1rem;
+  color: #03435f;
+  font-weight: 700;
 }
 
 .donate-need {
