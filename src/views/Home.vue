@@ -159,7 +159,7 @@
             <!-- Back side -->
             <div v-show="flipped[0]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Over 500 families have directly benefited from our education, healthcare, and livelihood programs across
+                Over 0 families have directly benefited from our education, healthcare, and livelihood programs across
                 multiple communities.
               </p>
             </div>
@@ -191,7 +191,7 @@
             <!-- Back side -->
             <div v-show="flipped[1]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Our programs operate in 92 communities across Liberia, bringing sustainable development and empowerment
+                Our programs operate in 0 communities across Liberia, bringing sustainable development and empowerment
                 to underserved regions.
               </p>
             </div>
@@ -223,7 +223,7 @@
             <!-- Back side -->
             <div v-show="flipped[2]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                We've mobilized rapid emergency response to over 113 crisis situations including health outbreaks, food
+                We've mobilized rapid emergency response to over 0 crisis situations including health outbreaks, food
                 shortages, and natural disasters.
               </p>
             </div>
@@ -256,7 +256,7 @@
             <!-- Back side -->
             <div v-show="flipped[3]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Through vocational training and entrepreneurship programs, we've enabled 122+ young people to secure
+                Through vocational training and entrepreneurship programs, we've enabled 0 young people to secure
                 meaningful employment and create their own businesses.
               </p>
             </div>
