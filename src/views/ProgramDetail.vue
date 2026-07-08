@@ -93,6 +93,21 @@
       </div>
     </section>
 
+    <section v-if="program.gallery?.length" class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
+      <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Program photos</p>
+      <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">Project gallery</h2>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <img
+          v-for="(image, index) in program.gallery"
+          :key="image"
+          :src="image"
+          :alt="`${program.title} gallery photo ${index + 1}`"
+          class="h-64 w-full rounded-[1.5rem] object-cover shadow-lg"
+        />
+      </div>
+    </section>
+
     <section class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
       <div class="flex items-end justify-between gap-4">
         <div>
@@ -103,16 +118,15 @@
         </div>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        <RouterLink
+      <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <ProgramCard
           v-for="item in relatedPrograms"
           :key="item.slug"
-          :to="{ name: 'ProgramDetail', params: { slug: item.slug } }"
-          class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-        >
-          <h3 class="text-xl font-bold text-slate-900">{{ item.title }}</h3>
-          <p class="mt-3 text-sm leading-7 text-slate-600">{{ item.description }}</p>
-        </RouterLink>
+          :title="item.title"
+          :description="item.description"
+          :image="item.image"
+          :slug="item.slug"
+        />
       </div>
     </section>
   </div>
@@ -130,10 +144,12 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { programs } from '@/data/content'
+import ProgramCard from '@/components/cards/ProgramCard.vue'
 
 const route = useRoute()
 
 const program = computed(() => programs.find((item) => item.slug === route.params.slug) || null)
+
 const relatedPrograms = computed(() => {
   if (!program.value) {
     return programs.slice(0, 3)
@@ -142,11 +158,4 @@ const relatedPrograms = computed(() => {
   return programs.filter((item) => item.slug !== program.value.slug).slice(0, 3)
 })
 
-function formatCurrency(amount) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(amount)
-}
 </script>

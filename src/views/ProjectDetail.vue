@@ -78,69 +78,114 @@
       </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-      <div class="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
-        <div>
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Project overview</p>
-          <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
-            What this project is doing
+    <section class="border-t border-slate-200 bg-[#f8fafc]">
+      <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
+        <div class="max-w-4xl">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Health for children</p>
+          <h2 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            WE’RE WORKING TO ENSURE ALL CHILDREN HAVE A HEALTHY START IN LIFE
           </h2>
-          <p class="mt-5 text-lg leading-8 text-slate-700">
-            {{ project.overview }}
+          <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
+            We believe that no child should die from preventable causes.
           </p>
+          <p class="mt-6 text-lg leading-8 text-slate-700">
+            We’ve seen real progress in helping children survive their first few years of life. And yet, shocking numbers of children are dying from illnesses that are entirely preventable. Millions of children still lack basics like safe water, food, and clean air. Every year, 5 million children still die needlessly before their fifth birthday. A global hunger emergency is growing with another 45 million children under five facing severe, potentially fatal, malnutrition.
+          </p>
+          <p class="mt-6 text-lg leading-8 text-slate-700">
+            We know that marginalised children are the most vulnerable as they lack access to quality healthcare, such as vaccines, medicines, or nutrients – all of which save lives. This is especially true in conflict and emergencies, or in poor and deprived areas. We know that girls and women often lack access to care or information during pregnancy, labour and the postnatal period. They can also struggle to access health services or be denied an education that would protect them from unwanted pregnancies.
+          </p>
+          <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
+            But, we also know that a healthy world for children is possible.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <section class="project-overview-section mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
+      <div class="project-overview__header max-w-3xl">
+        <p class="project-overview__label">Project overview</p>
+        <h2 class="project-overview__title">
+          What this project is doing
+        </h2>
+        <p class="project-overview__intro">
+          {{ project.overview }}
+        </p>
+      </div>
+
+      <div class="project-overview__grid mt-12 gap-10 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start">
+        <div>
+          <div class="project-highlight-grid">
             <div
               v-for="item in project.highlights"
               :key="item.title"
-              class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              class="project-highlight-card"
             >
-              <h3 class="text-lg font-bold text-slate-900">{{ item.title }}</h3>
-              <p class="mt-2 text-sm leading-7 text-slate-600">{{ item.description }}</p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
             </div>
           </div>
         </div>
 
-        <aside class="rounded-3xl bg-[#0f4b6c] p-8 text-white shadow-xl">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Why it matters</p>
-          <p class="mt-4 text-lg leading-8 text-slate-100">
-            {{ project.impact }}
-          </p>
+        <aside class="project-impact-panel">
+          <div class="project-impact-panel__content">
+            <p class="project-impact-panel__label">Why it matters</p>
+            <p class="project-impact-panel__text">
+              {{ project.impact }}
+            </p>
 
-          <ul class="mt-8 space-y-3 text-sm text-slate-100">
-            <li v-for="point in project.focusAreas" :key="point" class="flex items-start gap-3">
-              <span class="mt-1 h-2.5 w-2.5 rounded-full bg-cyan-300"></span>
-              <span>{{ point }}</span>
-            </li>
-          </ul>
+            <ul class="project-impact-list">
+              <li v-for="point in project.focusAreas" :key="point" class="project-impact-list__item">
+                <span class="project-impact-list__bullet"></span>
+                <span>{{ point }}</span>
+              </li>
+            </ul>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section v-if="project.gallery?.length" class="border-t border-slate-200 bg-white">
+    <section v-if="mediaItems.length" class="border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Photo gallery</p>
+        <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Project media</p>
         <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
-          See the project in action
+          Photos & video
         </h2>
 
         <div class="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-          <img
-            :src="activeImage"
-            :alt="`${project.title} gallery image`"
-            class="h-[420px] w-full rounded-3xl object-cover shadow-lg"
-          />
+          <div>
+            <div class="relative overflow-hidden rounded-3xl bg-slate-950 shadow-lg">
+              <template v-if="activeMedia.type === 'video'">
+                <iframe
+                  :src="activeMedia.src"
+                  :title="`${project.title} video`"
+                  class="h-[420px] w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </template>
+              <template v-else>
+                <img
+                  :src="activeMedia.src"
+                  :alt="`${project.title} gallery image`"
+                  class="h-[420px] w-full object-cover"
+                />
+              </template>
+            </div>
+          </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid gap-3">
             <button
-              v-for="(image, index) in project.gallery"
-              :key="image"
+              v-for="(item, index) in mediaItems"
+              :key="`${item.type}-${index}`"
               type="button"
-              class="overflow-hidden rounded-2xl border border-slate-200"
-              :class="activeIndex === index ? 'ring-2 ring-[#34c0f7]' : ''"
-              @click="activeIndex = index"
+              class="project-media__thumb flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left transition"
+              :class="activeMediaIndex === index ? 'ring-2 ring-[#34c0f7] bg-slate-50' : 'hover:bg-slate-50'"
+              @click="activeMediaIndex = index"
             >
-              <img :src="image" :alt="`${project.title} photo ${index + 1}`" class="h-28 w-full object-cover" />
+              <span class="text-sm font-semibold text-slate-900">{{ item.label }}</span>
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0f4b6c] text-xs font-bold text-white">
+                {{ item.type === 'video' ? '▶' : 'IMG' }}
+              </span>
             </button>
           </div>
         </div>
@@ -162,10 +207,27 @@
           v-for="item in relatedProjects"
           :key="item.slug"
           :to="{ name: 'ProjectDetail', params: { slug: item.slug } }"
-          class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          class="project-card group overflow-hidden rounded-3xl bg-white text-slate-900 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
         >
-          <h3 class="text-xl font-bold text-slate-900">{{ item.title }}</h3>
-          <p class="mt-3 text-sm leading-7 text-slate-600">{{ item.description }}</p>
+          <div class="project-card__image-wrapper relative overflow-hidden">
+            <img
+              :src="item.coverImage"
+              :alt="item.title"
+              class="project-card__image h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div class="project-card__label absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-5 py-4 text-white">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">Project</p>
+              <h3 class="mt-2 text-xl font-black leading-tight">{{ item.title }}</h3>
+            </div>
+          </div>
+
+          <div class="project-card__body p-6">
+            <p class="text-sm leading-7 text-slate-600">{{ item.description }}</p>
+            <div class="mt-5 flex items-center justify-between gap-3 text-sm font-semibold text-[#0f4b6c]">
+              <span>View details</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
         </RouterLink>
       </div>
     </section>
@@ -186,13 +248,31 @@ import { useRoute } from 'vue-router'
 import { projects } from '@/data/content'
 
 const route = useRoute()
-const activeIndex = ref(0)
-
 const project = computed(() => projects.find((item) => item.slug === route.params.slug) || null)
 
-const activeImage = computed(() => {
-  if (!project.value?.gallery?.length) return project.value?.coverImage || ''
-  return project.value.gallery[activeIndex.value] || project.value.gallery[0]
+const mediaItems = computed(() => {
+  if (!project.value) return []
+  const items = []
+
+  if (project.value.videoUrl) {
+    items.push({ type: 'video', src: project.value.videoUrl, label: 'Video' })
+  }
+
+  project.value.gallery?.forEach((image, index) => {
+    items.push({ type: 'image', src: image, label: `Photo ${index + 1}` })
+  })
+
+  return items
+})
+
+const activeMediaIndex = ref(0)
+
+const activeMedia = computed(() => {
+  if (!mediaItems.value.length) {
+    return { type: 'image', src: project.value?.coverImage || '' }
+  }
+
+  return mediaItems.value[activeMediaIndex.value] || mediaItems.value[0]
 })
 
 const relatedProjects = computed(() => {
@@ -203,7 +283,180 @@ const relatedProjects = computed(() => {
 watch(
   () => route.params.slug,
   () => {
-    activeIndex.value = 0
+    activeMediaIndex.value = 0
   }
 )
 </script>
+
+<style scoped>
+.project-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  min-height: 420px;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+}
+
+.project-card__image-wrapper {
+  position: relative;
+  min-height: 280px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-card__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(180deg, rgba(15, 75, 108, 0) 0%, rgba(15, 75, 108, 0.92) 100%);
+}
+
+.project-card__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.project-overview-section {
+  position: relative;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.project-overview__label {
+  margin: 0;
+  color: #0f4b6c;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.project-overview__title {
+  margin: 1rem 0 0;
+  font-size: clamp(2.5rem, 3vw, 3.5rem);
+  line-height: 1.02;
+  font-weight: 900;
+  color: #082441;
+}
+
+.project-overview__intro {
+  margin: 1.25rem 0 0;
+  max-width: 48rem;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.project-overview__grid {
+  display: grid;
+}
+
+.project-highlight-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-highlight-card {
+  border-radius: 1.75rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 75, 108, 0.1);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+  padding: 2rem;
+}
+
+.project-highlight-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #081a2d;
+}
+
+.project-highlight-card p {
+  margin: 1rem 0 0;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.project-impact-panel {
+  position: sticky;
+  top: 6rem;
+}
+
+.project-impact-panel__content {
+  border-radius: 2rem;
+  background: #0f4b6c;
+  padding: 2rem;
+  color: #ffffff;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+}
+
+.project-impact-panel__label {
+  display: block;
+  margin: 0 0 1rem;
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.project-impact-panel__text {
+  margin: 0;
+  color: #e2eff9;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.project-impact-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.project-impact-list__item {
+  display: flex;
+  align-items: start;
+  gap: 0.85rem;
+  color: #dbeafe;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.project-impact-list__bullet {
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: #7dd3fc;
+}
+
+.project-media__thumb {
+  min-height: 5.5rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.project-media__thumb:hover {
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.project-media__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>

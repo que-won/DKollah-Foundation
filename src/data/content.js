@@ -28,6 +28,12 @@ export const programs = [
         description: 'We train youth, educators, and community leaders to strengthen local education systems and lasting impact.',
       },
     ],
+    videoUrl: 'https://www.youtube.com/embed/ysz5S6PUM-U',
+    gallery: [
+      'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?w=1200&h=900&fit=crop',
+    ],
     steps: [
       {
         title: 'Needs assessment',
@@ -80,6 +86,12 @@ export const programs = [
         description: 'Our outreach activities bring screenings, medical support, and resilience-building services closer to underserved populations.',
       },
     ],
+    videoUrl: 'https://www.youtube.com/embed/C0DPdy98e4c',
+    gallery: [
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=900&fit=crop',
+    ],
     steps: [
       { title: 'Community mapping', description: 'We identify underserved zones and coordinate outreach plans with partners.' },
       { title: 'Service delivery', description: 'Health teams provide education, screenings, and support in accessible locations.' },
@@ -114,6 +126,11 @@ export const programs = [
         title: 'Inclusive development',
         description: 'Our projects support social inclusion, peacebuilding, and citizen participation while strengthening community institutions.',
       },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&h=900&fit=crop',
     ],
     steps: [
       {
@@ -158,6 +175,11 @@ export const programs = [
         title: 'Self-reliance and leadership',
         description: 'Participants build confidence, self-reliance, and leadership capacity to contribute meaningfully to their communities.',
       },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
     ],
     steps: [
       {
@@ -204,6 +226,11 @@ export const programs = [
         description: 'We create supportive environments for learning, healing, and growth while raising awareness of women\'s rights and protection.',
       },
     ],
+    gallery: [
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
+    ],
     steps: [
       {
         title: 'Program design',
@@ -246,6 +273,11 @@ export const programs = [
         title: 'Equity and inclusion',
         description: 'Our programs promote gender equality, social justice, and inclusive participation in community decisions.',
       },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=1200&h=900&fit=crop',
     ],
     steps: [
       {
