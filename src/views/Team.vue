@@ -1,10 +1,11 @@
 <template>
- 
-<!-- Our Team banner -->
-  <section
-    class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
-    aria-labelledby="about-banner-title"
-  >
+  <main class="team-page">
+
+    <!-- Our Team banner -->
+    <section
+      class="relative isolate flex min-h-[420px] w-full items-end overflow-hidden border-t-4 border-sky-500 pb-8 md:min-h-[560px] md:pb-12"
+      aria-labelledby="about-banner-title"
+    >
     <img
       class="absolute inset-0 -z-20 h-full w-full object-cover"
       src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/ChatGPT_Image_Jun_29_2026_09_15_34_PM_amthkk.png"
@@ -239,14 +240,13 @@ health initiatives, and sustainable community development.
     secondaryCTA="Learn More"
     backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
   />
- 
-
+  </main>
 </template>
 
 <script setup>
 import CTASection from '@/components/sections/CTASection.vue'
 </script>
-<style scope>
+<style scoped>
  summary {
   display: inline-flex;
   align-items: center;
@@ -270,6 +270,51 @@ import CTASection from '@/components/sections/CTASection.vue'
 [open] summary {
   margin-bottom: 1rem;
   background: #34c0f7;
-  color: white
+  color: white;
+}
+
+.team-page {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.16) 0 180px, transparent 220px),
+    radial-gradient(circle at 82% 12%, rgba(99, 102, 241, 0.16) 0 140px, transparent 180px),
+    radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.12) 0 180px, transparent 220px),
+    linear-gradient(180deg, #f8fafc 0%, #e2e8f0 42%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+.team-page::before,
+.team-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(36px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.team-page::before {
+  width: 460px;
+  height: 460px;
+  background: rgba(59, 130, 246, 0.30);
+  top: -80px;
+  left: -100px;
+  transform: rotate(14deg);
+}
+
+.team-page::after {
+  width: 520px;
+  height: 520px;
+  background: rgba(16, 185, 129, 0.24);
+  right: -140px;
+  bottom: -100px;
+  transform: rotate(-12deg);
+}
+
+@media (max-width: 820px) {
+  .team-page::before,
+  .team-page::after {
+    display: none;
+  }
 }
 </style>

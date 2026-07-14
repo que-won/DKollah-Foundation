@@ -326,8 +326,39 @@ const opportunities = [
 
 <style scoped>
 .volunteer-page {
+  position: relative;
   color: #1f2933;
-  background: #f7fbfb;
+  background: radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.14) 0 150px, transparent 180px),
+    radial-gradient(circle at 82% 12%, rgba(99, 102, 241, 0.12) 0 120px, transparent 150px),
+    radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.10) 0 160px, transparent 190px),
+    linear-gradient(180deg, #f8fafc 0%, #eff6ff 42%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+.volunteer-page::before,
+.volunteer-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(34px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.volunteer-page::before {
+  width: 360px;
+  height: 360px;
+  background: rgba(59, 130, 246, 0.24);
+  top: -80px;
+  left: -80px;
+}
+
+.volunteer-page::after {
+  width: 420px;
+  height: 420px;
+  background: rgba(16, 185, 129, 0.18);
+  right: -120px;
+  bottom: -120px;
 }
 
 .volunteer-hero {
@@ -529,6 +560,11 @@ const opportunities = [
 }
 
 @media (max-width: 820px) {
+  .volunteer-page::before,
+  .volunteer-page::after {
+    display: none;
+  }
+
   .volunteer-hero {
     min-height: 78vh;
   }

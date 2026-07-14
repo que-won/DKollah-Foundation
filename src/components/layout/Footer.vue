@@ -21,6 +21,7 @@
             <li><RouterLink to="/programs" class="hover:text-[#34c0f7] transition-colors">Programs</RouterLink></li>
             <li><RouterLink to="/impact" class="hover:text-[#34c0f7] transition-colors">Impact</RouterLink></li>
             <li><RouterLink to="/news" class="hover:text-[#34c0f7] transition-colors">News</RouterLink></li>
+            <li><RouterLink to="/gallery" class="hover:text-[#34c0f7] transition-colors">Gallery</RouterLink></li>
           </ul>
         </div>
 

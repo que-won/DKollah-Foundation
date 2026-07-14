@@ -356,6 +356,7 @@ const navSections = [
     items: [
       { label: 'Impact Stories', to: '/impact-stories' },
       { label: 'News', to: '/news' },
+      { label: 'Gallery', to: '/gallery' },
     ],
   },
   {

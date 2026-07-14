@@ -52,6 +52,15 @@ const routes = [
     component: () => import('../views/Partner.vue'),
   },
   {
+    path: '/gallery',
+    name: 'Gallery',
+    component: () => import('../views/Gallery.vue'),
+    meta: {
+      title: 'Gallery - DKollah Foundation',
+      description: 'Explore our gallery of photos and videos',
+    },
+  },
+  {
     path: '/emergencies',
     name: 'Emergencies',
     component: () => import('../views/Emergencies.vue'),

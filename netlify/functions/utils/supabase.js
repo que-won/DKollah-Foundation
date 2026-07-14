@@ -32,7 +32,20 @@ const getSupabaseClient = () => {
  */
 const saveContactMessage = async (message) => {
   const client = getSupabaseClient();
-  const { data, error } = await client.from('contact_messages').insert([message]).select();
+
+  const normalizedMessage = {
+    name: message.name,
+    email: message.email,
+    phone: message.phone,
+    subject: message.subject,
+    message: message.message,
+    status: message.status || 'new',
+  };
+
+  const { data, error } = await client
+    .from('contact_messages')
+    .insert([normalizedMessage])
+    .select();
 
   if (error) {
     throw new Error(`Failed to save contact message: ${error.message}`);
