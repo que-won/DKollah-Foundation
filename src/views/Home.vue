@@ -520,16 +520,9 @@ const heroSlides = [
   {
     title: 'The Faces Behind the Impact',
     subtitle: 'Meet the passionate people turning hope into action every day',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Team_nltoi7.jpg',
     ctaLabel: 'View Team',
     to: '/team',
-  },
-  {
-    title: 'Let\'s Build Something Amazing Together',
-    subtitle: 'Whether you want to partner, volunteer, or ask a question—we would love to hear from you.',
-    backgroundImage: 'https://images.unsplash.com/photo-1498797010374-89bb4cf16017?auto=format&fit=crop&w=1200&q=80',
-    ctaLabel: 'Contact Us',
-    to: '/contact',
   },
   {
     title: 'Education & Capacity Building',
@@ -566,13 +559,7 @@ const heroSlides = [
     ctaLabel: 'View Reports',
     to: '/reports',
   },
-  {
-    title: 'Research That Inspires Action',
-    subtitle: 'Discover insights driving innovation and community development',
-    backgroundImage: 'https://images.unsplash.com/photo-1518085250887-5caa652ae8b9?auto=format&fit=crop&w=1200&q=80',
-    ctaLabel: 'Explore Research',
-    to: '/research',
-  },
+  
   {
     title: 'Donate Today',
     subtitle: 'Support our mission and help vulnerable children and families',
