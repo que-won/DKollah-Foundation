@@ -153,7 +153,7 @@ export const programs = [
     title: 'Youth Empowerment and Skills Development',
     description:
       'We believe that empowered youth are the foundation of a prosperous nation. Our Youth Empowerment & Skills Development Program equips young people with the knowledge, practical skills, and opportunities they need to succeed in today\'s world.',
-    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/sport_25_hcb8rq.jpg',
     overview:
       'Through vocational training, entrepreneurship development, digital literacy, leadership development, mentorship, career guidance, financial literacy, and life skills training, we help young people build confidence, become self-reliant, and create sustainable livelihoods.',
     impact:

@@ -280,12 +280,11 @@
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
               alt="Home Provision" class="w-full h-48 object-cover" />
             <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Home Provision</h3>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">community-health-outreach</h3>
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                Many families across Liberia struggle with unsafe living conditions and displacement. DKOLLAH Foundation
-                provides secure housing and essential support to help them rebuild their lives with dignity and hope.
+                Mobile care and health education bring essential services closer to underserved families
               </p>
-              <a href="#" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</a>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'community-health-outreach' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
@@ -295,13 +294,12 @@
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Skill Training Program" class="w-full h-48 object-cover" />
             <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Skill Training Program</h3>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">women-enterprise-initiative</h3>
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                Youth and women in underserved communities face limited job opportunities. Our training programs equip
-                them with practical skills in entrepreneurship, technology, and craftsmanship empowering self-reliance
-                and sustainable livelihoods.
+                Training and support help women build income-generating 
+                businesses with confidence.
               </p>
-              <a href="#" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</a>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'women-enterprise-initiative' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
@@ -311,12 +309,11 @@
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
               alt="Scholarship for Kids" class="w-full h-48 object-cover" />
             <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Scholarship for Kids</h3>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">youth-leadership-hub</h3>
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                Thousands of Liberian children are unable to attend school due to poverty. Through our scholarship
-                initiative, we open doors to education, nurturing future leaders and breaking the cycle of hardship.
+                A space for young people to build leadership skills, confidence, and community impact through training and mentoring
               </p>
-              <a href="#" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</a>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'youth-leadership-hub' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
@@ -326,13 +323,11 @@
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
               alt="Health & Sanitation" class="w-full h-48 object-cover" />
             <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">Health & Sanitation</h3>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 uppercase">safe-water-access</h3>
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                Many communities across Liberia face challenges with access to clean water, proper hygiene, and
-                healthcare. We work to improve public health through awareness campaigns, sanitation projects, and
-                medical outreach.
+                Clean water and sanitation support for rural communities, reducing illness and improving daily life.
               </p>
-              <a href="#" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</a>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'safe-water-access' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
         </div>
@@ -393,53 +388,11 @@
 
             <!-- Tab Content -->
             <div class="flex flex-1 flex-col justify-center bg-[#12aee3] p-8 text-white">
-              <!-- Education Tab -->
-              <div v-show="activeTab === 'education'">
-                <h3 class="mb-10 text-2xl font-extrabold uppercase">Education</h3>
-                <p class="mb-10 text-base leading-7 md:text-lg">
-                  We provide scholarships and literacy programs that give children, youth and women the chance to learn,
-                  grow, and lead.
-                </p>
-                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
-                  LEARN MORE <span>&gt;</span>
-                </a>
-              </div>
-
-              <!-- Health Tab -->
-              <div v-show="activeTab === 'health'">
-                <h3 class="mb-10 text-2xl font-extrabold uppercase">Health</h3>
-                <p class="mb-10 text-base leading-7 md:text-lg">
-                  We bring comprehensive healthcare services to underserved communities, including preventive care,
-                  medical treatment, and health education programs.
-                </p>
-                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
-                  LEARN MORE <span>&gt;</span>
-                </a>
-              </div>
-
-              <!-- Protection Tab -->
-              <div v-show="activeTab === 'protection'">
-                <h3 class="mb-10 text-2xl font-extrabold uppercase">Protection</h3>
-                <p class="mb-10 text-base leading-7 md:text-lg">
-                  We protect vulnerable populations including women, children, and minorities through advocacy, legal
-                  support, and community awareness initiatives.
-                </p>
-                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
-                  LEARN MORE <span>&gt;</span>
-                </a>
-              </div>
-
-              <!-- Job Tab -->
-              <div v-show="activeTab === 'job'">
-                <h3 class="mb-10 text-2xl font-extrabold uppercase">Job</h3>
-                <p class="mb-10 text-base leading-7 md:text-lg">
-                  We create employment opportunities through vocational training, entrepreneurship programs, and job
-                  placement assistance for youth and marginalized groups.
-                </p>
-                <a href="#" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
-                  LEARN MORE <span>&gt;</span>
-                </a>
-              </div>
+              <h3 class="mb-10 text-2xl font-extrabold uppercase">{{ currentTab.title }}</h3>
+              <p class="mb-10 text-base leading-7 md:text-lg">{{ currentTab.description }}</p>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: currentTab.slug } }" class="flex items-center gap-2 text-base font-medium uppercase text-white hover:underline">
+                LEARN MORE <span>&gt;</span>
+              </RouterLink>
             </div>
           </div>
         </div>
@@ -551,7 +504,7 @@
 <script setup>
 import CTASection from '@/components/sections/CTASection.vue'
 import { RouterLink } from 'vue-router'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import Hero from '@/components/sections/Hero.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
@@ -560,62 +513,62 @@ const heroSlides = [
   {
     title: 'Hope Today, Development Tomorrow',
     subtitle: 'Explore our community empowerment through education, health, youth development and other opportunities',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/adorable-african-black-kids.jpg_avmj9i',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/banner6_ddla2l.jpg',
     ctaLabel: 'Learn More',
     to: '/about',
   },
   {
-    title: 'Meet Our Team',
-    subtitle: 'See the people driving change across communities in Liberia',
+    title: 'The Faces Behind the Impact',
+    subtitle: 'Meet the passionate people turning hope into action every day',
     backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg',
     ctaLabel: 'View Team',
     to: '/team',
   },
   {
-    title: 'Reach Out to Us',
-    subtitle: 'Contact us for partnership, volunteering, or support opportunities',
+    title: 'Let\'s Build Something Amazing Together',
+    subtitle: 'Whether you want to partner, volunteer, or ask a question—we would love to hear from you.',
     backgroundImage: 'https://images.unsplash.com/photo-1498797010374-89bb4cf16017?auto=format&fit=crop&w=1200&q=80',
     ctaLabel: 'Contact Us',
     to: '/contact',
   },
   {
-    title: 'Our Programs',
-    subtitle: 'Explore the education, health, and empowerment programs we run',
+    title: 'Education & Capacity Building',
+    subtitle: 'Opening doors through scholarships, literacy, and vocational training.',
     backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg',
     ctaLabel: 'View Programs',
     to: '/programs',
   },
   {
-    title: 'Projects in Action',
-    subtitle: 'Discover our active projects and the communities they serve',
-    backgroundImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+    title: 'Community Development',
+    subtitle: 'Building sustainable futures through housing, sanitation, and empowerment projects.',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_37_eyxfot.jpg',
     ctaLabel: 'See Projects',
     to: '/projects',
   },
   {
     title: 'Impact Stories',
     subtitle: 'Read real stories of change brought by our programs',
-    backgroundImage: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_25_kutxb5.jpg',
     ctaLabel: 'Read Stories',
     to: '/impact-stories',
   },
   {
-    title: 'Latest News',
-    subtitle: 'Stay informed with the latest updates and announcements',
-    backgroundImage: 'https://images.unsplash.com/photo-1522881451255-f59ad836fdfb?auto=format&fit=crop&w=1200&q=80',
+    title: 'Don\'t Miss What\'s Happening',
+    subtitle: 'Stay connected with our latest events, achievements, and announcements.',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_8_c116ey.jpg',
     ctaLabel: 'Read News',
     to: '/news',
   },
   {
-    title: 'Reports & Research',
+    title: 'Knowledge That Creates Change',
     subtitle: 'Browse our latest reports and research insights',
-    backgroundImage: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=80',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_18_mbnyox.jpg',
     ctaLabel: 'View Reports',
     to: '/reports',
   },
   {
-    title: 'Research & Insight',
-    subtitle: 'Explore research that helps shape our programs and impact',
+    title: 'Research That Inspires Action',
+    subtitle: 'Discover insights driving innovation and community development',
     backgroundImage: 'https://images.unsplash.com/photo-1518085250887-5caa652ae8b9?auto=format&fit=crop&w=1200&q=80',
     ctaLabel: 'Explore Research',
     to: '/research',
@@ -623,13 +576,13 @@ const heroSlides = [
   {
     title: 'Donate Today',
     subtitle: 'Support our mission and help vulnerable children and families',
-    backgroundImage: 'https://images.unsplash.com/photo-1532074205216-d0e1f0a14d9f?auto=format&fit=crop&w=1200&q=80',
+    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/banner5_pk3nxc.jpg',
     ctaLabel: 'Donate Now',
     to: '/donate',
   },
   {
     title: 'Volunteer With Us',
-    subtitle: 'Join our team and help transform lives across Liberia',
+    subtitle: 'Join a growing network of volunteers making a meaningful difference',
     backgroundImage: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80',
     ctaLabel: 'Volunteer Now',
     to: '/volunteer',
@@ -644,7 +597,42 @@ const heroSlides = [
 ]
 
 const flipped = ref([false, false, false, false])
+const tabs = [
+  {
+    id: 'education',
+    label: 'Education',
+    title: 'Education',
+    description:
+      'We provide scholarships and literacy programs that give children, youth and women the chance to learn, grow, and lead.',
+    slug: 'Education & Capacity Building',
+  },
+  {
+    id: 'health',
+    label: 'Health',
+    title: 'Health',
+    description:
+      'We bring comprehensive healthcare services to underserved communities, including preventive care, medical treatment, and health education programs.',
+    slug: 'Health Promotion',
+  },
+  {
+    id: 'protection',
+    label: 'Protection',
+    title: 'Protection',
+    description:
+      'We protect vulnerable populations including women, children, and minorities through advocacy, legal support, and community awareness initiatives.',
+    slug: 'Community Development',
+  },
+  {
+    id: 'job',
+    label: 'Job',
+    title: 'Job',
+    description:
+      'We create employment opportunities through vocational training, entrepreneurship programs, and job placement assistance for youth and marginalized groups.',
+    slug: 'Youth Empowerment and Skills Development',
+  },
+]
 const activeTab = ref('education')
+const currentTab = computed(() => tabs.find((tab) => tab.id === activeTab.value) || tabs[0])
 const activeTestimonial = ref(0)
 const testimonyTouchStartX = ref(0)
 let testimonyTimer = null
