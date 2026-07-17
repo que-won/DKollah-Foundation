@@ -57,19 +57,35 @@ function formPayload(form) {
   return payload;
 }
 
-function first(payload, keys) {
+function first(payload, keys, patterns = []) {
   for (const key of keys) {
     if (payload[key]) return payload[key];
   }
+
+  for (const [key, value] of Object.entries(payload)) {
+    if (!value) continue;
+    const normalized = key.toLowerCase();
+    if (patterns.some((pattern) => pattern.test(normalized))) return value;
+  }
+
   return '';
 }
 
 function validate(type, payload) {
   const errors = {};
-  const email = first(payload, ['email', 'emailAddress']);
-  const fullName = first(payload, ['fullName', 'name', 'full_name', 'firstName']);
-  const phone = first(payload, ['phone', 'phoneNumber', 'tel']);
-  const message = first(payload, ['message', 'comments', 'details', 'description']);
+  const email = first(payload, ['email', 'emailAddress'], [/email$/]);
+  const fullName = first(payload, ['fullName', 'name', 'full_name', 'firstName'], [
+    /^name$/,
+    /name$/,
+    /fullname$/,
+  ]);
+  const phone = first(payload, ['phone', 'phoneNumber', 'tel'], [/phone$/, /tel$/]);
+  const message = first(payload, ['message', 'comments', 'details', 'description'], [
+    /message$/,
+    /comments$/,
+    /details$/,
+    /description$/,
+  ]);
 
   if (type !== 'newsletter' && !fullName) errors.fullName = 'Full name is required.';
   if (!email) errors.email = 'Email address is required.';

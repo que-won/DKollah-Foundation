@@ -107,12 +107,19 @@ function normalizeType(value) {
   return 'general';
 }
 
-function first(payload, keys) {
+function first(payload, keys, patterns = []) {
   for (const key of keys) {
     if (payload[key] !== undefined && payload[key] !== null && payload[key] !== '') {
       return payload[key];
     }
   }
+
+  for (const [key, value] of Object.entries(payload)) {
+    if (value === undefined || value === null || value === '') continue;
+    const normalized = key.toLowerCase();
+    if (patterns.some((pattern) => pattern.test(normalized))) return value;
+  }
+
   return '';
 }
 
@@ -123,11 +130,29 @@ function normalizeSubmission(body, event) {
 
   return {
     type,
-    fullName: cleanString(first(payload, ['fullName', 'name', 'full_name', 'firstName']), 160),
-    email: cleanString(first(payload, ['email', 'emailAddress', 'email_address']), 254).toLowerCase(),
-    phone: cleanString(first(payload, ['phone', 'phoneNumber', 'phone_number', 'tel']), 80),
-    subject: cleanString(first(payload, ['subject', 'topic', 'reason']), 180),
-    message: cleanString(first(payload, ['message', 'comments', 'note', 'details', 'description']), 5000),
+    fullName: cleanString(
+      first(payload, ['fullName', 'name', 'full_name', 'firstName'], [/^name$/, /name$/, /fullname$/]),
+      160
+    ),
+    email: cleanString(
+      first(payload, ['email', 'emailAddress', 'email_address'], [/email$/]),
+      254
+    ).toLowerCase(),
+    phone: cleanString(
+      first(payload, ['phone', 'phoneNumber', 'phone_number', 'tel'], [/phone$/, /tel$/]),
+      80
+    ),
+    subject: cleanString(first(payload, ['subject', 'topic', 'reason'], [/subject$/, /topic$/, /reason$/]), 180),
+    message: cleanString(
+      first(payload, ['message', 'comments', 'note', 'details', 'description'], [
+        /message$/,
+        /comments$/,
+        /note$/,
+        /details$/,
+        /description$/,
+      ]),
+      5000
+    ),
     sourcePage: cleanString(body.sourcePage || payload.sourcePage || payload.page || '', 500),
     userAgent: cleanString(event.headers['user-agent'] || '', 500),
     ipAddress: getClientIp(event),
