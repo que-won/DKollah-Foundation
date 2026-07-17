@@ -43,6 +43,10 @@ export async function storeSubmission(submission) {
   if (!response.ok) {
     const error = new Error(`Supabase insert failed: ${response.status}`);
     error.details = data;
+    if (data && data.code === 'PGRST205') {
+      error.message =
+        "Supabase table public.form_submissions was not found. Run supabase/migrations/202607170001_create_form_submissions.sql in your Supabase SQL editor, or set SUPABASE_FORM_TABLE to an existing table.";
+    }
     throw error;
   }
 
