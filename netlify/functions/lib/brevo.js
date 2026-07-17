@@ -13,7 +13,11 @@ function sender() {
 
 async function sendBrevoEmail({ to, subject, html, replyTo }) {
   const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) throw new Error('BREVO_API_KEY is required.');
+  if (!apiKey) {
+    const error = new Error('BREVO_API_KEY is required.');
+    error.publicCode = 'missing_brevo_api_key';
+    throw error;
+  }
 
   const body = {
     sender: sender(),
@@ -52,6 +56,8 @@ async function sendBrevoEmail({ to, subject, html, replyTo }) {
       }
 
       lastError = new Error(`Brevo email failed: ${response.status}`);
+      lastError.statusCode = response.status;
+      lastError.publicCode = `brevo_${response.status}`;
       lastError.details = responseBody;
     } catch (error) {
       lastError = error;
@@ -60,6 +66,8 @@ async function sendBrevoEmail({ to, subject, html, replyTo }) {
     console.warn('Brevo email attempt failed', {
       attempt,
       to: body.to.map((recipient) => recipient.email),
+      sender: body.sender.email,
+      statusCode: lastError.statusCode,
       message: lastError.message,
       details: lastError.details,
     });
@@ -118,6 +126,7 @@ export async function sendSubmissionEmails(submission) {
 
     const error = new Error('One or more notification emails failed.');
     error.details = failed.map((item) => item.reason && (item.reason.details || item.reason.message));
+    error.publicCode = failed[0].reason && failed[0].reason.publicCode;
     error.sent = sent;
     throw error;
   }

@@ -104,6 +104,7 @@ export const handler = async (event) => {
       statusCode,
       {
         ok: false,
+        code: error.publicCode || undefined,
         error:
           statusCode >= 500
             ? 'We could not process your submission right now. Please try again shortly.'
