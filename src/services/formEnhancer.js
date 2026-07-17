@@ -48,7 +48,14 @@ function keyForField(field) {
   );
 }
 
-function inferType(form) {
+function hasAnyKey(payload, patterns) {
+  return Object.keys(payload).some((key) => {
+    const normalized = key.toLowerCase();
+    return patterns.some((pattern) => pattern.test(normalized));
+  });
+}
+
+function inferType(form, payload = {}) {
   const marker = [
     form.dataset.formType,
     form.getAttribute('name'),
@@ -67,6 +74,17 @@ function inferType(form) {
   if (marker.includes('donat')) return 'donation';
   if (marker.includes('partner')) return 'partnership';
   if (marker.includes('contact')) return 'contact';
+
+  const hasEmail = hasAnyKey(payload, [/email$/]) || Boolean(form.querySelector('input[type="email"]'));
+  const hasName = hasAnyKey(payload, [/^name$/, /name$/, /fullname$/]);
+  const hasMessage = hasAnyKey(payload, [/message$/, /comments$/, /details$/, /description$/]);
+  const hasSubject = hasAnyKey(payload, [/subject$/, /topic$/, /reason$/]);
+  const hasTextarea = Boolean(form.querySelector('textarea'));
+
+  if (hasEmail && !hasName && !hasMessage && !hasSubject && !hasTextarea) {
+    return 'newsletter';
+  }
+
   return form.dataset.formType || 'general';
 }
 
@@ -204,8 +222,8 @@ function setLoading(form, loading) {
 async function submitForm(form) {
   if (pendingForms.has(form)) return;
 
-  const type = inferType(form);
   const payload = formPayload(form);
+  const type = inferType(form, payload);
   const errors = validate(type, payload);
 
   if (Object.keys(errors).length > 0) {

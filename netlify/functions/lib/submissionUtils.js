@@ -99,11 +99,28 @@ export function parseBody(event) {
   }
 }
 
-function normalizeType(value) {
+function hasAnyKey(payload, patterns) {
+  return Object.keys(payload || {}).some((key) => {
+    const normalized = key.toLowerCase();
+    return patterns.some((pattern) => pattern.test(normalized));
+  });
+}
+
+function normalizeType(value, payload = {}) {
   const type = cleanString(value, 40).toLowerCase();
   if (['contact', 'volunteer', 'donation', 'partnership', 'newsletter'].includes(type)) {
     return type;
   }
+
+  const hasEmail = hasAnyKey(payload, [/email$/]);
+  const hasName = hasAnyKey(payload, [/^name$/, /name$/, /fullname$/]);
+  const hasMessage = hasAnyKey(payload, [/message$/, /comments$/, /details$/, /description$/]);
+  const hasSubject = hasAnyKey(payload, [/subject$/, /topic$/, /reason$/]);
+
+  if (hasEmail && !hasName && !hasMessage && !hasSubject) {
+    return 'newsletter';
+  }
+
   return 'general';
 }
 
@@ -125,7 +142,7 @@ function first(payload, keys, patterns = []) {
 
 export function normalizeSubmission(body, event) {
   const payload = sanitize(body.payload || body.fields || body);
-  const type = normalizeType(body.type || payload.formType || payload.type || payload.form);
+  const type = normalizeType(body.type || payload.formType || payload.type || payload.form, payload);
   const createdAt = new Date().toISOString();
 
   return {
