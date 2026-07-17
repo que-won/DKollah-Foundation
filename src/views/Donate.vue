@@ -9,6 +9,7 @@
       :onDonateNow="handleHeroDonateNow"
     />
 
+    <!--
     <section class="donation-form-section" aria-labelledby="donation-form-title">
       <div class="container donate-form-container">
         <h2 id="donation-form-title" class="donation-form-title">Start your donation</h2>
@@ -155,6 +156,103 @@
         </div>
       </div>
     </section>
+    -->
+
+    <section id="campaign-donation" class="campaign-donation-section" aria-labelledby="campaign-donation-title">
+      <div class="campaign-donation-inner">
+        <p class="campaign-donation-kicker">Campaign-based giving</p>
+        <h2 id="campaign-donation-title" class="campaign-donation-title">Support Our Projects & Programs</h2>
+        <p class="campaign-donation-copy">
+          Choose a project or program below and give through its dedicated fundraising page. Direct online payments are paused while our fundraising setup is finalized.
+        </p>
+
+        <div v-if="activeCampaigns.length" class="campaign-grid">
+          <article v-for="campaign in activeCampaigns" :key="campaign.id" class="campaign-card">
+            <img :src="campaign.image" :alt="campaign.title" class="campaign-card-image" />
+            <div class="campaign-card-body">
+              <div class="campaign-card-meta">
+                <span>{{ campaign.category }}</span>
+                <span class="campaign-status">{{ campaign.status }}</span>
+              </div>
+              <h3>{{ campaign.title }}</h3>
+              <p class="campaign-description">{{ campaign.shortDescription }}</p>
+              <div class="campaign-target">Target: {{ formatCurrency(campaign.targetAmount) }}</div>
+              <div v-if="campaign.amountRaised" class="campaign-progress-summary">
+                <span>{{ formatCurrency(campaign.amountRaised) }} raised</span>
+                <span>{{ campaignProgress(campaign) }}% funded</span>
+              </div>
+              <div class="campaign-actions">
+                <button type="button" class="campaign-button secondary" @click="openCampaignModal(campaign)">
+                  View Details
+                </button>
+                <a
+                  class="campaign-button"
+                  :href="campaign.fundraiserUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :aria-label="`Donate to ${campaign.title} in a new tab`"
+                >
+                  Donate Now
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div v-else class="campaign-empty">
+          <p>
+            No active fundraising campaigns are available right now. Please check back soon for new opportunities to support DKollah Foundation programs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div v-if="showCampaignModal" class="campaign-modal-backdrop" @click.self="closeCampaignModal" role="dialog" aria-modal="true" aria-labelledby="campaign-modal-title">
+      <div class="campaign-modal">
+        <button class="campaign-modal-close" type="button" @click="closeCampaignModal" aria-label="Close campaign details">×</button>
+        <img v-if="selectedCampaign?.image" :src="selectedCampaign.image" :alt="selectedCampaign.title" class="campaign-modal-image" />
+        <div class="campaign-modal-content">
+          <div class="campaign-modal-header">
+            <div>
+              <p class="campaign-card-meta">{{ selectedCampaign?.category }}<span class="campaign-status">{{ selectedCampaign?.status }}</span></p>
+              <h2 id="campaign-modal-title">{{ selectedCampaign?.title }}</h2>
+            </div>
+          </div>
+
+          <p class="campaign-modal-description">{{ selectedCampaign?.fullDescription }}</p>
+
+          <div v-if="selectedCampaign?.objectives?.length" class="campaign-detail-block">
+            <h3>Objectives</h3>
+            <ul>
+              <li v-for="(objective, index) in selectedCampaign.objectives" :key="index">{{ objective }}</li>
+            </ul>
+          </div>
+
+          <div class="campaign-detail-grid">
+            <div class="campaign-detail"><strong>Beneficiaries</strong>{{ selectedCampaign?.beneficiaries }}</div>
+            <div class="campaign-detail"><strong>Location</strong>{{ selectedCampaign?.location }}</div>
+            <div class="campaign-detail"><strong>Target</strong>{{ formatCurrency(selectedCampaign?.targetAmount) }}</div>
+            <div class="campaign-detail"><strong>Raised</strong>{{ selectedCampaign?.amountRaised ? formatCurrency(selectedCampaign.amountRaised) : 'To be updated' }}</div>
+          </div>
+
+          <div v-if="selectedCampaign?.targetAmount && selectedCampaign?.amountRaised" class="campaign-progress" :aria-label="`${campaignProgress(selectedCampaign)}% funded`">
+            <span :style="{ width: campaignProgress(selectedCampaign) + '%' }"></span>
+          </div>
+
+          <div class="campaign-actions campaign-actions--modal">
+            <a
+              class="campaign-button"
+              :href="selectedCampaign?.fundraiserUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`Open ${selectedCampaign?.title} donation page in a new tab`"
+            >
+              Donate Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <DonationSafeSection />
     <DonationSpendSection />
@@ -162,12 +260,13 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import DonationForm from '../components/DonationForm.vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+// import DonationForm from '../components/DonationForm.vue'
 import DonationSafeSection from '../components/sections/DonationSafeSection.vue'
 import DonationSpendSection from '../components/sections/DonationSpendSection.vue'
 import Hero from '../components/sections/Hero.vue'
-import { formsService } from '@/services/api/index'
+// import { formsService } from '@/services/api/index'
+import { programs, projects } from '@/data/content'
 
 const donationSuccessMessage = ref('')
 const showDonationModal = ref(false)
@@ -224,11 +323,94 @@ const handleDonationSubmit = (data) => {
 }
 
 const handleHeroDonateNow = () => {
-  const section = document.getElementById('donation-form')
+  const section = document.getElementById('campaign-donation')
   if (section) {
     section.scrollIntoView({ behavior: 'smooth' })
   }
 }
+
+const normalizeCampaign = (item) => {
+  const title = item.title || item.slug || 'Campaign'
+  const description = item.description || item.overview || item.fullDescription || ''
+  const shortDescription = item.shortDescription || description
+  const fullDescription = item.fullDescription || item.overview || item.description || ''
+  const objectives = Array.isArray(item.objectives)
+    ? item.objectives
+    : item.objectives
+    ? [item.objectives]
+    : item.steps
+    ? item.steps.map((step) => step.title || step.description).filter(Boolean)
+    : []
+
+  return {
+    id: item.id || item.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    title,
+    slug: item.slug || '',
+    image: item.image || item.coverImage || '',
+    shortDescription,
+    fullDescription,
+    objectives,
+    beneficiaries: item.beneficiaries || item.audience || 'Community members',
+    location: item.location || item.timeline || item.region || 'Liberia',
+    category: item.category || item.type || 'Campaign',
+    targetAmount: item.targetAmount || item.fundraisingGoal || item.goalAmount || 0,
+    amountRaised: item.amountRaised || item.raisedAmount || 0,
+    fundraiserUrl:
+      item.fundraiserUrl || item.donationUrl || item.campaignUrl || item.externalDonationUrl || `https://fundraiser-platform.com/campaign/${item.slug || ''}`,
+    featured: Boolean(item.featured),
+    status: item.status || 'Active',
+  }
+}
+
+const allCampaigns = [...programs, ...projects]
+const campaigns = computed(() => allCampaigns.map(normalizeCampaign))
+const activeCampaigns = computed(() =>
+  campaigns.value.filter((campaign) => !['inactive', 'closed', 'archived', 'completed'].includes(campaign.status.toLowerCase()))
+)
+
+const selectedCampaign = ref(null)
+const showCampaignModal = ref(false)
+
+const openCampaignModal = (campaign) => {
+  selectedCampaign.value = campaign
+  showCampaignModal.value = true
+  document.body.style.overflow = 'hidden'
+}
+
+const closeCampaignModal = () => {
+  showCampaignModal.value = false
+  selectedCampaign.value = null
+  donationStep.value = 1
+  document.body.style.overflow = ''
+}
+
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return 'To be announced'
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(Number(value))
+}
+
+const campaignProgress = (campaign) => {
+  if (!campaign || !campaign.targetAmount || !campaign.amountRaised) return 0
+  return Math.min(100, Math.round((Number(campaign.amountRaised) / Number(campaign.targetAmount)) * 100))
+}
+
+const onEscKey = (event) => {
+  if (event.key === 'Escape' && showCampaignModal.value) {
+    closeCampaignModal()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onEscKey)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onEscKey)
+})
 
 const validatePersonalDetails = () => {
   const errors = {
@@ -241,11 +423,6 @@ const validatePersonalDetails = () => {
   personalErrors.value = errors
 
   return !errors.firstName && !errors.lastName && !errors.email && !errors.phone
-}
-
-const closeDonationModal = () => {
-  showDonationModal.value = false
-  donationStep.value = 1
 }
 
 const startPaymentStep = () => {
@@ -531,6 +708,302 @@ const confirmDonation = async () => {
   font-weight: 950;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+.campaign-donation-section {
+  padding: clamp(3rem, 5vw, 5.5rem) 1.5rem;
+  background: #f8fafc;
+}
+
+.campaign-donation-inner {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.campaign-donation-kicker {
+  margin-bottom: 0.75rem;
+  color: #0f766e;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.campaign-donation-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.03;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.campaign-donation-copy {
+  margin: 1rem 0 2.5rem;
+  max-width: 720px;
+  color: #334155;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.campaign-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.campaign-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.14);
+}
+
+.campaign-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+}
+
+.campaign-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.campaign-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.campaign-status {
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #166534;
+  font-size: 0.75rem;
+}
+
+.campaign-card h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.campaign-description {
+  margin: 0 0 1.35rem;
+  color: #475569;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.campaign-target {
+  margin-top: auto;
+  color: #334155;
+  font-weight: 700;
+}
+
+.campaign-progress-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.campaign-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.campaign-button:hover {
+  transform: translateY(-1px);
+  background: #0e5f58;
+}
+
+.campaign-button.secondary {
+  background: #ffffff;
+  color: #0f766e;
+}
+
+.campaign-button.secondary:hover {
+  background: #e0f2fe;
+}
+
+.campaign-empty {
+  padding: 2rem;
+  border: 1px dashed #94a3b8;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #475569;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.campaign-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.campaign-modal {
+  width: min(960px, 100%);
+  max-height: min(90vh, 860px);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 36px 120px rgba(0, 0, 0, 0.28);
+}
+
+.campaign-modal-content {
+  padding: 2rem;
+}
+
+.campaign-modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.campaign-modal-close {
+  border: none;
+  background: #f8fafc;
+  color: #0f172a;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.campaign-modal-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.campaign-modal-description {
+  margin: 1rem 0 1.5rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+.campaign-detail-block h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.campaign-detail-block ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #475569;
+}
+
+.campaign-detail-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 1.5rem 0;
+}
+
+.campaign-detail {
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #f8fafc;
+}
+
+.campaign-detail strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.campaign-progress {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.campaign-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #16a34a;
+}
+
+.campaign-actions--modal {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .campaign-donation-section {
+    padding: 2.5rem 1rem;
+  }
+  .campaign-card-body {
+    padding: 1.25rem;
+  }
+  .campaign-actions {
+    flex-direction: column;
+  }
+  .campaign-button {
+    width: 100%;
+  }
 }
 
 .donation-form-section {
