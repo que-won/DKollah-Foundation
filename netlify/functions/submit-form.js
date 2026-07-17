@@ -74,6 +74,8 @@ export const handler = async (event) => {
       type: submission.type,
       email: submission.email,
       sourcePage: submission.sourcePage,
+      adminEmailSent: Boolean(emailResult.admin),
+      confirmationEmailSent: Boolean(emailResult.confirmation),
     });
 
     return json(

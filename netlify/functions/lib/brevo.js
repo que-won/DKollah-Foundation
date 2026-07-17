@@ -76,27 +76,53 @@ export async function sendSubmissionEmails(submission) {
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@yourdomain.org';
   const typeLabel = submission.type.charAt(0).toUpperCase() + submission.type.slice(1);
 
-  const adminResult = await sendBrevoEmail({
-    to: [{ email: adminEmail, name: `${submission.type} notifications` }],
-    subject: `[${typeLabel}] New website submission`,
-    html: templateFor(submission.type, submission),
-    replyTo: submission.email
-      ? { email: submission.email, name: submission.fullName || submission.email }
-      : undefined,
-  });
+  const emailJobs = [
+    sendBrevoEmail({
+      to: [{ email: adminEmail, name: `${submission.type} notifications` }],
+      subject: `[${typeLabel}] New website submission`,
+      html: templateFor(submission.type, submission),
+      replyTo: submission.email
+        ? { email: submission.email, name: submission.fullName || submission.email }
+        : undefined,
+    }).then((result) => ({ kind: 'admin', result })),
+  ];
 
-  let confirmationResult = null;
   if (submission.email) {
     const confirmation = confirmationTemplate(submission.type, submission);
-    confirmationResult = await sendBrevoEmail({
-      to: [{ email: submission.email, name: submission.fullName || submission.email }],
-      subject: confirmation.subject,
-      html: confirmation.html,
+    emailJobs.push(
+      sendBrevoEmail({
+        to: [{ email: submission.email, name: submission.fullName || submission.email }],
+        subject: confirmation.subject,
+        html: confirmation.html,
+      }).then((result) => ({ kind: 'confirmation', result }))
+    );
+  }
+
+  const settled = await Promise.allSettled(emailJobs);
+  const failed = settled.filter((item) => item.status === 'rejected');
+  const sent = settled
+    .filter((item) => item.status === 'fulfilled')
+    .reduce((acc, item) => {
+      acc[item.value.kind] = item.value.result;
+      return acc;
+    }, {});
+
+  if (failed.length > 0) {
+    console.error('One or more notification emails failed', {
+      failures: failed.map((item) => ({
+        message: item.reason && item.reason.message,
+        details: item.reason && item.reason.details,
+      })),
     });
+
+    const error = new Error('One or more notification emails failed.');
+    error.details = failed.map((item) => item.reason && (item.reason.details || item.reason.message));
+    error.sent = sent;
+    throw error;
   }
 
   return {
-    admin: adminResult,
-    confirmation: confirmationResult,
+    admin: sent.admin || null,
+    confirmation: sent.confirmation || null,
   };
 }
