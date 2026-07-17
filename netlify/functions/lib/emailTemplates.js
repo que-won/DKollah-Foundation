@@ -1,0 +1,163 @@
+const brand = {
+  name: process.env.SITE_NAME || 'DKollah Foundation',
+  primary: '#14532d',
+  accent: '#f59e0b',
+};
+
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatDate(value) {
+  return new Intl.DateTimeFormat('en', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: process.env.NOTIFICATION_TIMEZONE || 'UTC',
+  }).format(new Date(value));
+}
+
+function row(label, value) {
+  if (value === undefined || value === null || value === '') return '';
+  return `
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#4b5563;font-weight:600;width:34%;">${escapeHtml(label)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#111827;">${escapeHtml(value)}</td>
+    </tr>`;
+}
+
+function shell(title, intro, rows, message) {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(title)}</title>
+  </head>
+  <body style="margin:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+    <div style="display:none;max-height:0;overflow:hidden;">${escapeHtml(intro)}</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;padding:28px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
+            <tr>
+              <td style="background:${brand.primary};padding:24px 28px;color:#ffffff;">
+                <div style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;">${escapeHtml(brand.name)}</div>
+                <h1 style="margin:8px 0 0;font-size:24px;line-height:1.3;">${escapeHtml(title)}</h1>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 28px;">
+                <p style="margin:0 0 18px;color:#374151;font-size:15px;line-height:1.6;">${escapeHtml(intro)}</p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e5e7eb;border-radius:6px;border-collapse:separate;overflow:hidden;">
+                  ${rows}
+                </table>
+                ${message ? `
+                  <div style="margin-top:22px;">
+                    <h2 style="font-size:15px;margin:0 0 8px;color:#111827;">Message</h2>
+                    <div style="white-space:pre-wrap;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:14px;color:#1f2937;line-height:1.6;">${escapeHtml(message)}</div>
+                  </div>` : ''}
+              </td>
+            </tr>
+            <tr>
+              <td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:16px 28px;color:#6b7280;font-size:12px;">
+                This notification was generated automatically from the ${escapeHtml(brand.name)} website.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
+function baseRows(submission) {
+  const payload = submission.payload || {};
+  return [
+    row('Full Name', submission.fullName),
+    row('Email Address', submission.email),
+    row('Phone Number', submission.phone),
+    row('Subject', submission.subject),
+    row('Date & Time', formatDate(submission.createdAt)),
+    row('IP Address', submission.ipAddress),
+    row('User Agent', submission.userAgent),
+    row('Source Page', submission.sourcePage),
+    row('Donation Amount', payload.amount || payload.donationAmount),
+    row('Organization', payload.organization || payload.company || payload.orgName),
+    row('Interest Area', payload.interest || payload.area || payload.program),
+  ].join('');
+}
+
+function templateFor(type, submission) {
+  const titleByType = {
+    contact: 'New Contact Message',
+    volunteer: 'New Volunteer Application',
+    donation: 'New Donation Notification',
+    partnership: 'New Partnership Request',
+    newsletter: 'New Newsletter Subscription',
+    general: 'New Website Form Submission',
+  };
+
+  const introByType = {
+    contact: 'A new contact message was submitted from the website.',
+    volunteer: 'A new volunteer application was submitted from the website.',
+    donation: 'A donation form was submitted from the website.',
+    partnership: 'A new partnership request was submitted from the website.',
+    newsletter: 'A visitor subscribed to the newsletter.',
+    general: 'A website form was submitted.',
+  };
+
+  return shell(
+    titleByType[type] || titleByType.general,
+    introByType[type] || introByType.general,
+    baseRows(submission),
+    submission.message
+  );
+}
+
+function confirmationTemplate(type, submission) {
+  const subjectByType = {
+    contact: 'Thank you for contacting us',
+    volunteer: 'Thank you for applying to volunteer',
+    donation: 'Thank you for supporting our work',
+    partnership: 'Thank you for your partnership request',
+    newsletter: 'Thank you for subscribing',
+    general: 'Thank you for your submission',
+  };
+
+  const introByType = {
+    contact: 'We received your message and our team will get back to you soon.',
+    volunteer: 'We received your volunteer application and appreciate your willingness to serve.',
+    donation: 'We received your donation submission and appreciate your support.',
+    partnership: 'We received your partnership request and will review it carefully.',
+    newsletter: 'You are now on our newsletter list. Thank you for staying connected.',
+    general: 'We received your submission and appreciate you reaching out.',
+  };
+
+  const rows = [
+    row('Full Name', submission.fullName),
+    row('Email Address', submission.email),
+    row('Subject', submission.subject),
+    row('Date & Time', formatDate(submission.createdAt)),
+  ].join('');
+
+  return {
+    subject: subjectByType[type] || subjectByType.general,
+    html: shell(
+      subjectByType[type] || subjectByType.general,
+      introByType[type] || introByType.general,
+      rows,
+      ''
+    ),
+  };
+}
+
+module.exports = {
+  confirmationTemplate,
+  templateFor,
+};
