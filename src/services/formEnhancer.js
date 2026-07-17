@@ -12,8 +12,40 @@ function ready(callback) {
 function normalizeKey(key) {
   return String(key || '')
     .trim()
+    .replace(/\*/g, '')
+    .replace(/\(required\)/gi, '')
+    .replace(/[^a-zA-Z0-9_\-\s.:[\]]+/g, '')
     .replace(/[-_\s]+(.)?/g, (_, chr) => (chr ? chr.toUpperCase() : ''))
+    .replace(/[.:[\]]+(.)?/g, (_, chr) => (chr ? chr.toUpperCase() : ''))
     .replace(/^(.)/, (chr) => chr.toLowerCase());
+}
+
+function labelForField(field) {
+  if (field.id) {
+    const labels = Array.from(field.form?.querySelectorAll('label[for]') || []);
+    const label = labels.find((item) => item.getAttribute('for') === field.id);
+    if (label?.textContent) return label.textContent;
+  }
+
+  const wrappingLabel = field.closest('label');
+  if (wrappingLabel?.textContent) return wrappingLabel.textContent;
+
+  const previous = field.previousElementSibling;
+  if (previous?.tagName === 'LABEL' && previous.textContent) return previous.textContent;
+
+  return '';
+}
+
+function keyForField(field) {
+  return normalizeKey(
+    field.name ||
+      field.id ||
+      field.dataset.field ||
+      field.dataset.name ||
+      field.getAttribute('aria-label') ||
+      field.getAttribute('placeholder') ||
+      labelForField(field)
+  );
 }
 
 function inferType(form) {
@@ -53,6 +85,20 @@ function formPayload(form) {
       payload[normalized] = String(value).trim();
     }
   }
+
+  form.querySelectorAll('input, select, textarea').forEach((field) => {
+    if (field.disabled || field.type === 'submit' || field.type === 'button' || field.type === 'file') {
+      return;
+    }
+
+    if ((field.type === 'checkbox' || field.type === 'radio') && !field.checked) {
+      return;
+    }
+
+    const key = keyForField(field);
+    if (!key || payload[key]) return;
+    payload[key] = String(field.value || '').trim();
+  });
 
   return payload;
 }
