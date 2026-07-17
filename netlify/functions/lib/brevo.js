@@ -94,6 +94,7 @@ export async function sendSubmissionEmails(submission) {
         to: [{ email: submission.email, name: submission.fullName || submission.email }],
         subject: confirmation.subject,
         html: confirmation.html,
+        replyTo: { email: adminEmail, name: process.env.SITE_NAME || 'DKollah Foundation' },
       }).then((result) => ({ kind: 'confirmation', result }))
     );
   }
