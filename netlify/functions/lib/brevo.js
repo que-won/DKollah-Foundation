@@ -1,4 +1,4 @@
-const { confirmationTemplate, templateFor } = require('./emailTemplates');
+import { confirmationTemplate, templateFor } from './emailTemplates.js';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -72,7 +72,7 @@ async function sendBrevoEmail({ to, subject, html, replyTo }) {
   throw lastError;
 }
 
-async function sendSubmissionEmails(submission) {
+export async function sendSubmissionEmails(submission) {
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@yourdomain.org';
   const typeLabel = submission.type.charAt(0).toUpperCase() + submission.type.slice(1);
 
@@ -100,7 +100,3 @@ async function sendSubmissionEmails(submission) {
     confirmation: confirmationResult,
   };
 }
-
-module.exports = {
-  sendSubmissionEmails,
-};

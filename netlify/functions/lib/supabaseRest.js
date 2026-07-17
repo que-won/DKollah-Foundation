@@ -8,7 +8,7 @@ function serviceKey() {
   return process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
 }
 
-async function storeSubmission(submission) {
+export async function storeSubmission(submission) {
   const url = requiredEnv('SUPABASE_URL').replace(/\/$/, '');
   const key = serviceKey();
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY is required.');
@@ -48,7 +48,3 @@ async function storeSubmission(submission) {
 
   return Array.isArray(data) ? data[0] : data;
 }
-
-module.exports = {
-  storeSubmission,
-};

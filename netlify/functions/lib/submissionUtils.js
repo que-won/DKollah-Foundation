@@ -6,7 +6,7 @@ const DUPLICATE_WINDOW_MS = 60 * 1000;
 const rateLimitStore = new Map();
 const duplicateStore = new Map();
 
-function json(statusCode, body, extraHeaders = {}) {
+export function json(statusCode, body, extraHeaders = {}) {
   return {
     statusCode,
     headers: {
@@ -28,7 +28,7 @@ function getAllowedOrigins() {
     .filter(Boolean);
 }
 
-function corsHeaders(origin) {
+export function corsHeaders(origin) {
   const allowedOrigins = getAllowedOrigins();
   const allowOrigin =
     allowedOrigins.length === 0 || allowedOrigins.includes(origin)
@@ -43,7 +43,7 @@ function corsHeaders(origin) {
   };
 }
 
-function isAllowedOrigin(origin) {
+export function isAllowedOrigin(origin) {
   const allowedOrigins = getAllowedOrigins();
   return !origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin);
 }
@@ -77,7 +77,7 @@ function sanitize(value) {
   return cleanString(value);
 }
 
-function parseBody(event) {
+export function parseBody(event) {
   if (!event.body) return {};
   const byteLength = Buffer.byteLength(event.body, event.isBase64Encoded ? 'base64' : 'utf8');
   if (byteLength > MAX_BODY_BYTES) {
@@ -123,7 +123,7 @@ function first(payload, keys, patterns = []) {
   return '';
 }
 
-function normalizeSubmission(body, event) {
+export function normalizeSubmission(body, event) {
   const payload = sanitize(body.payload || body.fields || body);
   const type = normalizeType(body.type || payload.formType || payload.type || payload.form);
   const createdAt = new Date().toISOString();
@@ -161,7 +161,7 @@ function normalizeSubmission(body, event) {
   };
 }
 
-function validateSubmission(submission) {
+export function validateSubmission(submission) {
   const errors = {};
   const payload = submission.payload || {};
 
@@ -206,7 +206,7 @@ function validateSubmission(submission) {
   };
 }
 
-function hasSpamSignals(body) {
+export function hasSpamSignals(body) {
   const payload = body.payload || body.fields || body;
   const honeypotFields = ['_dkollah_company_site', '_hp', 'formWebsite', 'botField'];
   return honeypotFields.some((field) => payload[field]);
@@ -218,7 +218,7 @@ function pruneStore(store, now, ttl) {
   }
 }
 
-function rateLimit(ip) {
+export function rateLimit(ip) {
   const now = Date.now();
   pruneStore(rateLimitStore, now, RATE_LIMIT_WINDOW_MS);
 
@@ -230,7 +230,7 @@ function rateLimit(ip) {
   return current.count <= RATE_LIMIT_MAX;
 }
 
-function preventDuplicate(submission) {
+export function preventDuplicate(submission) {
   const now = Date.now();
   pruneStore(duplicateStore, now, DUPLICATE_WINDOW_MS);
   const key = [
@@ -245,15 +245,3 @@ function preventDuplicate(submission) {
   duplicateStore.set(key, { firstSeen: now });
   return true;
 }
-
-module.exports = {
-  corsHeaders,
-  hasSpamSignals,
-  isAllowedOrigin,
-  json,
-  normalizeSubmission,
-  parseBody,
-  preventDuplicate,
-  rateLimit,
-  validateSubmission,
-};

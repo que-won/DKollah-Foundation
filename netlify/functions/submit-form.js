@@ -1,6 +1,6 @@
-const { sendSubmissionEmails } = require('./lib/brevo');
-const { storeSubmission } = require('./lib/supabaseRest');
-const {
+import { sendSubmissionEmails } from './lib/brevo.js';
+import { storeSubmission } from './lib/supabaseRest.js';
+import {
   corsHeaders,
   hasSpamSignals,
   isAllowedOrigin,
@@ -10,9 +10,9 @@ const {
   preventDuplicate,
   rateLimit,
   validateSubmission,
-} = require('./lib/submissionUtils');
+} from './lib/submissionUtils.js';
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   const origin = event.headers.origin || event.headers.Origin || '';
   const headers = corsHeaders(origin);
 

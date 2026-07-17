@@ -4,7 +4,7 @@ const brand = {
   accent: '#f59e0b',
 };
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -93,7 +93,7 @@ function baseRows(submission) {
   ].join('');
 }
 
-function templateFor(type, submission) {
+export function templateFor(type, submission) {
   const titleByType = {
     contact: 'New Contact Message',
     volunteer: 'New Volunteer Application',
@@ -120,7 +120,7 @@ function templateFor(type, submission) {
   );
 }
 
-function confirmationTemplate(type, submission) {
+export function confirmationTemplate(type, submission) {
   const subjectByType = {
     contact: 'Thank you for contacting us',
     volunteer: 'Thank you for applying to volunteer',
@@ -156,8 +156,3 @@ function confirmationTemplate(type, submission) {
     ),
   };
 }
-
-module.exports = {
-  confirmationTemplate,
-  templateFor,
-};
