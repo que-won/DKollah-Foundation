@@ -171,7 +171,7 @@
         <article class="about-approach-card">
           <div class="about-approach-card__media">
             <img
-              src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/v1784056929/community-development_37_eyxfot.jpg"
               alt="Community leaders working together"
             />
             <span class="about-approach-card__number" aria-hidden="true">01</span>
@@ -185,7 +185,7 @@
         <article class="about-approach-card">
           <div class="about-approach-card__media">
             <img
-              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80"
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/v1784056908/community-development_6_wddr73.jpg"
               alt="Children and families receiving support"
             />
             <span class="about-approach-card__number" aria-hidden="true">02</span>
@@ -199,7 +199,7 @@
         <article class="about-approach-card">
           <div class="about-approach-card__media">
             <img
-              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80"
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg"
               alt="Team planning sustainable community programs"
             />
             <span class="about-approach-card__number" aria-hidden="true">03</span>
@@ -217,7 +217,7 @@
     <div class="about-vision">
       <div class="about-vision__image" aria-hidden="true">
         <img
-          src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1100&q=80"
+          src="https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg"
           alt=""
         />
       </div>
@@ -475,25 +475,25 @@ const challengeCards = [
     title: 'Education Access',
     text: 'Children are denied the chance to attend school due to financial hardship.',
     to: '/programs',
-    image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
   },
   {
     title: 'Youth & Women Employment',
     text: 'Women and youth struggle with unemployment and lack of vocational opportunities.',
     to: '/programs',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254582/medium-shot-woman-recording-herself_hsenvr.jpg',
   },
   {
     title: 'Health & Sanitation',
     text: 'Communities face preventable diseases from unsafe water and poor sanitation.',
     to: '/programs',
-    image: 'https://images.unsplash.com/photo-1544473244-f6895e69ad8b?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254549/Community_Health_Support_zp3xon.jpg',
   },
   {
     title: 'Safe Housing',
     text: 'Families live in unsafe housing conditions, vulnerable to displacement and instability.',
     to: '/programs',
-    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
   },
 ]
 
@@ -507,7 +507,7 @@ const workItems = [
       'We help children stay in school through scholarships, learning support, school materials, and community partnerships that reduce the financial barriers facing low-income families.',
     to: '/programs',
     actionLabel: 'Support education',
-    image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
   },
   {
     id: 'health-sanitation',
@@ -518,7 +518,7 @@ const workItems = [
       'We promote healthier communities by supporting clean water access, hygiene education, sanitation awareness, and outreach that helps families prevent avoidable illness.',
     to: '/programs',
     actionLabel: 'Improve community health',
-    image: 'https://images.unsplash.com/photo-1544473244-f6895e69ad8b?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
   },
   {
     id: 'youth-women-empowerment',
@@ -529,7 +529,7 @@ const workItems = [
       'We create pathways for women and young people through vocational training, mentorship, entrepreneurship support, and practical skills that lead toward independence.',
     to: '/programs',
     actionLabel: 'Empower youth and women',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
   },
   {
     id: 'home-provision',
@@ -540,7 +540,7 @@ const workItems = [
       'We support vulnerable families with safer housing pathways and stability-focused assistance so children, women, and caregivers can live with dignity and security.',
     to: '/programs',
     actionLabel: 'Help provide safe homes',
-    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner2_obappx.jpg',
   },
 ]
 

@@ -30,9 +30,9 @@ export const programs = [
     ],
     videoUrl: 'https://www.youtube.com/embed/ysz5S6PUM-U',
     gallery: [
-      'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430190/african-children-enjoying-life_oxeetz.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254582/medium-shot-woman-recording-herself_hsenvr.jpg',
     ],
     steps: [
       {
@@ -55,7 +55,7 @@ export const programs = [
     title: 'Health Promotion',
     description:
       'We recognize that good health is essential for individuals and communities to thrive. Our Health Promotion Program is dedicated to improving health awareness, encouraging healthy lifestyles, and increasing access to basic health information and services, particularly for vulnerable and underserved populations.',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254549/Community_Health_Support_zp3xon.jpg',
     overview:
       'Through community health education, disease prevention campaigns, maternal and child health initiatives, mental health awareness, nutrition education, sanitation and hygiene promotion, and partnerships with healthcare providers, we empower individuals to make informed decisions about their health and well-being.',
     impact:
@@ -88,9 +88,9 @@ export const programs = [
     ],
     videoUrl: 'https://www.youtube.com/embed/C0DPdy98e4c',
     gallery: [
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254549/Community_Health_Support_zp3xon.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430138/Banner_ywvagw.jpg',
     ],
     steps: [
       { title: 'Community mapping', description: 'We identify underserved zones and coordinate outreach plans with partners.' },
@@ -104,7 +104,7 @@ export const programs = [
     title: 'Community Development',
     description:
       'We believe that sustainable development begins with empowered communities. Our Community Development Program works to improve the social, economic, and environmental well-being of communities by promoting local participation, strengthening community institutions, and supporting initiatives that address pressing local needs.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782305196/medium-shot-community-working-together.jpg_brev0d.jpg',
     overview:
       'We collaborate with community leaders, local organizations, government institutions, and development partners to implement projects that improve education, healthcare, livelihoods, water and sanitation, environmental sustainability, and social inclusion. Through community engagement, capacity building, volunteerism, and advocacy, we empower individuals and communities to identify challenges, develop local solutions, and take ownership of their development.',
     impact:
@@ -128,9 +128,9 @@ export const programs = [
       },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner7_b6oxmu.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057226/sport_35_xyhsdu.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056960/community-development_33_zacleg.jpg',
     ],
     steps: [
       {
@@ -153,7 +153,7 @@ export const programs = [
     title: 'Youth Empowerment and Skills Development',
     description:
       'We believe that empowered youth are the foundation of a prosperous nation. Our Youth Empowerment & Skills Development Program equips young people with the knowledge, practical skills, and opportunities they need to succeed in today\'s world.',
-    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/sport_25_hcb8rq.jpg',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Youth_Empowerment_yecdkw.png',
     overview:
       'Through vocational training, entrepreneurship development, digital literacy, leadership development, mentorship, career guidance, financial literacy, and life skills training, we help young people build confidence, become self-reliant, and create sustainable livelihoods.',
     impact:
@@ -177,9 +177,9 @@ export const programs = [
       },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254547/woman-teaching-kids-class_aaifua.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254586/adorable-african-black-kids_eviygl.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056961/community-development_34_j3e2ol.jpg',
     ],
     steps: [
       {
@@ -202,7 +202,7 @@ export const programs = [
     title: 'Women & Girls Empowerment',
     description:
       'We are committed to empowering women and girls to realize their full potential and become leaders, innovators, and agents of positive change in their communities. We believe that when women and girls are empowered, families prosper, communities grow stronger, and nations develop.',
-    image: 'https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430195/Impact-Education_u2m5py.png',
     overview:
       'Our Women & Girls Empowerment Program promotes equal opportunities through education, skills development, entrepreneurship, leadership training, mentorship, and advocacy. We support initiatives that enhance economic independence, promote gender equality, protect the rights of women and girls, and increase their participation in decision-making processes at the family, community, and national levels.',
     impact:
@@ -227,9 +227,9 @@ export const programs = [
       },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057096/sport_13_dl8iho.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430550/Banner2_d6fyk9.jpg',
     ],
     steps: [
       {
@@ -252,7 +252,7 @@ export const programs = [
     title: 'Advocacy & Human Rights',
     description:
       'We are committed to promoting justice, equality, and the protection of human rights for all. We believe that every individual deserves to live with dignity, freedom, and equal opportunities regardless of gender, age, disability, ethnicity, religion, or socioeconomic background.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner3_a6anyr.jpg',
     overview:
       'Our Advocacy & Human Rights Program works to raise awareness of fundamental human rights, promote civic education, and advocate for policies and practices that protect the rights and well-being of vulnerable and marginalized populations. Through public awareness campaigns, community dialogues, legal rights education, stakeholder engagement, and strategic partnerships, we empower individuals and communities to understand, claim, and defend their rights.',
     impact:
@@ -275,9 +275,9 @@ export const programs = [
       },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782237547/adorable-african-black-kids.jpg_jqk9bm.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784378020/banners8_d4idi7.jpg',
     ],
     steps: [
       {
@@ -302,7 +302,7 @@ export const projects = [
     slug: 'school-support-program',
     title: 'School Support Program',
     description: 'We help children stay in school with supplies, mentoring, and practical learning support.',
-    coverImage: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
     location: 'Monrovia and rural counties',
     timeline: 'Ongoing',
     status: 'Active',
@@ -316,9 +316,9 @@ export const projects = [
       { title: 'Mentoring', description: 'Volunteer mentors guide students through school challenges and confidence-building activities.' },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430217/Impacts_2_fonf7x.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Youth_Empowerment_yecdkw.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430211/Education_zs0u2l.png',
     ],
   },
   {
@@ -326,7 +326,7 @@ export const projects = [
     slug: 'community-health-outreach',
     title: 'Community Health Outreach',
     description: 'Mobile care and health education bring essential services closer to underserved families.',
-    coverImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430337/Banner4_licprc.jpg',
     location: 'Remote communities',
     timeline: '2024 - Present',
     status: 'Active',
@@ -354,9 +354,9 @@ export const projects = [
       },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
     ],
   },
   {
@@ -364,7 +364,7 @@ export const projects = [
     slug: 'women-enterprise-initiative',
     title: 'Women Enterprise Initiative',
     description: 'Training and support help women build income-generating businesses with confidence.',
-    coverImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
     location: 'Urban and peri-urban communities',
     timeline: '2023 - Present',
     status: 'Active',
@@ -378,9 +378,9 @@ export const projects = [
       { title: 'Growth support', description: 'We provide coaching and access to small capital where possible.' },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Skill_Training_ckqquz.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430449/medium-shot-woman-recording-herself_xryr9v.jpg',
     ],
   },
   {
@@ -388,7 +388,7 @@ export const projects = [
     slug: 'safe-water-access',
     title: 'Safe Water Access',
     description: 'Clean water and sanitation support for rural communities, reducing illness and improving daily life.',
-    coverImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
     location: 'Rural communities',
     timeline: '2024 - Present',
     status: 'Active',
@@ -402,9 +402,9 @@ export const projects = [
       { title: 'Hygiene education', description: 'Families learn better sanitation habits to prevent waterborne illness.' },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1508685096480-969550b7d13b?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1509460913899-0f8a2d0ae6e8?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1514474959185-0e8ef3adad5d?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
     ],
   },
   {
@@ -412,7 +412,7 @@ export const projects = [
     slug: 'youth-leadership-hub',
     title: 'Youth Leadership Hub',
     description: 'A space for young people to build leadership skills, confidence, and community impact through training and mentoring.',
-    coverImage: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
     location: 'City youth centres',
     timeline: '2024 - Present',
     status: 'Active',
@@ -426,9 +426,9 @@ export const projects = [
       { title: 'Volunteer opportunities', description: 'Participants engage in community projects that deepen their leadership experience.' },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1495121605193-b116b5b9c5d6?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430550/Banner2_d6fyk9.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430138/Banner_ywvagw.jpg',
     ],
   },
   {
@@ -436,7 +436,7 @@ export const projects = [
     slug: 'emergency-relief-response',
     title: 'Emergency Relief Response',
     description: 'Rapid support for families affected by crisis, including food, shelter, and essential supplies.',
-    coverImage: 'https://images.unsplash.com/photo-1520697222867-20f5a329af38?w=1200&h=900&fit=crop',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
     location: 'Crisis-affected regions',
     timeline: 'Ongoing',
     status: 'Active',
@@ -450,9 +450,9 @@ export const projects = [
       { title: 'Stabilising support', description: 'Relief assistance helps families move from crisis toward recovery.' },
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1505751660239-1705f18a6d5a?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1520697222867-20f5a329af38?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner7_b6oxmu.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner2_obappx.jpg',
     ],
   },
 ]
@@ -463,7 +463,7 @@ export const impactStories = [
     title: 'Keeping children connected to learning',
     category: 'Education & Capacity Building',
     location: 'Youth Programs',
-    image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
     description:
       'Community volunteers and caregivers are helping children stay engaged in school through mentoring, supplies, and family-centered support.',
     summary:
@@ -481,9 +481,9 @@ export const impactStories = [
       'Over time, attendance improved, the child became more engaged in lessons, and the family felt more connected to the school and the wider support network.',
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner3_a6anyr.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner7_b6oxmu.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
     ],
   },
   {
@@ -491,7 +491,7 @@ export const impactStories = [
     title: 'Health outreach that starts with trust',
     category: 'Health',
     location: 'Community Health',
-    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
     description:
       'Local outreach activities make health messages easier to understand and help families connect with prevention and referral services.',
     summary:
@@ -509,9 +509,9 @@ export const impactStories = [
       'As trust grew, more people began to seek follow-up support and share what they had learned with neighbors, creating a wider ripple effect of awareness.',
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430337/Banner4_licprc.jpg',
     ],
   },
   {
@@ -547,7 +547,7 @@ export const impactStories = [
     title: 'Young leaders shaping local solutions',
     category: 'Youth Empowerment & Skills Development',
     location: 'Youth Programs',
-    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430278/Scholarship_l2iwn1.png',
     description:
       'Youth participants are gaining confidence, organizing peer activities, and contributing to development priorities in their communities.',
     summary:
@@ -565,9 +565,9 @@ export const impactStories = [
       'As the program progressed, participants began leading their own projects and inspiring other young people to get involved.',
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430211/Education_zs0u2l.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430278/Scholarship_l2iwn1.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Skill_Training_ckqquz.png',
     ],
   },
   {
@@ -632,7 +632,7 @@ export const newsItems = [
   {
     id: 1,
     slug: 'community-health-fair-reaches-2000-people',
-    image: 'https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
     title: 'Community Health Fair Reaches 2,000 People',
     excerpt: 'Our latest health initiative brought essential medical services to underserved communities, providing free screenings.',
     content: [
@@ -641,14 +641,14 @@ export const newsItems = [
       'The success of the fair reflected the importance of meeting people where they are and pairing medical outreach with trusted community relationships.',
     ],
     category: 'Health',
-    date: 'Jan 15, 2024',
+    date: 'Jan 15, 2026',
     author: 'DKollah Team',
     highlight: 'The event connected families to screenings and health information in a welcoming, community-centered environment.',
   },
   {
     id: 2,
     slug: 'scholarship-recipients-announced-for-2024',
-    image: 'https://images.unsplash.com/photo-1427504494785-cdcdfe45671?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430278/Scholarship_l2iwn1.png',
     title: 'Scholarship Recipients Announced for 2024',
     excerpt: 'We are thrilled to announce 150 brilliant students who will receive full scholarships for secondary and tertiary education.',
     content: [
@@ -657,14 +657,14 @@ export const newsItems = [
       'The foundation remains committed to backing young people who show promise and determination, especially when financial barriers threaten their future.',
     ],
     category: 'Education',
-    date: 'Jan 10, 2024',
+    date: 'Jan 10, 2026',
     author: 'DKollah Team',
     highlight: 'The scholarships will open doors for students who otherwise may not have had a path to continue their education.',
   },
   {
     id: 3,
     slug: 'womens-entrepreneurship-program-graduates-50',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Youth_Empowerment_yecdkw.png',
     title: "Women's Entrepreneurship Program Graduates 50",
     excerpt: 'Fifty women successfully completed our skills training program and received startup funding to launch their businesses.',
     content: [
@@ -680,7 +680,7 @@ export const newsItems = [
   {
     id: 4,
     slug: 'partnership-with-international-ngo-expands-reach',
-    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
     title: 'Partnership with International NGO Expands Reach',
     excerpt: 'New collaboration will help us extend our programs to five additional regions, impacting thousands more families.',
     content: [
@@ -696,7 +696,7 @@ export const newsItems = [
   {
     id: 5,
     slug: 'tree-planting-initiative-marks-one-million-trees',
-    image: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430190/african-children-enjoying-life_oxeetz.jpg',
     title: 'Tree Planting Initiative Marks One Million Trees',
     excerpt: 'Our environmental conservation program has achieved a milestone, planting one million trees across the region.',
     content: [
@@ -712,7 +712,7 @@ export const newsItems = [
   {
     id: 6,
     slug: 'youth-leadership-summit-concludes-successfully',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430195/Impact-Education_u2m5py.png',
     title: 'Youth Leadership Summit Concludes Successfully',
     excerpt: '300 young leaders participated in our annual summit, learning from mentors and developing advocacy skills.',
     content: [

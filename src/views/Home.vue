@@ -344,7 +344,7 @@
           <!-- Image -->
           <div>
             <img
-              src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
+              src="https://res.cloudinary.com/enlxs7ct/image/upload/v1782430550/Banner2_d6fyk9.jpg"
               alt="Education Program" class="h-full min-h-[360px] w-full object-cover" />
           </div>
 

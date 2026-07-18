@@ -179,7 +179,7 @@ import { defineComponent, h } from 'vue'
 import { impactStories } from '@/data/content'
 
 const heroImage =
-  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80'
+  'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg'
 
 const stats = [
   { value: '25+', label: 'Communities Reached' },
@@ -192,7 +192,7 @@ const featuredStory = {
   title: 'A stronger path for families through local partnership',
   category: 'Community Development',
   location: 'Liberia',
-  image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80',
+  image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
   description:
     'Through community listening sessions, targeted support, and partner coordination, families are gaining better access to learning opportunities, health information, and practical resources that support long-term resilience.',
 }
