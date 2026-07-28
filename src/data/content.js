@@ -575,7 +575,7 @@ export const impactStories = [
     title: 'Women strengthening community resilience',
     category: 'Women & Girls Empowerment',
     location: 'Women Programs',
-    image: 'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
     description:
       'Women-led groups are sharing knowledge, supporting families, and creating pathways for stronger participation in community decisions.',
     summary:
@@ -593,9 +593,9 @@ export const impactStories = [
       'Stronger relationships and collective action helped communities feel more capable of facing challenges together.',
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1089733361836-6d0ea719bc57?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254547/woman-teaching-kids-class_aaifua.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Youth_Empowerment_yecdkw.png',
     ],
   },
   {
@@ -603,7 +603,7 @@ export const impactStories = [
     title: 'Partnerships that turn plans into progress',
     category: 'Advocacy & Human Rights',
     location: 'Community Partnerships',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
     description:
       'Collaboration with local stakeholders helps align resources, reduce duplication, and move community priorities from ideas into action.',
     summary:
@@ -621,8 +621,8 @@ export const impactStories = [
       'The collaborative approach also built trust and shared ownership among the people involved.',
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=900&fit=crop',
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=900&fit=crop',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782305196/medium-shot-community-working-together.jpg_brev0d.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
       'https://images.unsplash.com/photo-1497493292307-31c376b6e479?w=1200&h=900&fit=crop',
     ],
   },
