@@ -537,7 +537,7 @@ const handleSectionClick = (section) => {
   width: min(100%, 720px);
   max-height: min(100%, 760px);
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 5px;
   background: #ffffff;
   box-shadow: 0 32px 80px rgba(11, 37, 77, 0.28);
 }
