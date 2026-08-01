@@ -1,0 +1,85 @@
+input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']),
+textarea,
+select,
+.form-control,
+.form-input {
+  border-color: #d1d5db !important;
+  outline-color: transparent !important;
+}
+
+input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):focus,
+textarea:focus,
+select:focus,
+.form-control:focus,
+.form-input:focus {
+  border-color: #1aaed1 !important;
+  box-shadow: 0 0 0 3px rgba(26, 174, 209, 0.16) !important;
+  outline-color: transparent !important;
+}
+
+input:invalid,
+textarea:invalid,
+select:invalid,
+.form-control:invalid,
+.form-control:user-invalid,
+.form-input:invalid,
+.form-input:user-invalid,
+input[aria-invalid='true'],
+textarea[aria-invalid='true'],
+select[aria-invalid='true'],
+.is-invalid,
+.border-red-500,
+.border-red-600 {
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+
+input:focus:invalid,
+textarea:focus:invalid,
+select:focus:invalid,
+.form-control:focus:invalid,
+.form-control:focus:user-invalid,
+.form-input:focus:invalid,
+.form-input:focus:user-invalid,
+input[aria-invalid='true']:focus,
+textarea[aria-invalid='true']:focus,
+select[aria-invalid='true']:focus,
+.is-invalid:focus,
+.border-red-500:focus,
+.border-red-600:focus {
+  border-color: #1aaed1 !important;
+  box-shadow: 0 0 0 3px rgba(26, 174, 209, 0.16) !important;
+  outline-color: transparent !important;
+}
+
+.search-modal,
+.search-modal-content,
+.search-dialog,
+.search-panel,
+.search-results,
+[role='dialog'][aria-label*='Search'],
+[role='dialog'][aria-labelledby*='search'],
+[class*='search'][class*='modal'],
+[class*='search'][class*='dialog'],
+[class*='search'][class*='panel'],
+[class*='search'][class*='results'] {
+  max-height: min(760px, calc(100vh - 32px));
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.search-modal::-webkit-scrollbar,
+.search-modal-content::-webkit-scrollbar,
+.search-dialog::-webkit-scrollbar,
+.search-panel::-webkit-scrollbar,
+.search-results::-webkit-scrollbar,
+[role='dialog'][aria-label*='Search']::-webkit-scrollbar,
+[role='dialog'][aria-labelledby*='search']::-webkit-scrollbar,
+[class*='search'][class*='modal']::-webkit-scrollbar,
+[class*='search'][class*='dialog']::-webkit-scrollbar,
+[class*='search'][class*='panel']::-webkit-scrollbar,
+[class*='search'][class*='results']::-webkit-scrollbar {
+  display: none;
+}

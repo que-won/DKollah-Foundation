@@ -963,4 +963,23 @@ const handleSubmit = async () => {
     height: 38px;
   }
 }
+.form-control:invalid,
+.form-control:user-invalid,
+input:invalid,
+textarea:invalid,
+select:invalid {
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+
+.form-control:focus:invalid,
+.form-control:focus:user-invalid,
+input:focus:invalid,
+textarea:focus:invalid,
+select:focus:invalid {
+  border-color: #1aaed1 !important;
+  box-shadow: 0 0 0 3px rgba(26, 174, 209, 0.16) !important;
+  outline-color: transparent !important;
+}
 </style>
