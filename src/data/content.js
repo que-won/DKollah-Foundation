@@ -299,11 +299,11 @@ export const programs = [
 export const projects = [
   {
     id: 1,
-    slug: 'school-support-program',
-    title: 'School Support Program',
-    description: 'We help children stay in school with supplies, mentoring, and practical learning support.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
-    location: 'Monrovia and rural counties',
+    slug: 'Sports Tournament',
+    title: 'Unity Sports Tournament',
+    description: 'Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. .',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604335/sport_day_4_tgwksb.jpg',
+    location: 'Nimba County and rural areas',
     timeline: 'Ongoing',
     status: 'Active',
     overview:
@@ -321,140 +321,140 @@ export const projects = [
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430211/Education_zs0u2l.png',
     ],
   },
-  {
-    id: 2,
-    slug: 'community-health-outreach',
-    title: 'Community Health Outreach',
-    description: 'Mobile care and health education bring essential services closer to underserved families.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430337/Banner4_licprc.jpg',
-    location: 'Remote communities',
-    timeline: '2024 - Present',
-    status: 'Active',
-    overview:
-      'Our outreach teams provide health screenings, prevention education, and referrals that connect families to care earlier and more consistently.',
-    impact:
-      'Preventive care and health education reduce avoidable illnesses and strengthen community health systems.',
-    focusAreas: ['Mobile clinics', 'Health education', 'Referral support'],
-    highlights: [
-      { title: 'Screenings', description: 'We deliver basic health screenings and identify needs early.' },
-      { title: 'Local partnerships', description: 'We coordinate with clinics and community health workers to provide follow-up support.' },
-    ],
-    stats: [
-      {
-        icon:
-          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
-        value: '12.1 million',
-        label: 'children were provided with lifesaving prevention of or treatment for under nutrition.',
-      },
-      {
-        icon:
-          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
-        value: '15 million',
-        label: 'children were reached through our essential health services.',
-      },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
-    ],
-  },
-  {
-    id: 3,
-    slug: 'women-enterprise-initiative',
-    title: 'Women Enterprise Initiative',
-    description: 'Training and support help women build income-generating businesses with confidence.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
-    location: 'Urban and peri-urban communities',
-    timeline: '2023 - Present',
-    status: 'Active',
-    overview:
-      'The initiative offers practical training, business coaching, and access to resources so women can grow sustainable livelihoods for themselves and their families.',
-    impact:
-      'Economic empowerment creates stronger households and opens doors to broader community leadership and stability.',
-    focusAreas: ['Entrepreneurship training', 'Microfinance support', 'Business coaching'],
-    highlights: [
-      { title: 'Skills training', description: 'Women learn business basics, budgeting, and customer service through hands-on workshops.' },
-      { title: 'Growth support', description: 'We provide coaching and access to small capital where possible.' },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Skill_Training_ckqquz.png',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430449/medium-shot-woman-recording-herself_xryr9v.jpg',
-    ],
-  },
-  {
-    id: 4,
-    slug: 'safe-water-access',
-    title: 'Safe Water Access',
-    description: 'Clean water and sanitation support for rural communities, reducing illness and improving daily life.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
-    location: 'Rural communities',
-    timeline: '2024 - Present',
-    status: 'Active',
-    overview:
-      'This project brings safe water points, hygiene education, and sanitation improvements to remote villages that need reliable, healthy water access.',
-    impact:
-      'Access to clean water reduces disease, saves families time, and supports better health and school attendance for children.',
-    focusAreas: ['Water access', 'Sanitation training', 'Community hygiene'],
-    highlights: [
-      { title: 'Water kiosks', description: 'New water sources are established in locations with limited access to safe drinking water.' },
-      { title: 'Hygiene education', description: 'Families learn better sanitation habits to prevent waterborne illness.' },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
-    ],
-  },
-  {
-    id: 5,
-    slug: 'youth-leadership-hub',
-    title: 'Youth Leadership Hub',
-    description: 'A space for young people to build leadership skills, confidence, and community impact through training and mentoring.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
-    location: 'City youth centres',
-    timeline: '2024 - Present',
-    status: 'Active',
-    overview:
-      'The hub empowers young people with practical leadership, teamwork, and career readiness skills that strengthen local communities and future opportunity.',
-    impact:
-      'Youth gain confidence, real-world skills, and stronger connections with mentors and civic partners.',
-    focusAreas: ['Leadership training', 'Mentorship', 'Community action'],
-    highlights: [
-      { title: 'Leadership sessions', description: 'Young people take part in workshops that build communication, planning, and problem-solving skills.' },
-      { title: 'Volunteer opportunities', description: 'Participants engage in community projects that deepen their leadership experience.' },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430550/Banner2_d6fyk9.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430138/Banner_ywvagw.jpg',
-    ],
-  },
-  {
-    id: 6,
-    slug: 'emergency-relief-response',
-    title: 'Emergency Relief Response',
-    description: 'Rapid support for families affected by crisis, including food, shelter, and essential supplies.',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
-    location: 'Crisis-affected regions',
-    timeline: 'Ongoing',
-    status: 'Active',
-    overview:
-      'This response project delivers urgent relief assistance to communities facing displacement, natural disasters, or sudden economic hardship.',
-    impact:
-      'Families receive immediate help to stabilize their situation and begin rebuilding with dignity and safety.',
-    focusAreas: ['Emergency aid', 'Shelter support', 'Food distribution'],
-    highlights: [
-      { title: 'Rapid response', description: 'Teams deliver emergency supplies quickly when families need them most.' },
-      { title: 'Stabilising support', description: 'Relief assistance helps families move from crisis toward recovery.' },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner7_b6oxmu.jpg',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner2_obappx.jpg',
-    ],
-  },
+  // {
+  //   id: 2,
+  //   slug: 'community-health-outreach',
+  //   title: 'Community Health Outreach',
+  //   description: 'Mobile care and health education bring essential services closer to underserved families.',
+  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430337/Banner4_licprc.jpg',
+  //   location: 'Remote communities',
+  //   timeline: '2024 - Present',
+  //   status: 'Active',
+  //   overview:
+  //     'Our outreach teams provide health screenings, prevention education, and referrals that connect families to care earlier and more consistently.',
+  //   impact:
+  //     'Preventive care and health education reduce avoidable illnesses and strengthen community health systems.',
+  //   focusAreas: ['Mobile clinics', 'Health education', 'Referral support'],
+  //   highlights: [
+  //     { title: 'Screenings', description: 'We deliver basic health screenings and identify needs early.' },
+  //     { title: 'Local partnerships', description: 'We coordinate with clinics and community health workers to provide follow-up support.' },
+  //   ],
+  //   stats: [
+  //     {
+  //       icon:
+  //         'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
+  //       value: '12.1 million',
+  //       label: 'children were provided with lifesaving prevention of or treatment for under nutrition.',
+  //     },
+  //     {
+  //       icon:
+  //         'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
+  //       value: '15 million',
+  //       label: 'children were reached through our essential health services.',
+  //     },
+  //   ],
+  //   gallery: [
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
+  //   ],
+  // },
+  // {
+  //   id: 3,
+  //   slug: 'women-enterprise-initiative',
+  //   title: 'Women Enterprise Initiative',
+  //   description: 'Training and support help women build income-generating businesses with confidence.',
+  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
+  //   location: 'Urban and peri-urban communities',
+  //   timeline: '2023 - Present',
+  //   status: 'Active',
+  //   overview:
+  //     'The initiative offers practical training, business coaching, and access to resources so women can grow sustainable livelihoods for themselves and their families.',
+  //   impact:
+  //     'Economic empowerment creates stronger households and opens doors to broader community leadership and stability.',
+  //   focusAreas: ['Entrepreneurship training', 'Microfinance support', 'Business coaching'],
+  //   highlights: [
+  //     { title: 'Skills training', description: 'Women learn business basics, budgeting, and customer service through hands-on workshops.' },
+  //     { title: 'Growth support', description: 'We provide coaching and access to small capital where possible.' },
+  //   ],
+  //   gallery: [
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Skill_Training_ckqquz.png',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430253/woman-teaching-kids-class_meijsq.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430449/medium-shot-woman-recording-herself_xryr9v.jpg',
+  //   ],
+  // },
+  // {
+  //   id: 4,
+  //   slug: 'safe-water-access',
+  //   title: 'Safe Water Access',
+  //   description: 'Clean water and sanitation support for rural communities, reducing illness and improving daily life.',
+  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
+  //   location: 'Rural communities',
+  //   timeline: '2024 - Present',
+  //   status: 'Active',
+  //   overview:
+  //     'This project brings safe water points, hygiene education, and sanitation improvements to remote villages that need reliable, healthy water access.',
+  //   impact:
+  //     'Access to clean water reduces disease, saves families time, and supports better health and school attendance for children.',
+  //   focusAreas: ['Water access', 'Sanitation training', 'Community hygiene'],
+  //   highlights: [
+  //     { title: 'Water kiosks', description: 'New water sources are established in locations with limited access to safe drinking water.' },
+  //     { title: 'Hygiene education', description: 'Families learn better sanitation habits to prevent waterborne illness.' },
+  //   ],
+  //   gallery: [
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner4_a3wutw.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg',
+  //   ],
+  // },
+  // {
+  //   id: 5,
+  //   slug: 'youth-leadership-hub',
+  //   title: 'Youth Leadership Hub',
+  //   description: 'A space for young people to build leadership skills, confidence, and community impact through training and mentoring.',
+  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
+  //   location: 'City youth centres',
+  //   timeline: '2024 - Present',
+  //   status: 'Active',
+  //   overview:
+  //     'The hub empowers young people with practical leadership, teamwork, and career readiness skills that strengthen local communities and future opportunity.',
+  //   impact:
+  //     'Youth gain confidence, real-world skills, and stronger connections with mentors and civic partners.',
+  //   focusAreas: ['Leadership training', 'Mentorship', 'Community action'],
+  //   highlights: [
+  //     { title: 'Leadership sessions', description: 'Young people take part in workshops that build communication, planning, and problem-solving skills.' },
+  //     { title: 'Volunteer opportunities', description: 'Participants engage in community projects that deepen their leadership experience.' },
+  //   ],
+  //   gallery: [
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430550/Banner2_d6fyk9.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784065683/Team_nltoi7.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430138/Banner_ywvagw.jpg',
+  //   ],
+  // },
+  // {
+  //   id: 6,
+  //   slug: 'emergency-relief-response',
+  //   title: 'Emergency Relief Response',
+  //   description: 'Rapid support for families affected by crisis, including food, shelter, and essential supplies.',
+  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
+  //   location: 'Crisis-affected regions',
+  //   timeline: 'Ongoing',
+  //   status: 'Active',
+  //   overview:
+  //     'This response project delivers urgent relief assistance to communities facing displacement, natural disasters, or sudden economic hardship.',
+  //   impact:
+  //     'Families receive immediate help to stabilize their situation and begin rebuilding with dignity and safety.',
+  //   focusAreas: ['Emergency aid', 'Shelter support', 'Food distribution'],
+  //   highlights: [
+  //     { title: 'Rapid response', description: 'Teams deliver emergency supplies quickly when families need them most.' },
+  //     { title: 'Stabilising support', description: 'Relief assistance helps families move from crisis toward recovery.' },
+  //   ],
+  //   gallery: [
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner7_b6oxmu.jpg',
+  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner2_obappx.jpg',
+  //   ],
+  // },
 ]
 
 export const impactStories = [

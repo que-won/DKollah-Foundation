@@ -1,10 +1,8 @@
 const projectCardContent = {
   oldTitle: 'School Support Program',
   title: 'Unity Sport Tournament',
-  oldDescription:
-    'We help children stay in school with supplies, mentoring, and practical learning support.',
   description:
-    'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
+    'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
 }
 
 let projectCardObserver

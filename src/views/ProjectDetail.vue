@@ -1,524 +1,471 @@
 <template>
-  <div v-if="project" class="bg-slate-50">
-    <section class="relative isolate overflow-hidden bg-slate-950 text-white">
-      <img
-        :src="project.coverImage"
-        :alt="project.title"
-        class="absolute inset-0 h-full w-full object-cover"
-      />
-      <div class="absolute inset-0 bg-slate-950/70"></div>
-
-      <div class="relative mx-auto flex min-h-[420px] max-w-6xl flex-col justify-end px-6 py-20 sm:px-8 lg:px-16">
-        <RouterLink
-          to="/projects"
-          class="mb-6 inline-flex w-fit items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-        >
-          ← Back to all projects
-        </RouterLink>
-
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Project spotlight</p>
-        <h1 class="mt-3 max-w-3xl text-4xl font-black leading-tight sm:text-5xl">
-{{ project.title }}
-        </h1>
-        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-200">
-          {{ project.description }}
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <span class="rounded-full bg-cyan-400/20 px-4 py-2 text-sm font-semibold text-cyan-200">
-            {{ project.location }}
-          </span>
-          <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100">
-            {{ project.timeline }}
-          </span>
-          <span class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-slate-100">
-            {{ project.status }}
-          </span>
+  <main class="project-detail">
+    <section class="project-hero" :style="heroStyle">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <RouterLink class="back-link" to="/projects">Back to all projects</RouterLink>
+        <p class="eyebrow">Project spotlight</p>
+        <h1>{{ project.title }}</h1>
+        <p class="hero-summary">{{ project.summary }}</p>
+        <div class="project-tags">
+          <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
         </div>
       </div>
     </section>
 
-    <section class="border-t border-slate-200 bg-white">
-      <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <div class="max-w-4xl">
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Project focus</p>
-          <h2 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            {{ project.heroTitle || project.title }}
-          </h2>
-          <p class="mt-6 text-lg leading-8 text-slate-700">
-            {{ project.heroDescription || project.description }}
-          </p>
-          <RouterLink
-            v-if="project.ctaText"
-            :to="project.ctaLink || '/donate'"
-            class="mt-8 inline-flex items-center rounded-full bg-[#0f4b6c] px-6 py-4 text-sm font-semibold text-white shadow-lg transition hover:bg-[#0d4263]"
-          >
-            {{ project.ctaText }}
-          </RouterLink>
-        </div>
-
-        <div v-if="project.stats?.length" class="mt-14 grid gap-6 sm:grid-cols-2">
-          <div
-            v-for="item in project.stats"
-            :key="item.value"
-            class="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm"
-          >
-            <img :src="item.icon" :alt="item.value + ' icon'" class="mx-auto h-16 w-16" />
-            <p class="mt-8 text-5xl font-black leading-none text-slate-900">{{ item.value }}</p>
-            <p class="mt-4 text-base leading-7 text-slate-600">{{ item.label }}</p>
-          </div>
-        </div>
-
-        <div v-if="project.howTitle" class="mt-16 rounded-3xl border border-slate-200 bg-slate-50 p-10">
-          <h3 class="text-3xl font-black text-slate-900">{{ project.howTitle }}</h3>
-          <p class="mt-5 text-lg leading-8 text-slate-700">
-            {{ project.howDescription }}
-          </p>
-        </div>
-      </div>
+    <section class="project-focus section-shell">
+      <p class="eyebrow">Project focus</p>
+      <h2>{{ project.title }}</h2>
+      <p>{{ project.focus }}</p>
     </section>
 
-    <section class="border-t border-slate-200 bg-[#f8fafc]">
-      <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <div class="max-w-4xl">
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Health for children</p>
-          <h2 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-UNITING YOUTH THROUGH SPORT, TEAMWORK, AND PEACEFUL COMPETITION
-          </h2>
-          <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
-Sport gives young people a constructive space to learn discipline, respect, teamwork, and unity.
-          </p>
-          <p class="mt-6 text-lg leading-8 text-slate-700">
-From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.
-          </p>
-          <p class="mt-6 text-lg leading-8 text-slate-700">
-Through organized matches and shared community participation, young people had the opportunity to build confidence, practice leadership, and strengthen relationships across communities. The tournament encouraged healthy competition while reminding participants that teamwork, discipline, and respect can create lasting bonds beyond the playing field.
-          </p>
-          <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
-We believe that when youth are given positive spaces to gather, compete, and grow together, communities become stronger and more peaceful.
-          </p>
-        </div>
-      </div>
+    <section class="project-literature section-shell">
+      <p class="eyebrow">{{ project.detail.kicker }}</p>
+      <h2>{{ project.detail.heading }}</h2>
+      <p v-for="paragraph in project.detail.paragraphs" :key="paragraph">
+        {{ paragraph }}
+      </p>
+      <p class="strong">{{ project.detail.closing }}</p>
     </section>
 
-    <section class="project-overview-section mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-      <div class="project-overview__header max-w-3xl">
-        <p class="project-overview__label">Project overview</p>
-        <h2 class="project-overview__title">
-          What this project is doing
-        </h2>
-        <p class="project-overview__intro">
-          {{ project.overview }}
-        </p>
-      </div>
+    <section class="project-overview section-shell">
+      <p class="eyebrow">Project overview</p>
+      <h2>What this project is doing</h2>
+      <p>{{ project.overview }}</p>
 
-      <div class="project-overview__grid mt-12 gap-10 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start">
-        <div>
-          <div class="project-highlight-grid">
-            <div
-              v-for="item in project.highlights"
-              :key="item.title"
-              class="project-highlight-card"
-            >
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.description }}</p>
-            </div>
-          </div>
-        </div>
+      <div class="overview-grid">
+        <article v-for="card in project.cards" :key="card.title" class="overview-card">
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.text }}</p>
+        </article>
 
-        <aside class="project-impact-panel">
-          <div class="project-impact-panel__content">
-            <p class="project-impact-panel__label">Why it matters</p>
-            <p class="project-impact-panel__text">
-              {{ project.impact }}
-            </p>
-
-            <ul class="project-impact-list">
-              <li v-for="point in project.focusAreas" :key="point" class="project-impact-list__item">
-                <span class="project-impact-list__bullet"></span>
-                <span>{{ point }}</span>
-              </li>
-            </ul>
-          </div>
+        <aside class="why-card">
+          <p class="eyebrow">Why it matters</p>
+          <p>{{ project.why }}</p>
+          <ul>
+            <li v-for="item in project.impact" :key="item">{{ item }}</li>
+          </ul>
         </aside>
       </div>
     </section>
-
-    <section v-if="mediaItems.length" class="border-t border-slate-200 bg-white">
-      <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Project media</p>
-        <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
-          Photos & video
-        </h2>
-
-        <div class="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-          <div>
-            <div class="relative overflow-hidden rounded-3xl bg-slate-950 shadow-lg">
-              <template v-if="activeMedia.type === 'video'">
-                <iframe
-                  :src="activeMedia.src"
-                  :title="`${project.title} video`"
-                  class="h-[420px] w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </template>
-              <template v-else>
-                <img
-                  :src="activeMedia.src"
-                  :alt="`${project.title} gallery image`"
-                  class="h-[420px] w-full object-cover"
-                />
-              </template>
-            </div>
-          </div>
-
-          <div class="grid gap-3">
-            <button
-              v-for="(item, index) in mediaItems"
-              :key="`${item.type}-${index}`"
-              type="button"
-              class="project-media__thumb flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left transition"
-              :class="activeMediaIndex === index ? 'ring-2 ring-[#34c0f7] bg-slate-50' : 'hover:bg-slate-50'"
-              @click="activeMediaIndex = index"
-            >
-              <span class="text-sm font-semibold text-slate-900">{{ item.label }}</span>
-              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0f4b6c] text-xs font-bold text-white">
-                {{ item.type === 'video' ? '▶' : 'IMG' }}
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Related work</p>
-          <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
-            Explore other projects
-          </h2>
-        </div>
-      </div>
-
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        <RouterLink
-          v-for="item in relatedProjects"
-          :key="item.slug"
-          :to="{ name: 'ProjectDetail', params: { slug: item.slug } }"
-          class="project-card group overflow-hidden rounded-3xl bg-white text-slate-900 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
-        >
-          <div class="project-card__image-wrapper relative overflow-hidden">
-            <img
-              :src="item.coverImage"
-              :alt="item.title"
-              class="project-card__image h-56 w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="project-card__label absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-5 py-4 text-white">
-              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">Project</p>
-              <h3 class="mt-2 text-xl font-black leading-tight">{{ item.title }}</h3>
-            </div>
-          </div>
-
-          <div class="project-card__body p-6">
-            <p class="text-sm leading-7 text-slate-600">{{ item.description }}</p>
-            <div class="mt-5 flex items-center justify-between gap-3 text-sm font-semibold text-[#0f4b6c]">
-              <span>View details</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </div>
-        </RouterLink>
-      </div>
-    </section>
-  </div>
-
-  <div v-else class="mx-auto max-w-4xl px-6 py-20 text-center sm:px-8 lg:px-16">
-    <h1 class="text-3xl font-black text-slate-900">Project not found</h1>
-    <p class="mt-4 text-lg text-slate-600">The project you requested is not available yet.</p>
-    <RouterLink to="/projects" class="mt-8 inline-flex rounded-full bg-[#0f4b6c] px-6 py-3 text-sm font-semibold text-white">
-      Return to projects
-    </RouterLink>
-  </div>
+  </main>
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { nextTick, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { projects } from '@/data/content'
 
 const route = useRoute()
 
-const unitySportTextReplacements = new Map([
-  ['HEALTH FOR CHILDREN', 'UNITY SPORT TOURNAMENT'],
-  ['Health for children', 'Unity Sport Tournament'],
-  ['Health For Children', 'Unity Sport Tournament'],
-  [
-    'This project combines educational materials, counseling, and community engagement so children can remain enrolled and supported through every stage of learning.',
-    'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.'
-  ],
-  [
-    'This project combines educational materials, counseling, and community engagement',
-    'This project combines organized sports, youth engagement, and community participation'
-  ],
-  [
-    'children can remain enrolled and supported through every stage of learning.',
-    'young people can build confidence, teamwork, discipline, and peaceful relationships.'
-  ],
-  ['Student support', 'Tournament support'],
-  [
-    'We provide books, stationery, and learning tools for children facing financial barriers.',
-    'We organize safe, structured games that give young people a positive space to compete, connect, and grow together.'
-  ],
-  ['Mentoring', 'Youth mentorship'],
-  [
-    'Volunteer mentors guide students through school challenges and confidence-building activities.',
-    'Volunteers and community leaders guide participants through teamwork, discipline, leadership, and confidence-building activities.'
-  ],
-  [
-    'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
-    'Community sports help young people build confidence, form positive relationships, and stay engaged in healthy, peaceful activities.'
-  ],
-  [
-    'Consistent school support helps reduce dropout rates, increase confidence,',
-    'Community sports help young people build confidence, form positive relationships,'
-  ],
-  [
-    'and create better opportunities for children and their families.',
-    'and stay engaged in healthy, peaceful activities.'
-  ],
-  ['School supplies', 'Teamwork'],
-  ['Learning support', 'Healthy competition']
-])
+const defaultHero =
+  'https://res.cloudinary.com/enlxs7ct/image/upload/v1785613092/sport_banner_m6wva8.png'
 
-onMounted(async () => {
-  await nextTick()
-
-  if (!document.body.textContent?.includes('Unity Sport Tournament')) return
-
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-  let node = walker.nextNode()
-
-  while (node) {
-    unitySportTextReplacements.forEach((replacement, original) => {
-      if (node.nodeValue?.includes(original)) {
-        node.nodeValue = node.nodeValue.replace(original, replacement)
+const projects = [
+  {
+    slug: 'unity-sport-tournament',
+    aliases: ['unity-sports-tournament', 'sport-tournament', 'unity-sport'],
+    title: 'Unity Sport Tournament',
+    summary:
+      'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
+    focus:
+      'The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
+    image: defaultHero,
+    tags: ['Monrovia and rural counties', 'Ongoing', 'Active'],
+    detail: {
+      kicker: 'Unity Sport Tournament',
+      heading: 'Uniting youth through sport, teamwork, and peaceful competition',
+      paragraphs: [
+        'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
+        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance throughout the tournament. These awards celebrated not only athletic achievement, but also discipline, teamwork, and the positive spirit shown by the participants.',
+        'The event was proudly sponsored by Mr. Daniel Y. Kollah, CEO and Executive Director of the Foundation, whose vision and support made the tournament possible. His commitment ensured that the gathering was not only a sporting success but also a meaningful celebration of community spirit, leaving a lasting impact on the people of Nimba.'
+      ],
+      closing:
+        'The Unity Sport Tournament stands as a reminder that sport can bring people together, strengthen relationships, and inspire lasting peace across communities.'
+    },
+    overview:
+      'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.',
+    cards: [
+      {
+        title: 'Awards and recognition',
+        text: 'Participating teams and athletes were honored with trophies and cash prizes for their dedication, discipline, and performance.'
+      },
+      {
+        title: 'Community celebration',
+        text: 'The tournament brought citizens together around peace, cooperation, social cohesion, and shared pride in Nimba County.'
       }
-    })
+    ],
+    why:
+      'Community sports help young people and residents build positive relationships while celebrating discipline, performance, and unity.',
+    impact: ['Peace building', 'Athlete recognition', 'Community unity']
+  },
+  // {
+  //   slug: 'education-support',
+  //   aliases: ['education', 'school-support', 'student-support'],
+  //   title: 'Education Support',
+  //   summary:
+  //     'Education support helps children stay in school by reducing the financial and social barriers that keep families from sustaining learning.',
+  //   focus:
+  //     'This project supports vulnerable students with learning materials, encouragement, and community follow-up so they can remain enrolled and motivated.',
+  //   image: defaultHero,
+  //   tags: ['Children and youth', 'Education', 'Community support'],
+  //   detail: {
+  //     kicker: 'Education for children',
+  //     heading: 'Keeping children learning, confident, and supported',
+  //     paragraphs: [
+  //       'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child’s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
+  //       'The project also recognizes that education is not only about materials. Children need encouragement, role models, and a community that believes in their future. Through mentoring and family engagement, students receive support that strengthens confidence and helps them stay committed to learning.',
+  //       'By helping children remain in school, the project contributes to long-term opportunity for families and communities. Every child who continues learning gains a stronger chance to build skills, make informed choices, and participate meaningfully in society.'
+  //     ],
+  //     closing:
+  //       'A child who is supported in school is better prepared to build a stable, hopeful future.'
+  //   },
+  //   overview:
+  //     'This project combines school materials, mentoring, and family engagement so children can remain enrolled and supported through every stage of learning.',
+  //   cards: [
+  //     {
+  //       title: 'Student support',
+  //       text: 'We provide books, stationery, and learning tools for children facing financial barriers.'
+  //     },
+  //     {
+  //       title: 'Mentoring',
+  //       text: 'Volunteer mentors guide students through school challenges and confidence-building activities.'
+  //     }
+  //   ],
+  //   why:
+  //     'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
+  //   impact: ['School supplies', 'Learning support', 'Mentorship']
+  // },
+  // {
+  //   slug: 'health-for-children',
+  //   aliases: ['children-health', 'health', 'healthy-start'],
+  //   title: 'Health for Children',
+  //   summary:
+  //     'Health support protects children by improving access to basic care, prevention, and community awareness.',
+  //   focus:
+  //     'This project helps families understand and respond to preventable health challenges affecting children.',
+  //   image: defaultHero,
+  //   tags: ['Children', 'Health', 'Prevention'],
+  //   detail: {
+  //     kicker: 'Health for children',
+  //     heading: 'Helping children grow with care, protection, and dignity',
+  //     paragraphs: [
+  //       'Children are most vulnerable when families lack access to basic healthcare, nutrition information, and prevention services. The Health for Children project focuses on practical community support that helps parents and caregivers make safer, healthier choices for children.',
+  //       'The work includes awareness, outreach, and referrals where possible, especially for families who may not know when to seek care or how to prevent common health risks. By meeting communities with clear information, the project helps reduce avoidable harm.',
+  //       'Good health gives children the strength to learn, play, and participate in family and community life. Supporting children’s health is therefore a direct investment in education, resilience, and long-term wellbeing.'
+  //     ],
+  //     closing:
+  //       'Every child deserves the chance to grow in a healthy environment with the care and protection they need.'
+  //   },
+  //   overview:
+  //     'This project combines community health awareness, caregiver education, and basic support so children can grow safer and healthier.',
+  //   cards: [
+  //     {
+  //       title: 'Health awareness',
+  //       text: 'We share practical information that helps families prevent common childhood health risks.'
+  //     },
+  //     {
+  //       title: 'Caregiver support',
+  //       text: 'We encourage parents and guardians to recognize early warning signs and seek timely care.'
+  //     }
+  //   ],
+  //   why:
+  //     'Preventive health support helps families protect children before small problems become serious emergencies.',
+  //   impact: ['Prevention', 'Caregiver education', 'Child wellbeing']
+  // },
+  // {
+  //   slug: 'community-empowerment',
+  //   aliases: ['community-development', 'empowerment', 'youth-empowerment'],
+  //   title: 'Community Empowerment',
+  //   summary:
+  //     'Community empowerment strengthens local capacity by helping people organize around shared needs and practical solutions.',
+  //   focus:
+  //     'This project works with residents, volunteers, and local leaders to support initiatives that improve everyday life.',
+  //   image: defaultHero,
+  //   tags: ['Community', 'Leadership', 'Development'],
+  //   detail: {
+  //     kicker: 'Community empowerment',
+  //     heading: 'Building stronger communities through participation and shared responsibility',
+  //     paragraphs: [
+  //       'Sustainable development begins when communities are part of shaping the solutions that affect them. The Community Empowerment project supports local participation, encourages leadership, and helps residents organize around practical needs.',
+  //       'The project creates space for dialogue, volunteer action, and collaboration between community members and local leaders. This approach helps people identify priorities, mobilize available resources, and take ownership of progress.',
+  //       'Empowerment is not a one-time activity. It grows through trust, consistency, and the belief that every person has something valuable to contribute to the wellbeing of the community.'
+  //     ],
+  //     closing:
+  //       'When communities are organized and included, development becomes more practical, trusted, and lasting.'
+  //   },
+  //   overview:
+  //     'This project combines local leadership, volunteer engagement, and community dialogue to strengthen shared responsibility and action.',
+  //   cards: [
+  //     {
+  //       title: 'Local leadership',
+  //       text: 'We encourage residents and leaders to work together on priorities that matter to the community.'
+  //     },
+  //     {
+  //       title: 'Volunteer action',
+  //       text: 'We support practical service activities that bring people together around common goals.'
+  //     }
+  //   ],
+  //   why:
+  //     'Community-led action builds trust, ownership, and stronger local systems for long-term development.',
+  //   impact: ['Leadership', 'Participation', 'Shared responsibility']
+  // }
+]
 
-    node = walker.nextNode()
-  }
-})
-const project = computed(() => projects.find((item) => item.slug === route.params.slug) || null)
+const normalizeSlug = (value = '') =>
+  value
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
 
-const mediaItems = computed(() => {
-  if (!project.value) return []
-  const items = []
+const titleFromSlug = (slug) =>
+  slug
+    .split('-')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
 
-  if (project.value.videoUrl) {
-    items.push({ type: 'video', src: project.value.videoUrl, label: 'Video' })
-  }
-
-  project.value.gallery?.forEach((image, index) => {
-    items.push({ type: 'image', src: image, label: `Photo ${index + 1}` })
-  })
-
-  return items
-})
-
-const activeMediaIndex = ref(0)
-
-const activeMedia = computed(() => {
-  if (!mediaItems.value.length) {
-    return { type: 'image', src: project.value?.coverImage || '' }
-  }
-
-  return mediaItems.value[activeMediaIndex.value] || mediaItems.value[0]
-})
-
-const relatedProjects = computed(() => {
-  if (!project.value) return projects.slice(0, 3)
-  return projects.filter((item) => item.slug !== project.value.slug).slice(0, 3)
-})
-
-watch(
-  () => route.params.slug,
-  () => {
-    activeMediaIndex.value = 0
-  }
+const currentSlug = computed(() =>
+  normalizeSlug(route.params.slug || route.params.id || route.params.project || '')
 )
+
+const project = computed(() => {
+  const match = projects.find(
+    (item) => item.slug === currentSlug.value || item.aliases.includes(currentSlug.value)
+  )
+
+  if (match) return match
+
+  const title = titleFromSlug(currentSlug.value) || 'Community Project'
+
+  return {
+    slug: currentSlug.value || 'community-project',
+    aliases: [],
+    title: 'Unity Sports Tournament',
+    summary:
+      'Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. ',
+    focus:
+      'The project is shaped around the people it serves, with attention to dignity, inclusion, and sustainable community benefit.',
+    image: defaultHero,
+    tags: ['Community support', 'Active', 'DKOLLAH Foundation'],
+    detail: {
+      kicker: title,
+      heading: `Strengthening communities through ${title.toLowerCase()}`,
+      paragraphs: [
+        'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
+        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance. The event was proudly sponsored by Mr. Daniel Y. Kollah, CEO and Executive Director of the Foundation, whose vision and support made the tournament possible. His commitment ensured that the gathering was not only a sporting success but also a meaningful celebration of community spirit, leaving a lasting impact on the people of Nimba.',
+        'By focusing on local realities, the project helps families, children, youth, and community leaders work toward stronger outcomes together.'
+      ],
+      closing:
+        'The Unity Sport Tournament stands as a reminder that sport can bring people together, strengthen relationships, and inspire lasting peace across communities.'
+    },
+    overview:
+      'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.',
+    cards: [
+      {
+        title: 'Practical support',
+        text: 'We provide resources, guidance, and encouragement so children and families can participate fully in the project.'
+      },
+      {
+        title: 'Community participation',
+        text: 'We work with local leaders, volunteers, and residents to ensure the project reflects community priorities and needs.'
+      }
+    ],
+    why:
+      'Community-led action builds trust, ownership, and stronger local systems for long-term development.',
+    impact: ['Peace building', 'Athlete recognition', 'Community unity']
+  }
+})
+
+const heroStyle = computed(() => ({
+  backgroundImage: `url("${project.value.image || defaultHero}")`
+}))
 </script>
 
 <style scoped>
-.project-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: #ffffff;
-  min-height: 420px;
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+.project-detail {
+  background: #f6f9fc;
+  color: #001d3d;
 }
 
-.project-card__image-wrapper {
+.project-hero {
   position: relative;
-  min-height: 280px;
-  border-radius: 1.25rem;
-  overflow: hidden;
-}
-
-.project-card__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.project-card__label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1rem 1.25rem;
-  background: linear-gradient(180deg, rgba(15, 75, 108, 0) 0%, rgba(15, 75, 108, 0.92) 100%);
-}
-
-.project-card__body {
-  display: grid;
-  gap: 1rem;
-  padding: 1.5rem;
-}
-
-.project-overview-section {
-  position: relative;
-  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
-}
-
-.project-overview__label {
-  margin: 0;
-  color: #0f4b6c;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
-.project-overview__title {
-  margin: 1rem 0 0;
-  font-size: clamp(2.5rem, 3vw, 3.5rem);
-  line-height: 1.02;
-  font-weight: 900;
-  color: #082441;
-}
-
-.project-overview__intro {
-  margin: 1.25rem 0 0;
-  max-width: 48rem;
-  color: #334155;
-  font-size: 1.05rem;
-  line-height: 1.85;
-}
-
-.project-overview__grid {
-  display: grid;
-}
-
-.project-highlight-grid {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.project-highlight-card {
-  border-radius: 1.75rem;
-  background: #ffffff;
-  border: 1px solid rgba(15, 75, 108, 0.1);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
-  padding: 2rem;
-}
-
-.project-highlight-card h3 {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: #081a2d;
-}
-
-.project-highlight-card p {
-  margin: 1rem 0 0;
-  color: #475569;
-  font-size: 1rem;
-  line-height: 1.75;
-}
-
-.project-impact-panel {
-  position: sticky;
-  top: 6rem;
-}
-
-.project-impact-panel__content {
-  border-radius: 2rem;
-  background: #0f4b6c;
-  padding: 2rem;
-  color: #ffffff;
-  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
-}
-
-.project-impact-panel__label {
-  display: block;
-  margin: 0 0 1rem;
-  color: #7dd3fc;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
-.project-impact-panel__text {
-  margin: 0;
-  color: #e2eff9;
-  font-size: 1rem;
-  line-height: 1.85;
-}
-
-.project-impact-list {
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 1rem;
-}
-
-.project-impact-list__item {
+  min-height: 430px;
   display: flex;
-  align-items: start;
-  gap: 0.85rem;
-  color: #dbeafe;
-  font-size: 0.95rem;
+  align-items: end;
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 29, 61, 0.88), rgba(0, 29, 61, 0.45));
+}
+
+.hero-content,
+.section-shell {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 92px 0 64px;
+  color: #fff;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 26px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #0077a8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-content .eyebrow {
+  color: #7ed5ef;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 1.02;
+}
+
+h2 {
+  max-width: 820px;
+  margin-bottom: 18px;
+  font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+  line-height: 1.08;
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+p {
+  max-width: 820px;
+  color: #14395b;
   line-height: 1.8;
 }
 
-.project-impact-list__bullet {
-  flex-shrink: 0;
-  margin-top: 0.35rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 9999px;
-  background: #7dd3fc;
+.hero-summary {
+  color: #fff;
+  font-weight: 600;
 }
 
-.project-media__thumb {
-  min-height: 5.5rem;
-  transition: box-shadow 0.2s ease;
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
 }
 
-.project-media__thumb:hover {
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+.project-tags span {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
-.project-media__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.section-shell {
+  padding: 72px 0;
+}
+
+.project-focus {
+  background: #fff;
+}
+
+.project-literature {
+  border-top: 1px solid #d9e4ef;
+}
+
+.project-literature .strong {
+  font-weight: 800;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.65fr);
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.overview-card,
+.why-card {
+  border: 1px solid #dce7f0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 29, 61, 0.06);
+}
+
+.overview-card:nth-child(2) {
+  grid-column: 1;
+}
+
+.why-card {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  background: #075274;
+}
+
+.why-card .eyebrow,
+.why-card p,
+.why-card li {
+  color: #fff;
+}
+
+.why-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding-left: 18px;
+}
+
+@media (max-width: 760px) {
+  .hero-content,
+  .section-shell {
+    width: min(100% - 32px, 1080px);
+  }
+
+  .project-hero {
+    min-height: 520px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-card:nth-child(2),
+  .why-card {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
 </style>
