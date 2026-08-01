@@ -28,6 +28,35 @@
       <p class="strong">{{ project.detail.closing }}</p>
     </section>
 
+    <section class="project-media section-shell">
+      <p class="eyebrow">Project media</p>
+      <h2>Photos and video</h2>
+
+      <div class="media-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <iframe
+              v-if="project.media.videoUrl"
+              :src="project.media.videoUrl"
+              :title="`${project.title} video`"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <img v-else :src="project.media.videoPoster" :alt="`${project.title} video preview`" />
+          </div>
+          <h3>{{ project.media.videoTitle }}</h3>
+          <p>{{ project.media.videoText }}</p>
+        </article>
+
+        <div class="photo-grid">
+          <figure v-for="photo in project.media.photos" :key="photo.src" class="photo-card">
+            <img :src="photo.src" :alt="photo.alt" />
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="project-overview section-shell">
       <p class="eyebrow">Project overview</p>
       <h2>What this project is doing</h2>
@@ -48,6 +77,59 @@
         </aside>
       </div>
     </section>
+
+    <section class="related-section section-shell">
+      <div>
+        <p class="eyebrow">Related projects</p>
+        <h2>Explore more work</h2>
+      </div>
+
+      <div class="link-card-grid">
+        <RouterLink
+          v-for="related in relatedProjects"
+          :key="related.slug"
+          class="project-link-card"
+          :to="`/projects/${related.slug}`"
+        >
+          <div class="project-card-image">
+            <img :src="related.image || bannerBySlug[related.slug] || defaultHero" :alt="related.title" />
+            <div class="project-card-overlay">
+              <span>Project</span>
+              <h3>{{ related.title }}</h3>
+            </div>
+          </div>
+          <p>{{ related.summary }}</p>
+          <div class="card-action">
+            <strong>View details</strong>
+            <span aria-hidden="true">→</span>
+          </div>
+        </RouterLink>
+      </div>
+    </section>
+
+    <section class="support-section section-shell">
+      <div>
+        <p class="eyebrow">Support this work</p>
+        <h2>Stand with the community</h2>
+      </div>
+
+      <div class="link-card-grid">
+        <a v-for="link in project.supportLinks" :key="link.title" class="project-link-card" :href="link.href">
+          <div class="project-card-image">
+            <img :src="link.image || bannerForProject" :alt="link.title" />
+            <div class="project-card-overlay">
+              <span>{{ link.kicker }}</span>
+              <h3>{{ link.title }}</h3>
+            </div>
+          </div>
+          <p>{{ link.text }}</p>
+          <div class="card-action">
+            <strong>Learn more</strong>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -58,7 +140,48 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const defaultHero =
-  'https://res.cloudinary.com/enlxs7ct/image/upload/v1785613092/sport_banner_m6wva8.png'
+  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80'
+
+const projectBanners = {
+  unitySport:
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785613092/sport_banner_m6wva8.png',
+  slippersDonation:
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604326/26_celebration_10_fkuowc.jpg',
+  education:
+    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80',
+  health:
+    'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80',
+  community:
+    'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1600&q=80'
+}
+
+const bannerBySlug = {
+  'unity-sport-tournament': projectBanners.unitySport,
+  'unity-sports-tournament': projectBanners.unitySport,
+  'children-slippers-donation': projectBanners.slippersDonation,
+  'slippers-donation': projectBanners.slippersDonation,
+  'education-support': projectBanners.education,
+  education: projectBanners.education,
+  'health-for-children': projectBanners.health,
+  health: projectBanners.health,
+  'community-empowerment': projectBanners.community,
+  empowerment: projectBanners.community
+}
+
+const defaultSupportLinks = [
+  {
+    kicker: 'Give',
+    title: 'Support a project',
+    text: 'Help DKOLLAH Foundation continue practical community work for children, youth, and families.',
+    href: '/donate'
+  },
+  {
+    kicker: 'Partner',
+    title: 'Join the mission',
+    text: 'Connect with the Foundation to support outreach, sponsorships, volunteer work, and local impact.',
+    href: '/volunteer'
+  }
+]
 
 const projects = [
   {
@@ -69,34 +192,113 @@ const projects = [
       'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
     focus:
       'The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
-    image: defaultHero,
-    tags: ['Monrovia and rural counties', 'Ongoing', 'Active'],
+    image: projectBanners.unitySport,
+    tags: ['Gbehyi Guawin, Nimba', 'July 12-26, 2026', 'Community unity'],
+    media: {
+      videoUrl: '',
+      videoPoster: projectBanners.unitySport,
+      videoTitle: 'Unity Sport Tournament highlights',
+      videoText:
+        'A visual space for tournament highlights, team moments, awards, and community celebration.',
+      photos: [
+        {
+          src: projectBanners.unitySport,
+          alt: 'Football players celebrating during a community tournament',
+          caption: 'Sport bringing youth and community members together'
+        },
+        {
+          src: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604254/sport_day_19_eu4lpp.jpg',
+          alt: 'Football team gathered on a field',
+          caption: 'Teamwork, discipline, and peaceful competition'
+        }
+      ]
+    },
     detail: {
       kicker: 'Unity Sport Tournament',
       heading: 'Uniting youth through sport, teamwork, and peaceful competition',
       paragraphs: [
         'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
-        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance throughout the tournament. These awards celebrated not only athletic achievement, but also discipline, teamwork, and the positive spirit shown by the participants.',
+        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance. These awards celebrated not only athletic achievement, but also discipline, teamwork, and the positive spirit shown throughout the tournament.',
         'The event was proudly sponsored by Mr. Daniel Y. Kollah, CEO and Executive Director of the Foundation, whose vision and support made the tournament possible. His commitment ensured that the gathering was not only a sporting success but also a meaningful celebration of community spirit, leaving a lasting impact on the people of Nimba.'
       ],
       closing:
         'The Unity Sport Tournament stands as a reminder that sport can bring people together, strengthen relationships, and inspire lasting peace across communities.'
     },
     overview:
-      'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.',
+      'This project used sport to bring youth and community members together for peace, cooperation, social cohesion, recognition, and shared pride in Nimba County.',
     cards: [
       {
         title: 'Awards and recognition',
-        text: 'Participating teams and athletes were honored with trophies and cash prizes for their dedication, discipline, and performance.'
+        text: 'Participating teams and athletes were honored with trophies and cash prizes for their dedication and performance.'
       },
       {
         title: 'Community celebration',
-        text: 'The tournament brought citizens together around peace, cooperation, social cohesion, and shared pride in Nimba County.'
+        text: 'The tournament brought citizens together around unity, cooperation, and community spirit.'
       }
     ],
     why:
       'Community sports help young people and residents build positive relationships while celebrating discipline, performance, and unity.',
-    impact: ['Peace building', 'Athlete recognition', 'Community unity']
+    impact: ['Peace building', 'Athlete recognition', 'Community unity'],
+    related: ['children-slippers-donation', 'community-empowerment'],
+    supportLinks: defaultSupportLinks
+  },
+  {
+    slug: 'children-slippers-donation',
+    aliases: ['slippers-donation', 'gbehyi-guawin-slippers-donation', 'children-donation'],
+    title: 'Children Slippers Donation',
+    summary:
+      'On July 26, 2026, children in Gbehyi Guawin, Nimba received a special donation of slippers as the Unity Sport Tournament concluded.',
+    focus:
+      'The donation extended the spirit of compassion beyond the games, ensuring the tournament touched lives both on and off the field.',
+    image: projectBanners.slippersDonation,
+    tags: ['Gbehyi Guawin, Nimba', 'July 26, 2026', 'Children support'],
+    media: {
+      videoUrl: '',
+      videoPoster: projectBanners.slippersDonation,
+      videoTitle: 'Children slippers donation story',
+      videoText:
+        'A visual space for the July 26 donation, showing the children, families, and community spirit around the gift.',
+      photos: [
+        {
+          src: projectBanners.slippersDonation,
+          alt: 'Children smiling together',
+          caption: 'Children receiving care and attention beyond the tournament'
+        },
+        {
+          src: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604322/26_celebration_9_woy1wn.jpg',
+          alt: 'Children gathered in a community setting',
+          caption: 'Compassion, dignity, and practical community support'
+        }
+      ]
+    },
+    detail: {
+      kicker: 'Children support',
+      heading: 'Extending compassion beyond the tournament field',
+      paragraphs: [
+        'The Unity Sport Tournament concluded with a heartfelt gesture on July 26, 2026, as children in Gbehyi Guawin, Nimba received a special donation of slippers. This gift extended the spirit of compassion beyond the games, ensuring the event touched lives both on and off the field.',
+        'For the children who received the donation, the slippers represented more than a simple gift. They were a sign of care, dignity, and inclusion, reminding families that the Foundation\'s work is rooted in practical support as well as community celebration.',
+        'The initiative was made possible through the generous support of Mr. Daniel Y. Kollah, CEO and Executive Director of the DKOLLAH Foundation, whose vision and sponsorship transformed the tournament into a memorable celebration of unity, recognition, and community upliftment.'
+      ],
+      closing:
+        'By pairing sport with direct support for children, the Foundation helped turn a community event into a lasting act of kindness.'
+    },
+    overview:
+      'This project provided slippers to children in Gbehyi Guawin, extending the Unity Sport Tournament\'s impact through compassion, dignity, and practical community care.',
+    cards: [
+      {
+        title: 'Children reached',
+        text: 'Children received slippers as a practical gift that supported dignity, comfort, and care beyond the tournament activities.'
+      },
+      {
+        title: 'Sponsored support',
+        text: 'Mr. Daniel Y. Kollah\'s sponsorship helped transform the event into a broader celebration of unity and community upliftment.'
+      }
+    ],
+    why:
+      'Small acts of practical support can leave a meaningful impact when they are delivered with compassion and community purpose.',
+    impact: ['Child dignity', 'Community compassion', 'Practical support'],
+    related: ['unity-sport-tournament', 'community-empowerment'],
+    supportLinks: defaultSupportLinks
   },
   // {
   //   slug: 'education-support',
@@ -106,13 +308,31 @@ const projects = [
   //     'Education support helps children stay in school by reducing the financial and social barriers that keep families from sustaining learning.',
   //   focus:
   //     'This project supports vulnerable students with learning materials, encouragement, and community follow-up so they can remain enrolled and motivated.',
-  //   image: defaultHero,
+  //   image: projectBanners.education,
   //   tags: ['Children and youth', 'Education', 'Community support'],
+  //   media: {
+  //     videoUrl: '',
+  //     videoPoster: projectBanners.education,
+  //     videoTitle: 'Education support story',
+  //     videoText: 'A visual space for classroom support, student encouragement, and learning materials.',
+  //     photos: [
+  //       {
+  //         src: projectBanners.education,
+  //         alt: 'Students learning in a classroom',
+  //         caption: 'Helping children remain enrolled and prepared to learn'
+  //       },
+  //       {
+  //         src: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
+  //         alt: 'Books and classroom materials',
+  //         caption: 'Learning materials that reduce school barriers'
+  //       }
+  //     ]
+  //   },
   //   detail: {
   //     kicker: 'Education for children',
   //     heading: 'Keeping children learning, confident, and supported',
   //     paragraphs: [
-  //       'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child’s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
+  //       'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child\'s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
   //       'The project also recognizes that education is not only about materials. Children need encouragement, role models, and a community that believes in their future. Through mentoring and family engagement, students receive support that strengthens confidence and helps them stay committed to learning.',
   //       'By helping children remain in school, the project contributes to long-term opportunity for families and communities. Every child who continues learning gains a stronger chance to build skills, make informed choices, and participate meaningfully in society.'
   //     ],
@@ -133,7 +353,9 @@ const projects = [
   //   ],
   //   why:
   //     'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
-  //   impact: ['School supplies', 'Learning support', 'Mentorship']
+  //   impact: ['School supplies', 'Learning support', 'Mentorship'],
+  //   related: ['children-slippers-donation', 'community-empowerment'],
+  //   supportLinks: defaultSupportLinks
   // },
   // {
   //   slug: 'health-for-children',
@@ -143,15 +365,33 @@ const projects = [
   //     'Health support protects children by improving access to basic care, prevention, and community awareness.',
   //   focus:
   //     'This project helps families understand and respond to preventable health challenges affecting children.',
-  //   image: defaultHero,
+  //   image: projectBanners.health,
   //   tags: ['Children', 'Health', 'Prevention'],
+  //   media: {
+  //     videoUrl: '',
+  //     videoPoster: projectBanners.health,
+  //     videoTitle: 'Health outreach story',
+  //     videoText: 'A visual space for caregiver education, prevention outreach, and health support.',
+  //     photos: [
+  //       {
+  //         src: projectBanners.health,
+  //         alt: 'Healthcare worker supporting a patient',
+  //         caption: 'Community awareness that helps protect children'
+  //       },
+  //       {
+  //         src: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
+  //         alt: 'Health worker with a child',
+  //         caption: 'Caregiver education and timely prevention'
+  //       }
+  //     ]
+  //   },
   //   detail: {
   //     kicker: 'Health for children',
   //     heading: 'Helping children grow with care, protection, and dignity',
   //     paragraphs: [
   //       'Children are most vulnerable when families lack access to basic healthcare, nutrition information, and prevention services. The Health for Children project focuses on practical community support that helps parents and caregivers make safer, healthier choices for children.',
   //       'The work includes awareness, outreach, and referrals where possible, especially for families who may not know when to seek care or how to prevent common health risks. By meeting communities with clear information, the project helps reduce avoidable harm.',
-  //       'Good health gives children the strength to learn, play, and participate in family and community life. Supporting children’s health is therefore a direct investment in education, resilience, and long-term wellbeing.'
+  //       'Good health gives children the strength to learn, play, and participate in family and community life. Supporting children\'s health is therefore a direct investment in education, resilience, and long-term wellbeing.'
   //     ],
   //     closing:
   //       'Every child deserves the chance to grow in a healthy environment with the care and protection they need.'
@@ -170,7 +410,9 @@ const projects = [
   //   ],
   //   why:
   //     'Preventive health support helps families protect children before small problems become serious emergencies.',
-  //   impact: ['Prevention', 'Caregiver education', 'Child wellbeing']
+  //   impact: ['Prevention', 'Caregiver education', 'Child wellbeing'],
+  //   related: ['education-support', 'children-slippers-donation'],
+  //   supportLinks: defaultSupportLinks
   // },
   // {
   //   slug: 'community-empowerment',
@@ -180,8 +422,26 @@ const projects = [
   //     'Community empowerment strengthens local capacity by helping people organize around shared needs and practical solutions.',
   //   focus:
   //     'This project works with residents, volunteers, and local leaders to support initiatives that improve everyday life.',
-  //   image: defaultHero,
+  //   image: projectBanners.community,
   //   tags: ['Community', 'Leadership', 'Development'],
+  //   media: {
+  //     videoUrl: '',
+  //     videoPoster: projectBanners.community,
+  //     videoTitle: 'Community empowerment story',
+  //     videoText: 'A visual space for local leadership, volunteer action, and community-led development.',
+  //     photos: [
+  //       {
+  //         src: projectBanners.community,
+  //         alt: 'Volunteers working together',
+  //         caption: 'Residents and leaders working together around shared goals'
+  //       },
+  //       {
+  //         src: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=80',
+  //         alt: 'Community hands joined together',
+  //         caption: 'Participation, trust, and shared responsibility'
+  //       }
+  //     ]
+  //   },
   //   detail: {
   //     kicker: 'Community empowerment',
   //     heading: 'Building stronger communities through participation and shared responsibility',
@@ -207,7 +467,9 @@ const projects = [
   //   ],
   //   why:
   //     'Community-led action builds trust, ownership, and stronger local systems for long-term development.',
-  //   impact: ['Leadership', 'Participation', 'Shared responsibility']
+  //   impact: ['Leadership', 'Participation', 'Shared responsibility'],
+  //   related: ['unity-sport-tournament', 'education-support'],
+  //   supportLinks: defaultSupportLinks
   // }
 ]
 
@@ -243,44 +505,75 @@ const project = computed(() => {
   return {
     slug: currentSlug.value || 'community-project',
     aliases: [],
-    title: 'Unity Sports Tournament',
+    title,
     summary:
-      'Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. ',
+      'This project supports the DKOLLAH Foundation mission by responding to community needs with practical service, local participation, and long-term care.',
     focus:
       'The project is shaped around the people it serves, with attention to dignity, inclusion, and sustainable community benefit.',
     image: defaultHero,
     tags: ['Community support', 'Active', 'DKOLLAH Foundation'],
+    media: {
+      videoUrl: '',
+      videoPoster: defaultHero,
+      videoTitle: `${title} story`,
+      videoText: 'A visual space for project photos, video, and community moments.',
+      photos: [
+        {
+          src: defaultHero,
+          alt: `${title} project photo`,
+          caption: 'Community-centered service and practical support'
+        },
+        {
+          src: projectBanners.community,
+          alt: `${title} community photo`,
+          caption: 'Local participation and shared progress'
+        }
+      ]
+    },
     detail: {
       kicker: title,
       heading: `Strengthening communities through ${title.toLowerCase()}`,
       paragraphs: [
-        'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
-        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance. The event was proudly sponsored by Mr. Daniel Y. Kollah, CEO and Executive Director of the Foundation, whose vision and support made the tournament possible. His commitment ensured that the gathering was not only a sporting success but also a meaningful celebration of community spirit, leaving a lasting impact on the people of Nimba.',
+        'Every DKOLLAH Foundation project begins with a practical need identified within the community. The work is designed to meet people where they are, respond with dignity, and create a clear path toward better opportunities.',
+        'The project combines direct support with community participation, so residents are not only recipients of help but active partners in progress. This approach builds trust, improves accountability, and makes each activity more meaningful to the people it serves.',
         'By focusing on local realities, the project helps families, children, youth, and community leaders work toward stronger outcomes together.'
       ],
       closing:
-        'The Unity Sport Tournament stands as a reminder that sport can bring people together, strengthen relationships, and inspire lasting peace across communities.'
+        'The goal is lasting impact: stronger people, stronger families, and stronger communities.'
     },
     overview:
-      'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.',
+      'This project combines direct support, community engagement, and local partnership to create practical improvements for the people served.',
     cards: [
       {
-        title: 'Practical support',
-        text: 'We provide resources, guidance, and encouragement so children and families can participate fully in the project.'
+        title: 'Community response',
+        text: 'We listen to local needs and shape activities around practical support that can make a real difference.'
       },
       {
-        title: 'Community participation',
-        text: 'We work with local leaders, volunteers, and residents to ensure the project reflects community priorities and needs.'
+        title: 'Local participation',
+        text: 'We work with residents, volunteers, and leaders so the project reflects community priorities.'
       }
     ],
     why:
-      'Community-led action builds trust, ownership, and stronger local systems for long-term development.',
-    impact: ['Peace building', 'Athlete recognition', 'Community unity']
+      'Community-centered projects help turn urgent needs into organized action and long-term progress.',
+    impact: ['Practical support', 'Community participation', 'Sustainable impact'],
+    related: ['unity-sport-tournament', 'children-slippers-donation'],
+    supportLinks: defaultSupportLinks
   }
 })
 
+const relatedProjects = computed(() =>
+  project.value.related
+    .map((slug) => projects.find((item) => item.slug === slug))
+    .filter(Boolean)
+    .slice(0, 2)
+)
+
+const bannerForProject = computed(
+  () => project.value.image || bannerBySlug[currentSlug.value] || defaultHero
+)
+
 const heroStyle = computed(() => ({
-  backgroundImage: `url("${project.value.image || defaultHero}")`
+  backgroundImage: `url("${bannerForProject.value}")`
 }))
 </script>
 
@@ -372,6 +665,12 @@ p {
   line-height: 1.8;
 }
 
+img,
+iframe {
+  display: block;
+  width: 100%;
+}
+
 .hero-summary {
   color: #fff;
   font-weight: 600;
@@ -401,7 +700,8 @@ p {
   background: #fff;
 }
 
-.project-literature {
+.project-literature,
+.related-section {
   border-top: 1px solid #d9e4ef;
 }
 
@@ -409,7 +709,76 @@ p {
   font-weight: 800;
 }
 
-.overview-grid {
+.media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.video-card,
+.photo-card,
+.overview-card,
+.why-card,
+.project-link-card {
+  border: 1px solid #dce7f0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 29, 61, 0.06);
+}
+
+.video-card {
+  overflow: hidden;
+}
+
+.video-card h3,
+.video-card p {
+  padding-inline: 24px;
+}
+
+.video-card h3 {
+  padding-top: 24px;
+}
+
+.video-card p {
+  padding-bottom: 24px;
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  background: #001d3d;
+}
+
+.video-frame iframe,
+.video-frame img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.photo-card {
+  overflow: hidden;
+  margin: 0;
+}
+
+.photo-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.photo-card figcaption {
+  padding: 16px 18px;
+  color: #14395b;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.overview-grid,
+.link-card-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.65fr);
   gap: 24px;
@@ -418,11 +787,7 @@ p {
 
 .overview-card,
 .why-card {
-  border: 1px solid #dce7f0;
-  border-radius: 8px;
-  background: #fff;
   padding: 28px;
-  box-shadow: 0 12px 30px rgba(0, 29, 61, 0.06);
 }
 
 .overview-card:nth-child(2) {
@@ -448,6 +813,88 @@ p {
   padding-left: 18px;
 }
 
+.support-section {
+  padding-top: 24px;
+}
+
+.project-link-card {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card-image {
+  position: relative;
+  margin: 20px 20px 0;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 16 / 9;
+  background: #075274;
+}
+
+.project-card-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(0, 29, 61, 0.08), rgba(0, 59, 92, 0.82));
+}
+
+.project-card-overlay span {
+  margin-bottom: 8px;
+  color: rgba(0, 29, 61, 0.55);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.project-card-overlay h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.08;
+}
+
+.project-link-card > p {
+  padding: 32px 48px 0;
+  color: #34495e;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.55;
+}
+
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 28px 48px 44px;
+  color: #004b73;
+  font-size: 1rem;
+}
+
+.card-action strong {
+  font-size: 1.05rem;
+}
+
+.card-action span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
 @media (max-width: 760px) {
   .hero-content,
   .section-shell {
@@ -458,7 +905,9 @@ p {
     min-height: 520px;
   }
 
-  .overview-grid {
+  .media-grid,
+  .overview-grid,
+  .link-card-grid {
     grid-template-columns: 1fr;
   }
 
@@ -466,6 +915,29 @@ p {
   .why-card {
     grid-column: auto;
     grid-row: auto;
+  }
+
+  .project-link-card {
+    min-height: 440px;
+    border-radius: 22px;
+  }
+
+  .project-card-image {
+    margin: 14px 14px 0;
+    border-radius: 18px;
+  }
+
+  .project-card-overlay {
+    padding: 20px;
+  }
+
+  .project-link-card > p,
+  .card-action {
+    padding-inline: 28px;
+  }
+
+  .card-action {
+    padding-bottom: 32px;
   }
 }
 </style>

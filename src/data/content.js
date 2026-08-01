@@ -321,44 +321,44 @@ export const projects = [
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430211/Education_zs0u2l.png',
     ],
   },
-  // {
-  //   id: 2,
-  //   slug: 'community-health-outreach',
-  //   title: 'Community Health Outreach',
-  //   description: 'Mobile care and health education bring essential services closer to underserved families.',
-  //   coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430337/Banner4_licprc.jpg',
-  //   location: 'Remote communities',
-  //   timeline: '2024 - Present',
-  //   status: 'Active',
-  //   overview:
-  //     'Our outreach teams provide health screenings, prevention education, and referrals that connect families to care earlier and more consistently.',
-  //   impact:
-  //     'Preventive care and health education reduce avoidable illnesses and strengthen community health systems.',
-  //   focusAreas: ['Mobile clinics', 'Health education', 'Referral support'],
-  //   highlights: [
-  //     { title: 'Screenings', description: 'We deliver basic health screenings and identify needs early.' },
-  //     { title: 'Local partnerships', description: 'We coordinate with clinics and community health workers to provide follow-up support.' },
-  //   ],
-  //   stats: [
-  //     {
-  //       icon:
-  //         'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
-  //       value: '12.1 million',
-  //       label: 'children were provided with lifesaving prevention of or treatment for under nutrition.',
-  //     },
-  //     {
-  //       icon:
-  //         'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
-  //       value: '15 million',
-  //       label: 'children were reached through our essential health services.',
-  //     },
-  //   ],
-  //   gallery: [
-  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
-  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
-  //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
-  //   ],
-  // },
+  {
+    id: 2,
+    slug: 'children-slippers-donation',
+    title: 'Children Slippers Donation',
+    description: 'A donation of slippers to children in Gbehyi Guawin, extending the Unity Sport Tournament’s...',
+    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604326/26_celebration_10_fkuowc.jpg',
+    location: 'Gbehyi Guawin, Nimba County',
+    timeline: '2026',
+    status: 'Completed',
+    overview:
+      'This project provided slippers to children in Gbehyi Guawin, extending the Unity Sport Tournament’s impact through compassion, dignity, and practical community care.',
+    impact:
+      'Preventive care and health education reduce avoidable illnesses and strengthen community health systems.',
+    focusAreas: ['Mobile clinics', 'Health education', 'Referral support'],
+    highlights: [
+      { title: 'Screenings', description: 'We deliver basic health screenings and identify needs early.' },
+      { title: 'Local partnerships', description: 'We coordinate with clinics and community health workers to provide follow-up support.' },
+    ],
+    stats: [
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
+        value: '12.1 million',
+        label: 'children were provided with lifesaving prevention of or treatment for under nutrition.',
+      },
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
+        value: '15 million',
+        label: 'children were reached through our essential health services.',
+      },
+    ],
+    gallery: [
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430455/download_idyklu.png',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
+    ],
+  },
   // {
   //   id: 3,
   //   slug: 'women-enterprise-initiative',
