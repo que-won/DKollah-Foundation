@@ -18,7 +18,7 @@
 
         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Project spotlight</p>
         <h1 class="mt-3 max-w-3xl text-4xl font-black leading-tight sm:text-5xl">
-          {{ project.title }}
+{{ project.title }}
         </h1>
         <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-200">
           {{ project.description }}
@@ -83,19 +83,19 @@
         <div class="max-w-4xl">
           <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Health for children</p>
           <h2 class="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            WE’RE WORKING TO ENSURE ALL CHILDREN HAVE A HEALTHY START IN LIFE
+UNITING YOUTH THROUGH SPORT, TEAMWORK, AND PEACEFUL COMPETITION
           </h2>
           <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
-            We believe that no child should die from preventable causes.
+Sport gives young people a constructive space to learn discipline, respect, teamwork, and unity.
           </p>
           <p class="mt-6 text-lg leading-8 text-slate-700">
-            We’ve seen real progress in helping children survive their first few years of life. And yet, shocking numbers of children are dying from illnesses that are entirely preventable. Millions of children still lack basics like safe water, food, and clean air. Every year, 5 million children still die needlessly before their fifth birthday. A global hunger emergency is growing with another 45 million children under five facing severe, potentially fatal, malnutrition.
+From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.
           </p>
           <p class="mt-6 text-lg leading-8 text-slate-700">
-            We know that marginalised children are the most vulnerable as they lack access to quality healthcare, such as vaccines, medicines, or nutrients – all of which save lives. This is especially true in conflict and emergencies, or in poor and deprived areas. We know that girls and women often lack access to care or information during pregnancy, labour and the postnatal period. They can also struggle to access health services or be denied an education that would protect them from unwanted pregnancies.
+Through organized matches and shared community participation, young people had the opportunity to build confidence, practice leadership, and strengthen relationships across communities. The tournament encouraged healthy competition while reminding participants that teamwork, discipline, and respect can create lasting bonds beyond the playing field.
           </p>
           <p class="mt-6 text-lg leading-8 text-slate-700 font-semibold">
-            But, we also know that a healthy world for children is possible.
+We believe that when youth are given positive spaces to gather, compete, and grow together, communities become stronger and more peaceful.
           </p>
         </div>
       </div>
@@ -244,10 +244,72 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { projects } from '@/data/content'
 
 const route = useRoute()
+
+const unitySportTextReplacements = new Map([
+  ['HEALTH FOR CHILDREN', 'UNITY SPORT TOURNAMENT'],
+  ['Health for children', 'Unity Sport Tournament'],
+  ['Health For Children', 'Unity Sport Tournament'],
+  [
+    'This project combines educational materials, counseling, and community engagement so children can remain enrolled and supported through every stage of learning.',
+    'This project combines organized sports, youth engagement, and community participation so young people can build confidence, teamwork, discipline, and peaceful relationships.'
+  ],
+  [
+    'This project combines educational materials, counseling, and community engagement',
+    'This project combines organized sports, youth engagement, and community participation'
+  ],
+  [
+    'children can remain enrolled and supported through every stage of learning.',
+    'young people can build confidence, teamwork, discipline, and peaceful relationships.'
+  ],
+  ['Student support', 'Tournament support'],
+  [
+    'We provide books, stationery, and learning tools for children facing financial barriers.',
+    'We organize safe, structured games that give young people a positive space to compete, connect, and grow together.'
+  ],
+  ['Mentoring', 'Youth mentorship'],
+  [
+    'Volunteer mentors guide students through school challenges and confidence-building activities.',
+    'Volunteers and community leaders guide participants through teamwork, discipline, leadership, and confidence-building activities.'
+  ],
+  [
+    'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
+    'Community sports help young people build confidence, form positive relationships, and stay engaged in healthy, peaceful activities.'
+  ],
+  [
+    'Consistent school support helps reduce dropout rates, increase confidence,',
+    'Community sports help young people build confidence, form positive relationships,'
+  ],
+  [
+    'and create better opportunities for children and their families.',
+    'and stay engaged in healthy, peaceful activities.'
+  ],
+  ['School supplies', 'Teamwork'],
+  ['Learning support', 'Healthy competition']
+])
+
+onMounted(async () => {
+  await nextTick()
+
+  if (!document.body.textContent?.includes('Unity Sport Tournament')) return
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  let node = walker.nextNode()
+
+  while (node) {
+    unitySportTextReplacements.forEach((replacement, original) => {
+      if (node.nodeValue?.includes(original)) {
+        node.nodeValue = node.nodeValue.replace(original, replacement)
+      }
+    })
+
+    node = walker.nextNode()
+  }
+})
 const project = computed(() => projects.find((item) => item.slug === route.params.slug) || null)
 
 const mediaItems = computed(() => {

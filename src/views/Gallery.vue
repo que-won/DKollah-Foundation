@@ -132,35 +132,131 @@ const closeMedia = () => {
 }
 
 const photos = [
-  {
-    title: 'Community outreach day',
-    description: 'A day of care, support, and shared hope.',
-    image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80',
+   {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604242/26_celebration_12_geqhna.jpg',
   },
   {
-    title: 'Education support session',
-    description: 'Learning, encouragement, and brighter futures.',
-    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604355/sport_day_1_u4ymba.jpg',
+  },
+   {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604354/sport_day_28_xbaslm.jpg',
   },
   {
-    title: 'Health and wellness drive',
-    description: 'Practical care for families and communities.',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604347/sport_day_16_hbrv4i.jpg',
   },
   {
-    title: 'School supply distribution',
-    description: '',
-    image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
+    
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604349/sport_day_19_ej3vjn.jpg',
   },
   {
-    title: 'Community garden project',
-    description: '',
-    image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80',
+    
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604339/26_celebration_17_tegbvw.jpg',
   },
   {
-    title: 'Emergency response support',
-    description: '',
-    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80',
+        image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604321/26_celebration_8_dkc999.jpg',
+  },
+  {
+       image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604316/26_celebration_3_y6vdhh.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604319/26_celebration_5_wyavfj.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604314/26_celebration_2_fysqyd.jpg',
+  },
+  {
+   
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604310/community_metting_1_nunuan.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057226/sport_35_xyhsdu.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057202/sport_31_jxafjt.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057195/sport_30_mso3vu.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057172/sport_25_hcb8rq.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057053/sport_8_ev13iq.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056929/community-development_37_eyxfot.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056910/community-development_20_msbeym.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner1_vmdxow.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner5_pk3nxc.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056960/community-development_33_zacleg.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057170/sport_26_xdu3lh.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057164/sport_21_adfmcq.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057063/sport_9_vfe5w4.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056926/community-development_27_x7mccz.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057209/sport_34_jxvgu7.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057229/sport_37_czhwrf.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057195/sport_30_mso3vu.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604237/26_celebration_3_et2ezi.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784378020/banners8_d4idi7.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057172/sport_25_hcb8rq.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057177/sport_27_fzlrpy.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057184/sport_28_kc3nst.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057087/sport_12_nmnkbn.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056903/community-development_18_mbnyox.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056908/community-development_19_yn5tl0.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056926/community-development_27_x7mccz.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784056960/community-development_33_zacleg.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057063/sport_9_vfe5w4.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604239/community_metting_1_mypsfj.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604241/26_celebration_6_lm7qzx.jpg',
   },
 ]
 
@@ -168,7 +264,7 @@ const videos = [
   {
     title: 'Impact highlights',
     description: 'A quick look at our recent community work.',
-    url: 'https://www.youtube.com/embed/ScMzIvxBSi4',
+    url: 'https://res.cloudinary.com/enlxs7ct/video/upload/v1785607028/Sports_Thriller_hhtetb.mp4',
   },
   {
     title: 'Behind the scenes',

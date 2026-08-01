@@ -12,3 +12,4 @@ app.use(router)
 app.mount('#app')
 import './services/formEnhancer';
 import './form-overrides.css'
+import './project-page-content-fix.js'
