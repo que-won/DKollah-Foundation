@@ -490,7 +490,6 @@ const handleSectionClick = (section) => {
   color: #ffffff;
   text-decoration: none;
 }
-
 .site-navbar__bar {
   display: flex;
   align-items: center;

@@ -423,7 +423,7 @@ const opportunities = [
 }
 
 .section-kicker {
-  color: #0f766e;
+  color: #17aedc;
 }
 
 
@@ -548,7 +548,7 @@ const opportunities = [
   min-height: 50px;
   border: 0;
   border-radius: 6px;
-  background: #0f766e;
+  background: #17aedc;
   color: #ffffff;
   font: inherit;
   font-weight: 900;
@@ -556,7 +556,7 @@ const opportunities = [
 }
 
 .volunteer-form button:hover {
-  background: #115e59;
+  background: #17aedc;
 }
 
 @media (max-width: 820px) {
@@ -688,7 +688,7 @@ const opportunities = [
   position: absolute;
   content: "";
   border-radius: 999px;
-  background: #2563eb;
+  background: #17aedc;
   z-index: 2;
 }
 
@@ -749,9 +749,9 @@ const opportunities = [
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 2px solid #6d5dfc;
+  border: 2px solid #17aedc;
   border-radius: 50%;
-  color: #6d5dfc;
+  color: #17aedc;
   background: #ffffff;
   font-weight: 800;
   box-shadow: 0 8px 20px rgba(109, 93, 252, 0.18);

@@ -849,9 +849,9 @@ const confirmDonation = async () => {
   gap: 0.65rem;
   min-height: 44px;
   padding: 0 1.2rem;
-  border-radius: 999px;
-  border: 1px solid #0f766e;
-  background: #0f766e;
+  border-radius: 9px;
+  border: 1px solid #17aedc;
+  background: #17aedc;
   color: #ffffff;
   font-weight: 800;
   text-decoration: none;
@@ -860,12 +860,13 @@ const confirmDonation = async () => {
 
 .campaign-button:hover {
   transform: translateY(-1px);
-  background: #0e5f58;
+  background: #e0f2fe;
+  color: #17aedc;
 }
 
 .campaign-button.secondary {
   background: #ffffff;
-  color: #0f766e;
+  color: #17aedc;
 }
 
 .campaign-button.secondary:hover {
