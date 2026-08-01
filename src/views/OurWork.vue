@@ -50,7 +50,7 @@
       <div class="container">
         <div class="work-section-heading">
           <div class="work-rule" aria-hidden="true"></div>
-          <h2 id="programmes-title">Our programs areas</h2>
+          <h2 id="programmes-title">Our Projects</h2>
         </div>
 
         <div class="work-card-grid">
