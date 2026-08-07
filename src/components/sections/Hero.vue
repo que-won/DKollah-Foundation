@@ -322,8 +322,8 @@
           </div>
         </div>
 
-        <div v-if="showReviewModal" class="fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
-          <div class="mx-auto w-full max-w-3xl rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8">
+        <div v-if="showReviewModal" class="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
+          <div class="w-full max-w-3xl rounded-xl bg-white p-5 shadow-2xl sm:p-7">
             <div class="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <h3 class="text-lg font-bold text-[#0A3B5F] sm:text-xl">Payment Instructions</h3>
               <button
@@ -336,23 +336,34 @@
             </div>
 
             <div class="mt-6 space-y-5 text-left">
-              <div class="rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+              <div class="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
                 <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
                 <p class="rounded-2xl bg-white px-4 py-4 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">0880-308-447</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
                 </div>
-                <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Recipient Name</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">Jerome Tokpa</p>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
                 </div>
               </div>
 
-              <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Recipient Name</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">Dkollah Foundation for Hope and Development</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Payment Network</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Reference Code</p>
                 <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ referenceCode }}</p>
               </div>
@@ -364,14 +375,14 @@
               <button
                 type="button"
                 @click="showReviewModal = false"
-                class="w-full rounded-3xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50"
+                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50"
               >
                 Back
               </button>
               <button
                 type="button"
                 @click="closePaymentInstructions"
-                class="w-full rounded-3xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                class="w-full rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 Done
               </button>
