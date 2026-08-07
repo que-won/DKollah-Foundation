@@ -261,35 +261,35 @@ const photos = [
 ]
 
 const videos = [
-  {
-    title: 'Impact highlights',
-    description: 'A quick look at our recent community work.',
-    url: 'https://res.cloudinary.com/enlxs7ct/video/upload/v1785607028/Sports_Thriller_hhtetb.mp4',
-  },
-  {
-    title: 'Behind the scenes',
-    description: '',
-    url: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
-  },
-  {
-    title: 'Program overview',
-    description: '',
-    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
-  {
-    title: 'Community voices',
-    description: '',
-    url: 'https://www.youtube.com/embed/9bZkp7q19f0',
-  },
-  {
-    title: 'Volunteer journey',
-    description: '',
-    url: 'https://www.youtube.com/embed/2Vv-BfVoq4g',
-  },
-  {
-    title: 'Stories of change',
-    description: '',
-    url: 'https://www.youtube.com/embed/kJQP7kiw5Fk',
-  },
+  // {
+  //   title: 'Impact highlights',
+  //   description: 'A quick look at our recent community work.',
+  //   url: 'https://res.cloudinary.com/enlxs7ct/video/upload/v1785607028/Sports_Thriller_hhtetb.mp4',
+  // },
+  // {
+  //   title: 'Behind the scenes',
+  //   description: '',
+  //   url: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
+  // },
+  // {
+  //   title: 'Program overview',
+  //   description: '',
+  //   url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  // },
+  // {
+  //   title: 'Community voices',
+  //   description: '',
+  //   url: 'https://www.youtube.com/embed/9bZkp7q19f0',
+  // },
+  // {
+  //   title: 'Volunteer journey',
+  //   description: '',
+  //   url: 'https://www.youtube.com/embed/2Vv-BfVoq4g',
+  // },
+  // {
+  //   title: 'Stories of change',
+  //   description: '',
+  //   url: 'https://www.youtube.com/embed/kJQP7kiw5Fk',
+  // },
 ]
 </script>

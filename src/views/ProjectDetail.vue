@@ -245,63 +245,64 @@ const projects = [
     why:
       'Small acts of practical support can leave a meaningful impact when they are delivered with compassion and community purpose.',
     impact: ['Child dignity', 'Community compassion', 'Practical support'],
-    related: ['education-support'],
+    related: ['unity-sport-tournament'],
     supportLinks: defaultSupportLinks
   },
   {
-    slug: 'education-support',
-    aliases: ['education', 'school-support', 'student-support'],
-    title: 'Education Support',
+    slug: 'unity-sport-tournament',
+    aliases: ['unity-sports-tournament', 'sport-tournament', 'gbehyi-guawin-tournament'],
+    title: 'Unity Sports Tournament',
     summary:
-      'Education support helps children stay in school by reducing the financial and social barriers that keep families from sustaining learning.',
+      'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sports Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
     focus:
-      'This project supports vulnerable students with learning materials, encouragement, and community follow-up so they can remain enrolled and motivated.',
-    image: projectBanners.education,
-    tags: ['Children and youth', 'Education', 'Community support'],
+      'The tournament used sport to build local unity, engage youth, and celebrate community pride across the county.',
+    image: projectBanners.unitySport,
+    tags: ['Gbehyi Guawin, Nimba', 'July 2026', 'Unity through sport'],
     media: {
       videoUrl: '',
-      videoPoster: projectBanners.education,
-      videoTitle: 'Education support story',
-      videoText: 'A visual space for classroom support, student encouragement, and learning materials.',
+      videoPoster: projectBanners.unitySport,
+      videoTitle: 'Unity Sports Tournament story',
+      videoText:
+        'A visual space for the Unity Sports Tournament, showing community celebration, teamwork, and local engagement.',
       photos: [
         {
-          src: projectBanners.education,
-          alt: 'Students learning in a classroom',
-          caption: 'Helping children remain enrolled and prepared to learn'
+          src: projectBanners.unitySport,
+          alt: 'Tournament celebration with children and families',
+          caption: 'The Unity Sports Tournament brought citizens together in celebration.'
         },
         {
-          src: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
-          alt: 'Books and classroom materials',
-          caption: 'Learning materials that reduce school barriers'
+          src: defaultHero,
+          alt: 'Players and fans celebrating at the tournament',
+          caption: 'Sport as a way to strengthen local solidarity and pride.'
         }
       ]
     },
     detail: {
-      kicker: 'Education for children',
-      heading: 'Keeping children learning, confident, and supported',
+      kicker: 'Unity through sport',
+      heading: 'Bringing community together with the Unity Sports Tournament',
       paragraphs: [
-        'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child\'s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
-        'The project also recognizes that education is not only about materials. Children need encouragement, role models, and a community that believes in their future. Through mentoring and family engagement, students receive support that strengthens confidence and helps them stay committed to learning.',
-        'By helping children remain in school, the project contributes to long-term opportunity for families and communities. Every child who continues learning gains a stronger chance to build skills, make informed choices, and participate meaningfully in society.'
+        'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sports Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The event celebrated competition, teamwork, and the shared values that unite communities.',
+        'The tournament provided young people and families with a safe space to gather, play, and connect. It also created an opportunity for the Foundation to highlight the power of sport as a vehicle for unity, encouragement, and mutual support.',
+        'Beyond the matches, the event strengthened local relationships, inspired volunteers, and demonstrated how community events can become catalysts for broader hope and opportunity.'
       ],
       closing:
-        'A child who is supported in school is better prepared to build a stable, hopeful future.'
+        'The Unity Sports Tournament showed that when people come together around sport, they also come together around shared purpose and belonging.'
     },
     overview:
-      'This project combines school materials, mentoring, and family engagement so children can remain enrolled and supported through every stage of learning.',
+      'A large-scale community tournament that united more than 1,000 citizens in Gbehyi Guawin and celebrated youth, teamwork, and local pride.',
     cards: [
       {
-        title: 'Student support',
-        text: 'We provide books, stationery, and learning tools for children facing financial barriers.'
+        title: 'Community unity',
+        text: 'The tournament brought people together to celebrate shared identity, teamwork, and local pride.'
       },
       {
-        title: 'Mentoring',
-        text: 'Volunteer mentors guide students through school challenges and confidence-building activities.'
+        title: 'Youth engagement',
+        text: 'Young participants experienced encouragement, sportsmanship, and a stronger sense of belonging.'
       }
     ],
     why:
-      'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
-    impact: ['School supplies', 'Learning support', 'Mentorship'],
+      'Sport can be a powerful way to unite communities, highlight local talent, and build momentum for positive social change.',
+    impact: ['Unity', 'Youth engagement', 'Community pride'],
     related: ['children-slippers-donation'],
     supportLinks: defaultSupportLinks
   }
