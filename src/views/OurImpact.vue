@@ -182,10 +182,10 @@ const heroImage =
   'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053375/banner6_ddla2l.jpg'
 
 const stats = [
-  { value: '25+', label: 'Communities Reached' },
-  { value: '8,000+', label: 'Lives Touched' },
-  { value: '40+', label: 'Local Volunteers' },
-  { value: '12', label: 'Program Areas' },
+  { value: '3', label: 'Communities Reached' },
+  { value: '1,000+', label: 'Lives Touched' },
+  { value: '0', label: 'Local Volunteers' },
+  { value: '6', label: 'Program Areas' },
 ]
 
 const featuredStory = {

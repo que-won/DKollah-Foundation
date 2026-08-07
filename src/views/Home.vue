@@ -148,7 +148,7 @@
                 <i class="fas fa-users" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                1000+
+                1,000+
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
@@ -159,7 +159,7 @@
             <!-- Back side -->
             <div v-show="flipped[0]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Over 0 families have directly benefited from our education, healthcare, and livelihood programs across
+                Over 1,000 families have directly benefited from our education, healthcare, and livelihood programs across
                 multiple communities.
               </p>
             </div>
@@ -191,7 +191,7 @@
             <!-- Back side -->
             <div v-show="flipped[1]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Our programs operate in 0 communities across Liberia, bringing sustainable development and empowerment
+                Our programs operate in 3 communities across Liberia, bringing sustainable development and empowerment
                 to underserved regions.
               </p>
             </div>
