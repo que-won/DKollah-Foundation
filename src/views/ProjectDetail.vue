@@ -157,14 +157,13 @@ import { useRoute } from 'vue-router'
 
 const route = useRoute()
 
-const defaultHero =
-  'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604331/26_celebration_14_hlvmsr.jpg'
+const defaultHero = 'https://res.cloudinary.com/enlxs7ct/image/upload/v1786138550/School_renovation_qrsas2.jpg'
 
 const projectBanners = {
   slippersDonation:
     'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604331/26_celebration_14_hlvmsr.jpg',
   education:
-    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80',
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1786138550/School_renovation_qrsas2.jpg',
   unitySport:
     'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604336/sport_day_5_zn6ega.jpg',
   community:
@@ -198,7 +197,7 @@ const projects = [
   {
     slug: 'children-slippers-donation',
     aliases: ['slippers-donation', 'gbehyi-guawin-slippers-donation', 'children-donation'],
-    title: 'July 26 Gives away',
+    title: 'July 26 Give away',
     summary:
       'On July 26, 2026, children in Gbehyi Guawin, Nimba received a special donation of slippers as the Unity Sport Tournament concluded.',
     focus:
@@ -211,7 +210,7 @@ const projects = [
     media: {
       videoUrl: '',
       videoPoster: projectBanners.slippersDonation,
-      videoTitle: 'July 26 Gives away story',
+      videoTitle: 'July 26 Give away story',
       videoText:
         'A visual space for the July 26 donation, showing the children, families, and community spirit around the gift.',
       photos: [
