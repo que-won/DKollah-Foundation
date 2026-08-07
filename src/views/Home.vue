@@ -148,7 +148,7 @@
                 <i class="fas fa-users" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                0
+                1000+
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
@@ -180,7 +180,7 @@
                 <i class="fas fa-globe" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                0
+                3
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
