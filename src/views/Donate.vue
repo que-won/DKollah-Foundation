@@ -182,9 +182,12 @@
                 <span>{{ campaignProgress(campaign) }}% funded</span>
               </div>
               <div class="campaign-actions">
-                <button type="button" class="campaign-button secondary" @click="openCampaignModal(campaign)">
+                <RouterLink
+                  class="campaign-button secondary"
+                  :to="{ name: 'CampaignDetail', params: { slug: campaign.routeSlug } }"
+                >
                   View Details
-                </button>
+                </RouterLink>
                 <a
                   class="campaign-button"
                   :href="campaign.fundraiserUrl"
@@ -207,52 +210,6 @@
       </div>
     </section>
 
-    <div v-if="showCampaignModal" class="campaign-modal-backdrop" @click.self="closeCampaignModal" role="dialog" aria-modal="true" aria-labelledby="campaign-modal-title">
-      <div class="campaign-modal">
-        <button class="campaign-modal-close" type="button" @click="closeCampaignModal" aria-label="Close campaign details">×</button>
-        <img v-if="selectedCampaign?.image" :src="selectedCampaign.image" :alt="selectedCampaign.title" class="campaign-modal-image" />
-        <div class="campaign-modal-content">
-          <div class="campaign-modal-header">
-            <div>
-              <p class="campaign-card-meta">{{ selectedCampaign?.category }}<span class="campaign-status">{{ selectedCampaign?.status }}</span></p>
-              <h2 id="campaign-modal-title">{{ selectedCampaign?.title }}</h2>
-            </div>
-          </div>
-
-          <p class="campaign-modal-description">{{ selectedCampaign?.fullDescription }}</p>
-
-          <div v-if="selectedCampaign?.objectives?.length" class="campaign-detail-block">
-            <h3>Objectives</h3>
-            <ul>
-              <li v-for="(objective, index) in selectedCampaign.objectives" :key="index">{{ objective }}</li>
-            </ul>
-          </div>
-
-          <div class="campaign-detail-grid">
-            <div class="campaign-detail"><strong>Beneficiaries</strong>{{ selectedCampaign?.beneficiaries }}</div>
-            <div class="campaign-detail"><strong>Location</strong>{{ selectedCampaign?.location }}</div>
-            <div class="campaign-detail"><strong>Target</strong>{{ formatCurrency(selectedCampaign?.targetAmount) }}</div>
-            <div class="campaign-detail"><strong>Raised</strong>{{ selectedCampaign?.amountRaised ? formatCurrency(selectedCampaign.amountRaised) : 'To be updated' }}</div>
-          </div>
-
-          <div v-if="selectedCampaign?.targetAmount && selectedCampaign?.amountRaised" class="campaign-progress" :aria-label="`${campaignProgress(selectedCampaign)}% funded`">
-            <span :style="{ width: campaignProgress(selectedCampaign) + '%' }"></span>
-          </div>
-
-          <div class="campaign-actions campaign-actions--modal">
-            <a
-              class="campaign-button"
-              :href="selectedCampaign?.fundraiserUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="`Open ${selectedCampaign?.title} donation page in a new tab`"
-            >
-              Donate Now
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <DonationSafeSection />
     <DonationSpendSection />
@@ -260,7 +217,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 // import DonationForm from '../components/DonationForm.vue'
 import DonationSafeSection from '../components/sections/DonationSafeSection.vue'
 import DonationSpendSection from '../components/sections/DonationSpendSection.vue'
@@ -329,6 +286,15 @@ const handleHeroDonateNow = () => {
   }
 }
 
+const normalizeSlug = (value = '') =>
+  value
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
 const normalizeCampaign = (item) => {
   const title = item.title || item.slug || 'Campaign'
   const description = item.description || item.overview || item.fullDescription || ''
@@ -342,10 +308,14 @@ const normalizeCampaign = (item) => {
     ? item.steps.map((step) => step.title || step.description).filter(Boolean)
     : []
 
+  const rawSlug = item.slug || title
+  const routeSlug = normalizeSlug(rawSlug)
+
   return {
-    id: item.id || item.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    id: item.id || routeSlug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     title,
-    slug: item.slug || '',
+    slug: rawSlug,
+    routeSlug,
     image: item.image || item.coverImage || '',
     shortDescription,
     fullDescription,
@@ -356,7 +326,7 @@ const normalizeCampaign = (item) => {
     targetAmount: item.targetAmount || item.fundraisingGoal || item.goalAmount || 0,
     amountRaised: item.amountRaised || item.raisedAmount || 0,
     fundraiserUrl:
-      item.fundraiserUrl || item.donationUrl || item.campaignUrl || item.externalDonationUrl || `https://fundraiser-platform.com/campaign/${item.slug || ''}`,
+      item.fundraiserUrl || item.donationUrl || item.campaignUrl || item.externalDonationUrl || `https://fundraiser-platform.com/campaign/${routeSlug}`,
     featured: Boolean(item.featured),
     status: item.status || 'Active',
   }
@@ -368,21 +338,6 @@ const activeCampaigns = computed(() =>
   campaigns.value.filter((campaign) => !['inactive', 'closed', 'archived', 'completed'].includes(campaign.status.toLowerCase()))
 )
 
-const selectedCampaign = ref(null)
-const showCampaignModal = ref(false)
-
-const openCampaignModal = (campaign) => {
-  selectedCampaign.value = campaign
-  showCampaignModal.value = true
-  document.body.style.overflow = 'hidden'
-}
-
-const closeCampaignModal = () => {
-  showCampaignModal.value = false
-  selectedCampaign.value = null
-  donationStep.value = 1
-  document.body.style.overflow = ''
-}
 
 const formatCurrency = (value) => {
   if (!value && value !== 0) return 'To be announced'
@@ -398,19 +353,6 @@ const campaignProgress = (campaign) => {
   return Math.min(100, Math.round((Number(campaign.amountRaised) / Number(campaign.targetAmount)) * 100))
 }
 
-const onEscKey = (event) => {
-  if (event.key === 'Escape' && showCampaignModal.value) {
-    closeCampaignModal()
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onEscKey)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', onEscKey)
-})
 
 const validatePersonalDetails = () => {
   const errors = {

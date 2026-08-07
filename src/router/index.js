@@ -95,6 +95,11 @@ const routes = [
     component: () => import('../views/ProjectDetail.vue'),
   },
   {
+    path: '/campaign/:slug',
+    name: 'CampaignDetail',
+    component: () => import('../views/CampaignDetail.vue'),
+  },
+  {
     path: '/impact-stories/:slug',
     name: 'StoryDetail',
     component: () => import('../views/StoryDetail.vue'),

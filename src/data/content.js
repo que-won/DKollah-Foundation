@@ -1,34 +1,35 @@
 export const programs = [
   {
     id: 1,
-    slug: 'Education & Capacity Building',
-    title: 'Education & Capacity Building',
+    slug: 'guawin-public-school-renovation',
+    title: 'Guawin Public School Renovation',
     description:
-      'We believe that education is one of the most powerful tools for transforming lives and building stronger communities. Our Education & Capacity Building Program is designed to improve access to quality education while equipping individuals with the knowledge, skills, and confidence needed to achieve personal and professional success.',
-    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254565/young-millennials-african-friends-outdoor-gym-happy-black-people-having-fun-together-generation-z-friendship-concept_z8fk1r.jpg',
+      'The DKollah Foundation for Hope & Development (DFoHD) is transforming an abandoned school in Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia into a safe and inspiring learning environment for children.',
+    location: 'Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia',
+    targetAmount: 7872,
+    beneficiaries: '500+ students',
     overview:
-      'We support children and young people through scholarships, educational materials, school improvement initiatives, mentorship, and academic support. We also provide training, workshops, leadership development, literacy programs, and professional capacity-building opportunities for youth, educators, community leaders, and local organizations to strengthen their ability to create lasting impact.',
+      'The Before & After School Renovation Project reflects DFoHD’s commitment to improving access to quality education, restoring community pride, and creating opportunities for future generations.',
     impact:
-      'Every scholarship, textbook pack, and classroom support activity helps children stay in school and build a stronger future for their families.',
+      'Renovating the school restores hope, strengthens community pride, and creates a welcoming learning environment for over 500 students from ABC to 2nd Grade.',
     focusAreas: [
-      'Scholarships and school materials',
-      'School improvement initiatives',
-      'Mentorship and academic support',
-      'Leadership development',
-      'Literacy programs',
-      'Capacity-building for educators and community leaders',
+      'School renovation',
+      'Safe learning environments',
+      'Quality education access',
     ],
     highlights: [
       {
-        title: 'Learning support',
-        description: 'We provide tutoring, reading materials, and mentoring for students who need extra encouragement.',
+        title: 'Six classrooms renewed',
+        description:
+          'The building comprises six instructional classrooms that will serve more than 500 students from ABC to 2nd Grade.',
       },
       {
-        title: 'Capacity-building',
-        description: 'We train youth, educators, and community leaders to strengthen local education systems and lasting impact.',
+        title: 'Learning environment restored',
+        description:
+          'DFoHD is turning an abandoned school into a safe, inspiring place for children to build a brighter future.',
       },
     ],
-    videoUrl: 'https://www.youtube.com/embed/ysz5S6PUM-U',
+    videoUrl: 'https://player.cloudinary.com/embed/?cloud_name=enlxs7ct&public_id=Guawin_Renovation_qvpbqb',
     gallery: [
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430190/african-children-enjoying-life_oxeetz.jpg',
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1782254590/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg',
@@ -368,6 +369,57 @@ export const projects = [
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057226/sport_35_xyhsdu.jpg',
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057202/sport_31_jxafjt.jpg',
     ],
+  },
+  {
+    id: 4,
+    slug: 'guawin-public-school-renovation',
+    title: 'Guawin Public School Renovation',
+    description:
+      'The DKollah Foundation for Hope & Development (DFoHD) is transforming an abandoned school in Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia into a safe and inspiring learning environment for children.',
+    coverImage:
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604500/school-renovation-banner_schools.jpg',
+    location: 'Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia',
+    timeline: '2026',
+    status: 'Active',
+    overview:
+      'The Before & After School Renovation Project reflects DFoHD’s commitment to improving access to quality education, restoring community pride, and creating opportunities for future generations.',
+    impact:
+      'Renovating the school restores hope, strengthens community pride, and creates a welcoming space where over 500 students can learn and grow.',
+    focusAreas: ['School renovation', 'Safe learning environments', 'Quality education access'],
+    highlights: [
+      {
+        title: 'Six classrooms renewed',
+        description:
+          'The building comprises six instructional classrooms that will serve more than 500 students from ABC to 2nd Grade.',
+      },
+      {
+        title: 'Learning environment restored',
+        description:
+          'DFoHD is turning an abandoned school into a safe, inspiring place for children to build a brighter future.',
+      },
+    ],
+    targetAmount: 7872,
+    stats: [
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
+        value: '6 classrooms',
+        label: 'instructional classrooms renovated for Gbehyi Guawin Public School.',
+      },
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285204.png/5t6gexe65671obdho6y0q703nbufhteg.png?g=0.5x0.33&w=96&h=96&format=webp&itok=OKUpBb7c',
+        value: '500+ students',
+        label: 'capacity to serve children from ABC to 2nd Grade.',
+      },
+    ],
+    gallery: [
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604500/school-renovation-1_edu1.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604500/school-renovation-2_edu2.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604500/school-renovation-3_edu3.jpg',
+    ],
+    projectLead: 'Daniel Y. Kollah, Founder & Executive Director',
+    tagLine: 'Hope Today, Development Tomorrow.',
   },
   // {
   //   id: 3,
