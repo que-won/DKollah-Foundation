@@ -12,7 +12,7 @@ app.use(router)
 app.mount('#app')
 
 const projectCardCopy = new Map([
-  ['Community Health Outreach', 'Children Slippers Donation'],
+  ['Community Health Outreach', 'July 26 Gives Away'],
   [
     'Mobile care and health education bring essential services closer to underserved families.',
     'Children in Gbehyi Guawin, Nimba received slippers as a compassionate gift extending the tournament’s impact beyond the field.'

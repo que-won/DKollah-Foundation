@@ -19,41 +19,38 @@
       <p>{{ project.focus }}</p>
     </section>
 
-    <section class="project-literature section-shell">
-      <p class="eyebrow">{{ project.detail.kicker }}</p>
-      <h2>{{ project.detail.heading }}</h2>
-      <p v-for="paragraph in project.detail.paragraphs" :key="paragraph">
-        {{ paragraph }}
-      </p>
-      <p class="strong">{{ project.detail.closing }}</p>
+    <section class="project-detail-banner section-shell">
+      <div class="detail-banner">
+        <p class="eyebrow">{{ project.detail.kicker }}</p>
+        <h2>{{ project.detail.heading }}</h2>
+      </div>
     </section>
 
-    <section class="project-media section-shell">
-      <p class="eyebrow">Project media</p>
-      <h2>Photos and video</h2>
+    <section class="project-details section-shell">
+      <div class="detail-copy">
+        <p v-for="paragraph in detailIntroParagraphs" :key="paragraph">
+          {{ paragraph }}
+        </p>
+      </div>
 
-      <div class="media-grid">
-        <article class="video-card">
-          <div class="video-frame">
-            <iframe
-              v-if="project.media.videoUrl"
-              :src="project.media.videoUrl"
-              :title="`${project.title} video`"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <img v-else :src="project.media.videoPoster" :alt="`${project.title} video preview`" />
-          </div>
-          <h3>{{ project.media.videoTitle }}</h3>
-          <p>{{ project.media.videoText }}</p>
-        </article>
-
-        <div class="photo-grid">
-          <figure v-for="photo in project.media.photos" :key="photo.src" class="photo-card">
-            <img :src="photo.src" :alt="photo.alt" />
-            <figcaption>{{ photo.caption }}</figcaption>
-          </figure>
+      <div class="project-highlight">
+        <div class="highlight-image">
+          <img :src="splitImage" :alt="`${project.title} highlight image`" />
         </div>
+        <div class="highlight-copy">
+          <p class="eyebrow">Project highlight</p>
+          <h3>{{ project.detail.kicker }}</h3>
+          <p>{{ detailHighlightText }}</p>
+        </div>
+      </div>
+
+      <div class="detail-copy continuation">
+        <p v-for="paragraph in detailContinueParagraphs" :key="paragraph">
+          {{ paragraph }}
+        </p>
+        <p v-if="showFinalClosing" class="strong">
+          {{ project.detail.closing }}
+        </p>
       </div>
     </section>
 
@@ -101,8 +98,29 @@
           <p>{{ related.summary }}</p>
           <div class="card-action">
             <strong>View details</strong>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">-&gt;</span>
           </div>
+        </RouterLink>
+      </div>
+    </section>
+
+    <section class="project-all-links section-shell">
+      <div class="all-projects-intro">
+        <p class="eyebrow">Project quick links</p>
+        <h2>See other available projects</h2>
+        <p>Jump to other active projects or return to our work page for a faster browse experience.</p>
+      </div>
+      <div class="project-link-list">
+        <RouterLink
+          v-for="quick in projects"
+          :key="quick.slug"
+          :to="{ name: 'ProjectDetail', params: { slug: quick.slug } }"
+          class="project-quick-link"
+        >
+          {{ quick.title }}
+        </RouterLink>
+        <RouterLink to="/our-work" class="project-quick-link project-quick-link--cta">
+          View all projects
         </RouterLink>
       </div>
     </section>
@@ -125,7 +143,7 @@
           <p>{{ link.text }}</p>
           <div class="card-action">
             <strong>Learn more</strong>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">-&gt;</span>
           </div>
         </a>
       </div>
@@ -140,32 +158,20 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const defaultHero =
-  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80'
+  'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604331/26_celebration_14_hlvmsr.jpg'
 
 const projectBanners = {
-  unitySport:
-    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785613092/sport_banner_m6wva8.png',
   slippersDonation:
-    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604326/26_celebration_10_fkuowc.jpg',
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604331/26_celebration_14_hlvmsr.jpg',
   education:
-    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80',
-  health:
-    'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80',
-  community:
-    'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1600&q=80'
+    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80'
 }
 
 const bannerBySlug = {
-  'unity-sport-tournament': projectBanners.unitySport,
-  'unity-sports-tournament': projectBanners.unitySport,
   'children-slippers-donation': projectBanners.slippersDonation,
   'slippers-donation': projectBanners.slippersDonation,
   'education-support': projectBanners.education,
-  education: projectBanners.education,
-  'health-for-children': projectBanners.health,
-  health: projectBanners.health,
-  'community-empowerment': projectBanners.community,
-  empowerment: projectBanners.community
+  education: projectBanners.education
 }
 
 const defaultSupportLinks = [
@@ -179,73 +185,15 @@ const defaultSupportLinks = [
     kicker: 'Partner',
     title: 'Join the mission',
     text: 'Connect with the Foundation to support outreach, sponsorships, volunteer work, and local impact.',
-    href: '/volunteer'
+    href: '/take-action'
   }
 ]
 
 const projects = [
   {
-    slug: 'unity-sport-tournament',
-    aliases: ['unity-sports-tournament', 'sport-tournament', 'unity-sport'],
-    title: 'Unity Sport Tournament',
-    summary:
-      'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
-    focus:
-      'The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
-    image: projectBanners.unitySport,
-    tags: ['Gbehyi Guawin, Nimba', 'July 12-26, 2026', 'Community unity'],
-    media: {
-      videoUrl: '',
-      videoPoster: projectBanners.unitySport,
-      videoTitle: 'Unity Sport Tournament highlights',
-      videoText:
-        'A visual space for tournament highlights, team moments, awards, and community celebration.',
-      photos: [
-        {
-          src: projectBanners.unitySport,
-          alt: 'Football players celebrating during a community tournament',
-          caption: 'Sport bringing youth and community members together'
-        },
-        {
-          src: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604254/sport_day_19_eu4lpp.jpg',
-          alt: 'Football team gathered on a field',
-          caption: 'Teamwork, discipline, and peaceful competition'
-        }
-      ]
-    },
-    detail: {
-      kicker: 'Unity Sport Tournament',
-      heading: 'Uniting youth through sport, teamwork, and peaceful competition',
-      paragraphs: [
-        'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. The tournament was designed to foster unity among youth and community members, using sports as a platform for peace, cooperation, and social cohesion.',
-        'All participating teams and athletes were honored with trophies and cash prizes, recognizing their dedication and performance. These awards celebrated not only athletic achievement, but also discipline, teamwork, and the positive spirit shown throughout the tournament.',
-        'The event was proudly sponsored by Mr. Daniel Y. Kollah, CEO and Executive Director of the Foundation, whose vision and support made the tournament possible. His commitment ensured that the gathering was not only a sporting success but also a meaningful celebration of community spirit, leaving a lasting impact on the people of Nimba.'
-      ],
-      closing:
-        'The Unity Sport Tournament stands as a reminder that sport can bring people together, strengthen relationships, and inspire lasting peace across communities.'
-    },
-    overview:
-      'This project used sport to bring youth and community members together for peace, cooperation, social cohesion, recognition, and shared pride in Nimba County.',
-    cards: [
-      {
-        title: 'Awards and recognition',
-        text: 'Participating teams and athletes were honored with trophies and cash prizes for their dedication and performance.'
-      },
-      {
-        title: 'Community celebration',
-        text: 'The tournament brought citizens together around unity, cooperation, and community spirit.'
-      }
-    ],
-    why:
-      'Community sports help young people and residents build positive relationships while celebrating discipline, performance, and unity.',
-    impact: ['Peace building', 'Athlete recognition', 'Community unity'],
-    related: ['children-slippers-donation', 'community-empowerment'],
-    supportLinks: defaultSupportLinks
-  },
-  {
     slug: 'children-slippers-donation',
     aliases: ['slippers-donation', 'gbehyi-guawin-slippers-donation', 'children-donation'],
-    title: 'Children Slippers Donation',
+    title: 'July 26 Gives away',
     summary:
       'On July 26, 2026, children in Gbehyi Guawin, Nimba received a special donation of slippers as the Unity Sport Tournament concluded.',
     focus:
@@ -255,7 +203,7 @@ const projects = [
     media: {
       videoUrl: '',
       videoPoster: projectBanners.slippersDonation,
-      videoTitle: 'Children slippers donation story',
+      videoTitle: 'July 26 Gives away story',
       videoText:
         'A visual space for the July 26 donation, showing the children, families, and community spirit around the gift.',
       photos: [
@@ -265,7 +213,7 @@ const projects = [
           caption: 'Children receiving care and attention beyond the tournament'
         },
         {
-          src: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604322/26_celebration_9_woy1wn.jpg',
+          src: defaultHero,
           alt: 'Children gathered in a community setting',
           caption: 'Compassion, dignity, and practical community support'
         }
@@ -297,180 +245,66 @@ const projects = [
     why:
       'Small acts of practical support can leave a meaningful impact when they are delivered with compassion and community purpose.',
     impact: ['Child dignity', 'Community compassion', 'Practical support'],
-    related: ['unity-sport-tournament', 'community-empowerment'],
+    related: ['education-support'],
     supportLinks: defaultSupportLinks
   },
-  // {
-  //   slug: 'education-support',
-  //   aliases: ['education', 'school-support', 'student-support'],
-  //   title: 'Education Support',
-  //   summary:
-  //     'Education support helps children stay in school by reducing the financial and social barriers that keep families from sustaining learning.',
-  //   focus:
-  //     'This project supports vulnerable students with learning materials, encouragement, and community follow-up so they can remain enrolled and motivated.',
-  //   image: projectBanners.education,
-  //   tags: ['Children and youth', 'Education', 'Community support'],
-  //   media: {
-  //     videoUrl: '',
-  //     videoPoster: projectBanners.education,
-  //     videoTitle: 'Education support story',
-  //     videoText: 'A visual space for classroom support, student encouragement, and learning materials.',
-  //     photos: [
-  //       {
-  //         src: projectBanners.education,
-  //         alt: 'Students learning in a classroom',
-  //         caption: 'Helping children remain enrolled and prepared to learn'
-  //       },
-  //       {
-  //         src: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
-  //         alt: 'Books and classroom materials',
-  //         caption: 'Learning materials that reduce school barriers'
-  //       }
-  //     ]
-  //   },
-  //   detail: {
-  //     kicker: 'Education for children',
-  //     heading: 'Keeping children learning, confident, and supported',
-  //     paragraphs: [
-  //       'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child\'s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
-  //       'The project also recognizes that education is not only about materials. Children need encouragement, role models, and a community that believes in their future. Through mentoring and family engagement, students receive support that strengthens confidence and helps them stay committed to learning.',
-  //       'By helping children remain in school, the project contributes to long-term opportunity for families and communities. Every child who continues learning gains a stronger chance to build skills, make informed choices, and participate meaningfully in society.'
-  //     ],
-  //     closing:
-  //       'A child who is supported in school is better prepared to build a stable, hopeful future.'
-  //   },
-  //   overview:
-  //     'This project combines school materials, mentoring, and family engagement so children can remain enrolled and supported through every stage of learning.',
-  //   cards: [
-  //     {
-  //       title: 'Student support',
-  //       text: 'We provide books, stationery, and learning tools for children facing financial barriers.'
-  //     },
-  //     {
-  //       title: 'Mentoring',
-  //       text: 'Volunteer mentors guide students through school challenges and confidence-building activities.'
-  //     }
-  //   ],
-  //   why:
-  //     'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
-  //   impact: ['School supplies', 'Learning support', 'Mentorship'],
-  //   related: ['children-slippers-donation', 'community-empowerment'],
-  //   supportLinks: defaultSupportLinks
-  // },
-  // {
-  //   slug: 'health-for-children',
-  //   aliases: ['children-health', 'health', 'healthy-start'],
-  //   title: 'Health for Children',
-  //   summary:
-  //     'Health support protects children by improving access to basic care, prevention, and community awareness.',
-  //   focus:
-  //     'This project helps families understand and respond to preventable health challenges affecting children.',
-  //   image: projectBanners.health,
-  //   tags: ['Children', 'Health', 'Prevention'],
-  //   media: {
-  //     videoUrl: '',
-  //     videoPoster: projectBanners.health,
-  //     videoTitle: 'Health outreach story',
-  //     videoText: 'A visual space for caregiver education, prevention outreach, and health support.',
-  //     photos: [
-  //       {
-  //         src: projectBanners.health,
-  //         alt: 'Healthcare worker supporting a patient',
-  //         caption: 'Community awareness that helps protect children'
-  //       },
-  //       {
-  //         src: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80',
-  //         alt: 'Health worker with a child',
-  //         caption: 'Caregiver education and timely prevention'
-  //       }
-  //     ]
-  //   },
-  //   detail: {
-  //     kicker: 'Health for children',
-  //     heading: 'Helping children grow with care, protection, and dignity',
-  //     paragraphs: [
-  //       'Children are most vulnerable when families lack access to basic healthcare, nutrition information, and prevention services. The Health for Children project focuses on practical community support that helps parents and caregivers make safer, healthier choices for children.',
-  //       'The work includes awareness, outreach, and referrals where possible, especially for families who may not know when to seek care or how to prevent common health risks. By meeting communities with clear information, the project helps reduce avoidable harm.',
-  //       'Good health gives children the strength to learn, play, and participate in family and community life. Supporting children\'s health is therefore a direct investment in education, resilience, and long-term wellbeing.'
-  //     ],
-  //     closing:
-  //       'Every child deserves the chance to grow in a healthy environment with the care and protection they need.'
-  //   },
-  //   overview:
-  //     'This project combines community health awareness, caregiver education, and basic support so children can grow safer and healthier.',
-  //   cards: [
-  //     {
-  //       title: 'Health awareness',
-  //       text: 'We share practical information that helps families prevent common childhood health risks.'
-  //     },
-  //     {
-  //       title: 'Caregiver support',
-  //       text: 'We encourage parents and guardians to recognize early warning signs and seek timely care.'
-  //     }
-  //   ],
-  //   why:
-  //     'Preventive health support helps families protect children before small problems become serious emergencies.',
-  //   impact: ['Prevention', 'Caregiver education', 'Child wellbeing'],
-  //   related: ['education-support', 'children-slippers-donation'],
-  //   supportLinks: defaultSupportLinks
-  // },
-  // {
-  //   slug: 'community-empowerment',
-  //   aliases: ['community-development', 'empowerment', 'youth-empowerment'],
-  //   title: 'Community Empowerment',
-  //   summary:
-  //     'Community empowerment strengthens local capacity by helping people organize around shared needs and practical solutions.',
-  //   focus:
-  //     'This project works with residents, volunteers, and local leaders to support initiatives that improve everyday life.',
-  //   image: projectBanners.community,
-  //   tags: ['Community', 'Leadership', 'Development'],
-  //   media: {
-  //     videoUrl: '',
-  //     videoPoster: projectBanners.community,
-  //     videoTitle: 'Community empowerment story',
-  //     videoText: 'A visual space for local leadership, volunteer action, and community-led development.',
-  //     photos: [
-  //       {
-  //         src: projectBanners.community,
-  //         alt: 'Volunteers working together',
-  //         caption: 'Residents and leaders working together around shared goals'
-  //       },
-  //       {
-  //         src: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=80',
-  //         alt: 'Community hands joined together',
-  //         caption: 'Participation, trust, and shared responsibility'
-  //       }
-  //     ]
-  //   },
-  //   detail: {
-  //     kicker: 'Community empowerment',
-  //     heading: 'Building stronger communities through participation and shared responsibility',
-  //     paragraphs: [
-  //       'Sustainable development begins when communities are part of shaping the solutions that affect them. The Community Empowerment project supports local participation, encourages leadership, and helps residents organize around practical needs.',
-  //       'The project creates space for dialogue, volunteer action, and collaboration between community members and local leaders. This approach helps people identify priorities, mobilize available resources, and take ownership of progress.',
-  //       'Empowerment is not a one-time activity. It grows through trust, consistency, and the belief that every person has something valuable to contribute to the wellbeing of the community.'
-  //     ],
-  //     closing:
-  //       'When communities are organized and included, development becomes more practical, trusted, and lasting.'
-  //   },
-  //   overview:
-  //     'This project combines local leadership, volunteer engagement, and community dialogue to strengthen shared responsibility and action.',
-  //   cards: [
-  //     {
-  //       title: 'Local leadership',
-  //       text: 'We encourage residents and leaders to work together on priorities that matter to the community.'
-  //     },
-  //     {
-  //       title: 'Volunteer action',
-  //       text: 'We support practical service activities that bring people together around common goals.'
-  //     }
-  //   ],
-  //   why:
-  //     'Community-led action builds trust, ownership, and stronger local systems for long-term development.',
-  //   impact: ['Leadership', 'Participation', 'Shared responsibility'],
-  //   related: ['unity-sport-tournament', 'education-support'],
-  //   supportLinks: defaultSupportLinks
-  // }
+  {
+    slug: 'education-support',
+    aliases: ['education', 'school-support', 'student-support'],
+    title: 'Education Support',
+    summary:
+      'Education support helps children stay in school by reducing the financial and social barriers that keep families from sustaining learning.',
+    focus:
+      'This project supports vulnerable students with learning materials, encouragement, and community follow-up so they can remain enrolled and motivated.',
+    image: projectBanners.education,
+    tags: ['Children and youth', 'Education', 'Community support'],
+    media: {
+      videoUrl: '',
+      videoPoster: projectBanners.education,
+      videoTitle: 'Education support story',
+      videoText: 'A visual space for classroom support, student encouragement, and learning materials.',
+      photos: [
+        {
+          src: projectBanners.education,
+          alt: 'Students learning in a classroom',
+          caption: 'Helping children remain enrolled and prepared to learn'
+        },
+        {
+          src: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
+          alt: 'Books and classroom materials',
+          caption: 'Learning materials that reduce school barriers'
+        }
+      ]
+    },
+    detail: {
+      kicker: 'Education for children',
+      heading: 'Keeping children learning, confident, and supported',
+      paragraphs: [
+        'For many families, the cost of school supplies, uniforms, transportation, and basic learning materials can interrupt a child\'s education. The Education Support project responds to those barriers by helping children access the practical tools they need to participate fully in school.',
+        'The project also recognizes that education is not only about materials. Children need encouragement, role models, and a community that believes in their future. Through mentoring and family engagement, students receive support that strengthens confidence and helps them stay committed to learning.',
+        'By helping children remain in school, the project contributes to long-term opportunity for families and communities. Every child who continues learning gains a stronger chance to build skills, make informed choices, and participate meaningfully in society.'
+      ],
+      closing:
+        'A child who is supported in school is better prepared to build a stable, hopeful future.'
+    },
+    overview:
+      'This project combines school materials, mentoring, and family engagement so children can remain enrolled and supported through every stage of learning.',
+    cards: [
+      {
+        title: 'Student support',
+        text: 'We provide books, stationery, and learning tools for children facing financial barriers.'
+      },
+      {
+        title: 'Mentoring',
+        text: 'Volunteer mentors guide students through school challenges and confidence-building activities.'
+      }
+    ],
+    why:
+      'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
+    impact: ['School supplies', 'Learning support', 'Mentorship'],
+    related: ['children-slippers-donation'],
+    supportLinks: defaultSupportLinks
+  }
 ]
 
 const normalizeSlug = (value = '') =>
@@ -556,7 +390,7 @@ const project = computed(() => {
     why:
       'Community-centered projects help turn urgent needs into organized action and long-term progress.',
     impact: ['Practical support', 'Community participation', 'Sustainable impact'],
-    related: ['unity-sport-tournament', 'children-slippers-donation'],
+    related: ['children-slippers-donation', 'education-support'],
     supportLinks: defaultSupportLinks
   }
 })
@@ -566,6 +400,28 @@ const relatedProjects = computed(() =>
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter(Boolean)
     .slice(0, 2)
+)
+
+const splitImage = computed(
+  () => project.value.media.photos?.[0]?.src || project.value.image || defaultHero
+)
+
+const detailIntroParagraphs = computed(() =>
+  project.value.detail.paragraphs.slice(0, 2)
+)
+
+const detailHighlightText = computed(
+  () => project.value.detail.paragraphs[2] || project.value.detail.closing
+)
+
+const detailContinueParagraphs = computed(() =>
+  project.value.detail.paragraphs.length > 3
+    ? project.value.detail.paragraphs.slice(3)
+    : []
+)
+
+const showFinalClosing = computed(
+  () => project.value.detail.paragraphs.length > 2
 )
 
 const bannerForProject = computed(
@@ -709,72 +565,114 @@ iframe {
   font-weight: 800;
 }
 
-.media-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-  gap: 24px;
+.project-detail-banner {
+  background: linear-gradient(180deg, rgba(7, 82, 116, 0.06), rgba(255, 255, 255, 0.9));
+  padding: 56px 0;
+}
+
+.detail-banner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.project-details {
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px 40px;
   margin-top: 32px;
 }
 
-.video-card,
-.photo-card,
-.overview-card,
-.why-card,
-.project-link-card {
-  border: 1px solid #dce7f0;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(0, 29, 61, 0.06);
+.detail-copy {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.video-card {
+.detail-copy.continuation {
+  margin-top: 28px;
+}
+
+.project-highlight {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.4fr) minmax(260px, 0.7fr);
+  gap: 28px;
+  margin-top: 40px;
+  align-items: center;
+}
+
+.highlight-image {
   overflow: hidden;
+  border-radius: 24px;
+  width: 100%;
+  height: 360px;
+  min-height: 360px;
+  max-height: 360px;
+  background: #e8f5fb;
 }
 
-.video-card h3,
-.video-card p {
-  padding-inline: 24px;
-}
-
-.video-card h3 {
-  padding-top: 24px;
-}
-
-.video-card p {
-  padding-bottom: 24px;
-}
-
-.video-frame {
-  aspect-ratio: 16 / 9;
-  background: #001d3d;
-}
-
-.video-frame iframe,
-.video-frame img {
+.highlight-image img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.photo-grid {
+.highlight-copy {
   display: grid;
-  gap: 24px;
+  gap: 1rem;
+  padding: 28px;
+  border: 1px solid #d9e4ef;
+  border-radius: 20px;
+  background: #f7fbff;
 }
 
-.photo-card {
-  overflow: hidden;
+.highlight-copy h3 {
   margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  color: #073b5a;
 }
 
-.photo-card img {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+.project-all-links {
+  margin-top: 48px;
+  padding: 48px 0 12px;
+  border-top: 1px solid #d9e4ef;
 }
 
-.photo-card figcaption {
-  padding: 16px 18px;
-  color: #14395b;
+.project-all-links .all-projects-intro {
+  max-width: 980px;
+  margin: 0 auto 32px;
+}
+
+.project-all-links .project-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.project-quick-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #073b5a;
   font-weight: 700;
-  line-height: 1.5;
+  text-decoration: none;
+  border: 1px solid #d5e5f1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.project-quick-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 24px rgba(7, 59, 92, 0.08);
+  background: #f0f9ff;
+}
+
+.project-quick-link--cta {
+  background: #073b5a;
+  color: #fff;
+  border-color: transparent;
 }
 
 .overview-grid,

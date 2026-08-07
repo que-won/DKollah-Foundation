@@ -452,15 +452,15 @@
           <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/download_xqrtge.png"
             title="Community Development far reaches."
             excerpt="Our latest health initiative brought essential medical services to underserved communities."
-            category="Health" date="Jan 15, 2024" />
+            category="Health" date="-" />
           <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/medium-shot-woman-recording-herself_xryr9v.jpg"
             title="Scholarship Recipients Announced"
             excerpt="We're thrilled to announce our 2024 scholarship recipients from across the region."
-            category="Education" date="Jan 10, 2024" />
+            category="Education" date="-" />
           <NewsCard image="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Scholarship_l2iwn1.png"
             title="Women's Entrepreneurship Program Graduates"
             excerpt="50 women successfully completed our skills training and received startup funding."
-            category="Empowerment" date="Jan 5, 2024" />
+            category="Empowerment" date="-" />
         </div>
 
         <div class="text-center">

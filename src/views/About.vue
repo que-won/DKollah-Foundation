@@ -85,7 +85,7 @@
     <div class="about-video">
       <iframe
         class="about-video__media"
-        src="https://res.cloudinary.com/enlxs7ct/video/upload/v1785607028/Sports_Thriller_hhtetb.mp4"
+        src="https://player.cloudinary.com/embed/?cloud_name=enlxs7ct&public_id=DKollah_video_ewozcs"
         title="DKollah Foundation for Hope and Development video"
         allow="autoplay; encrypted-media; picture-in-picture; web-share"
         allowfullscreen

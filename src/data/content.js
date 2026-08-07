@@ -298,30 +298,6 @@ export const programs = [
 
 export const projects = [
   {
-    id: 1,
-    slug: 'Sports Tournament',
-    title: 'Unity Sports Tournament',
-    description: 'Unity Sport Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens. .',
-    coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604335/sport_day_4_tgwksb.jpg',
-    location: 'Nimba County and rural areas',
-    timeline: 'Ongoing',
-    status: 'Active',
-    overview:
-      'This project combines educational materials, counseling, and community engagement so children can remain enrolled and supported through every stage of learning.',
-    impact:
-      'Consistent school support helps reduce dropout rates, increase confidence, and create better opportunities for children and their families.',
-    focusAreas: ['School supplies', 'Learning support', 'Mentorship'],
-    highlights: [
-      { title: 'Student support', description: 'We provide books, stationery, and learning tools for children facing financial barriers.' },
-      { title: 'Mentoring', description: 'Volunteer mentors guide students through school challenges and confidence-building activities.' },
-    ],
-    gallery: [
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430217/Impacts_2_fonf7x.png',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430146/Youth_Empowerment_yecdkw.png',
-      'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430211/Education_zs0u2l.png',
-    ],
-  },
-  {
     id: 2,
     slug: 'children-slippers-donation',
     title: 'Children Slippers Donation',
