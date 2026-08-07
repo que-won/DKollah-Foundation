@@ -435,7 +435,7 @@ const cloudinaryReportUrl =
 const reports = [
   {
     id: 1,
-    title: 'Annual Impact Report 2025',
+    title: 'Annual Impact Report 2026',
     year: 2026,
     date: 'March 18, 2026',
     category: 'Annual Reports',

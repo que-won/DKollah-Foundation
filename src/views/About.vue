@@ -177,7 +177,7 @@
             <span class="about-approach-card__number" aria-hidden="true">01</span>
           </div>
           <div class="about-approach-card__body">
-            <h3>Community-driven</h3>
+            <h3>Community-Outreach</h3>
             <p>We partner with local leaders and families to design solutions that last.</p>
           </div>
         </article>

@@ -335,6 +335,40 @@ export const projects = [
       'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430289/Community_Health_Support_lm9si7.jpg',
     ],
   },
+  {
+    id: 3,
+    slug: 'unity-sport-tournament',
+    title: 'Unity Sports Tournament',
+    description:
+      'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sports Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
+    coverImage:
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785613092/sport_banner_m6wva8.png',
+    location: 'Gbehyi Guawin, Nimba County',
+    timeline: 'July 2026',
+    status: 'Completed',
+    overview:
+      'The Unity Sports Tournament united more than 1,000 citizens around sport, teamwork, and local pride, while strengthening community connections and youth engagement.',
+    impact:
+      'Sport brought people together, encouraged youth participation, and highlighted the Foundation’s role in building local solidarity.',
+    focusAreas: ['Community unity', 'Youth engagement', 'Sport for development'],
+    highlights: [
+      { title: 'Unity through sport', description: 'A large community tournament helped bring people together in celebration and shared purpose.' },
+      { title: 'Youth participation', description: 'Young people had the chance to play, compete, and experience teamwork in a welcoming environment.' },
+    ],
+    stats: [
+      {
+        icon:
+          'https://i.stci.uk/dam/icon---save-the-children-brand-asset-ch1285215.png/3o2t0qv2wjwnpb5743eewu584370h32c.png?g=0.5x0.33&w=96&h=96&format=webp&itok=23xBiyzV',
+        value: '1,000+',
+        label: 'citizens participated in the tournament over two weeks.',
+      },
+    ],
+    gallery: [
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604355/sport_day_1_u4ymba.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057226/sport_35_xyhsdu.jpg',
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057202/sport_31_jxafjt.jpg',
+    ],
+  },
   // {
   //   id: 3,
   //   slug: 'women-enterprise-initiative',
@@ -625,7 +659,7 @@ export const newsItems = [
     id: 2,
     slug: 'scholarship-recipients-announced-for-2024',
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1782430278/Scholarship_l2iwn1.png',
-    title: 'Scholarship Recipients Announced for 2024',
+    title: 'Scholarship Recipients Announced for 2026',
     excerpt: 'We are thrilled to announce 150 brilliant students who will receive full scholarships for secondary and tertiary education.',
     content: [
       'This year’s scholarship recipients were selected through a transparent review process that considered academic performance, need, and leadership potential.',

@@ -164,12 +164,17 @@ const projectBanners = {
   slippersDonation:
     'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604331/26_celebration_14_hlvmsr.jpg',
   education:
-    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80'
+    'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80',
+  unitySport:
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604336/sport_day_5_zn6ega.jpg',
+  community:
+    'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057229/sport_37_czhwrf.jpg'
 }
 
 const bannerBySlug = {
   'children-slippers-donation': projectBanners.slippersDonation,
   'slippers-donation': projectBanners.slippersDonation,
+  'unity-sport-tournament': projectBanners.unitySport,
   'education-support': projectBanners.education,
   education: projectBanners.education
 }
@@ -198,6 +203,9 @@ const projects = [
       'On July 26, 2026, children in Gbehyi Guawin, Nimba received a special donation of slippers as the Unity Sport Tournament concluded.',
     focus:
       'The donation extended the spirit of compassion beyond the games, ensuring the tournament touched lives both on and off the field.',
+    heroImage:
+      'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604326/26_celebration_10_fkuowc.jpg',
+    detailImage: projectBanners.slippersDonation,
     image: projectBanners.slippersDonation,
     tags: ['Gbehyi Guawin, Nimba', 'July 26, 2026', 'Children support'],
     media: {
@@ -256,6 +264,8 @@ const projects = [
       'From July 12 to July 26, 2026, the DKOLLAH Foundation hosted a Unity Sports Tournament in Gbehyi Guawin, Nimba County, bringing together more than 1,000 citizens.',
     focus:
       'The tournament used sport to build local unity, engage youth, and celebrate community pride across the county.',
+    heroImage: projectBanners.unitySport,
+    detailImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1784057226/sport_35_xyhsdu.jpg',
     image: projectBanners.unitySport,
     tags: ['Gbehyi Guawin, Nimba', 'July 2026', 'Unity through sport'],
     media: {
@@ -404,7 +414,7 @@ const relatedProjects = computed(() =>
 )
 
 const splitImage = computed(
-  () => project.value.media.photos?.[0]?.src || project.value.image || defaultHero
+  () => project.value.detailImage || project.value.media.photos?.[0]?.src || project.value.image || defaultHero
 )
 
 const detailIntroParagraphs = computed(() =>
@@ -426,7 +436,7 @@ const showFinalClosing = computed(
 )
 
 const bannerForProject = computed(
-  () => project.value.image || bannerBySlug[currentSlug.value] || defaultHero
+  () => project.value.heroImage || project.value.image || bannerBySlug[currentSlug.value] || defaultHero
 )
 
 const heroStyle = computed(() => ({
