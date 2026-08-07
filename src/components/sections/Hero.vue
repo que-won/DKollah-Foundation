@@ -39,7 +39,7 @@
     </div>
 
     <!-- Content -->
-    <div class="container-custom relative z-10 w-full">
+    <div class="container-custom relative w-full">
       <div class="grid md:grid-cols-3 gap-8 items-center">
         <!-- Left Content -->
         <div class="text-white md:col-span-1">
@@ -322,9 +322,9 @@
           </div>
         </div>
 
-        <div v-if="showReviewModal" class="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
-          <div class="w-full max-w-3xl rounded-xl bg-white p-5 shadow-2xl sm:p-7">
-            <div class="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div v-if="showReviewModal" class="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
+          <div class="w-full max-w-2xl rounded-xl bg-white p-4 shadow-2xl sm:p-6">
+            <div class="flex flex-col gap-2 border-b border-slate-200 pb-2 sm:flex-row sm:items-center sm:justify-between">
               <h3 class="text-lg font-bold text-[#0A3B5F] sm:text-xl">Payment Instructions</h3>
               <button
                 type="button"
@@ -336,8 +336,8 @@
             </div>
 
             <div class="mt-6 space-y-5 text-left">
-              <div class="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
-                <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
+              <div class="rounded-1xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+                <p class="mb-0 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
                 <p class="rounded-2xl bg-white px-4 py-4 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
               </div>
 
@@ -390,7 +390,7 @@
           </div>
         </div>
 
-        <div v-if="showProcessingModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div v-if="showProcessingModal" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div class="w-full max-w-md rounded-lg bg-white p-6 text-center shadow-2xl">
             <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
             <h3 class="text-xl font-bold text-text">Waiting for Payment...</h3>
@@ -398,7 +398,7 @@
           </div>
         </div>
 
-        <div v-if="showSuccessModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div v-if="showSuccessModal" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
             <div class="text-center">
               <div class="mb-3 text-4xl">✅</div>
@@ -418,7 +418,7 @@
           </div>
         </div>
 
-        <div v-if="showErrorModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
+        <div v-if="showErrorModal" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black bg-opacity-50 p-4">
           <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
             <div class="text-center">
               <div class="mb-3 text-4xl">❌</div>
