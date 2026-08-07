@@ -277,17 +277,6 @@
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-text">Phone Number</label>
-              <input
-                v-model="mmPhoneNumber"
-                type="tel"
-                placeholder="+231 77X XXX XXX"
-                class="w-full border border-gray-300 px-3 py-2 focus:border-primary focus:outline-none"
-              />
-              <p v-if="mmPhoneError" class="mt-1 text-xs text-red-600">{{ mmPhoneError }}</p>
-            </div>
-
-            <div>
               <label class="mb-2 block text-sm font-semibold text-text">Amount</label>
               <div class="flex gap-2">
                 <input
@@ -305,41 +294,87 @@
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-semibold text-text">Your Name (Optional)</label>
-              <input
-                v-model="mmDonorName"
-                type="text"
-                placeholder="Your name"
+              <label class="mb-2 block text-sm font-semibold text-text">Project or Programme</label>
+              <select
+                v-model="mmProject"
                 class="w-full border border-gray-300 px-3 py-2 focus:border-primary focus:outline-none"
-              />
+              >
+                <option
+                  v-for="option in projectOptions"
+                  :key="option.value"
+                  :value="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
             </div>
+
+            <div class="h-4"></div>
 
             <Button
               variant="primary"
               size="lg"
               class="w-full !rounded-none !bg-blue-900 !py-3 !font-bold hover:!bg-blue-700"
-              @click="handleMobileMoneyDonation"
+              @click="handleMobileMoneyContinue"
             >
-              Donate Now
+              Continue
             </Button>
           </div>
         </div>
 
-        <div v-if="showConfirmationModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-          <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
-            <h3 class="text-xl font-bold text-text mb-4">Confirm Mobile Money Donation</h3>
-            <div class="space-y-3 text-sm text-gray-700">
-              <p>You are about to donate:</p>
-              <div class="rounded bg-gray-50 p-3 space-y-2">
-                <div class="flex justify-between"><span class="font-semibold">Network:</span><span>{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</span></div>
-                <div class="flex justify-between"><span class="font-semibold">Phone:</span><span>{{ mmPhoneNumber }}</span></div>
-                <div class="flex justify-between"><span class="font-semibold">Amount:</span><span>{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</span></div>
-              </div>
-              <p class="text-xs text-gray-600">A payment request will be sent to your mobile phone. Please enter your Mobile Money PIN to authorize the payment.</p>
+        <div v-if="showReviewModal" class="fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
+          <div class="mx-auto w-full max-w-3xl rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8">
+            <div class="flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="text-lg font-bold text-[#0A3B5F] sm:text-xl">Payment Instructions</h3>
+              <button
+                type="button"
+                @click="showReviewModal = false"
+                class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                Close
+              </button>
             </div>
-            <div class="mt-6 flex gap-3">
-              <button @click="showConfirmationModal = false" class="flex-1 rounded border-2 border-gray-300 px-4 py-2 font-semibold text-text hover:bg-gray-50">Cancel</button>
-              <Button variant="primary" class="flex-1" @click="sendPaymentRequest">Send Payment Request</Button>
+
+            <div class="mt-6 space-y-5 text-left">
+              <div class="rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+                <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
+                <p class="rounded-2xl bg-white px-4 py-4 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">0880-308-447</p>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Recipient Name</p>
+                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">Jerome Tokpa</p>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Reference Code</p>
+                <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ referenceCode }}</p>
+              </div>
+
+              <p class="text-sm leading-6 text-slate-600">Please include the reference code when making the payment to ensure quick processing.</p>
+            </div>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                @click="showReviewModal = false"
+                class="w-full rounded-3xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                @click="closePaymentInstructions"
+                class="w-full rounded-3xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+              >
+                Done
+              </button>
             </div>
           </div>
         </div>
@@ -547,26 +582,39 @@ const currentVisaAmounts = computed(() =>
   visaDonationType.value === 'monthly' ? monthlyVisaAmounts : oneTimeVisaAmounts,
 )
 
+const projectOptions = [
+  { value: 'unity-sport-tournament', label: 'Unity Sports Tournament' },
+  { value: 'children-slippers-donation', label: 'Children Slippers Donation' },
+  { value: 'education-support', label: 'Education Support' },
+  { value: 'community-empowerment', label: 'Community Empowerment' }
+]
+
 const mmSelectedNetwork = ref('orange')
-const mmPhoneNumber = ref('')
-const mmPhoneError = ref('')
 const mmAmount = ref(100)
 const mmCurrency = ref('USD')
-const mmDonorName = ref('')
-const showConfirmationModal = ref(false)
+const mmProject = ref('unity-sport-tournament')
+const mmEmail = ref('')
+const mmEmailError = ref('')
+const showReviewModal = ref(false)
 const showProcessingModal = ref(false)
 const showSuccessModal = ref(false)
 const showErrorModal = ref(false)
 const transactionId = ref('')
+const referenceCode = ref(`REF-${Math.random().toString(36).slice(2, 10).toUpperCase()}`)
 
-const validateLiberianPhone = (phone) => {
-  const cleanPhone = phone.replace(/\s/g, '')
-  const libPhoneRegex = /^(\+231|0)(77|76|88)\d{7}$/
+const validateEmail = (email) => {
+  const emailValue = email.trim()
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-  if (!cleanPhone) return 'Phone number is required'
-  if (!libPhoneRegex.test(cleanPhone)) return 'Please enter a valid Liberian mobile number (+231 77/76/88 XXXXXXX)'
+  if (!emailValue) return 'Email is required'
+  if (!emailRegex.test(emailValue)) return 'Please enter a valid email address'
   return ''
 }
+
+const selectedProjectLabel = computed(() => {
+  const option = projectOptions.find((item) => item.value === mmProject.value)
+  return option ? option.label : 'Selected project'
+})
 
 const goToDonatePage = () => {
   router.push('/donate')
@@ -580,29 +628,38 @@ const handleDonateClick = () => {
   }
 }
 
-const handleMobileMoneyDonation = () => {
-  mmPhoneError.value = validateLiberianPhone(mmPhoneNumber.value)
+const handleMobileMoneyContinue = () => {
+  mmEmailError.value = ''
 
-  if (mmPhoneError.value) return
   if (!mmAmount.value || mmAmount.value <= 0) {
-    mmPhoneError.value = 'Please enter a valid donation amount'
+    mmEmailError.value = 'Please enter a valid donation amount'
     return
   }
 
-  showConfirmationModal.value = true
+  showReviewModal.value = true
+}
+
+const confirmReviewPayment = () => {
+  mmEmailError.value = validateEmail(mmEmail.value)
+
+  if (mmEmailError.value) return
+
+  showReviewModal.value = false
+  sendPaymentRequest()
 }
 
 const sendPaymentRequest = async () => {
-  showConfirmationModal.value = false
   showProcessingModal.value = true
+  showErrorModal.value = false
+  showSuccessModal.value = false
 
   try {
     const result = await initiatePayment({
       network: mmSelectedNetwork.value,
-      phoneNumber: mmPhoneNumber.value,
       amount: mmAmount.value,
       currency: mmCurrency.value,
-      donorName: mmDonorName.value || 'Anonymous',
+      project: mmProject.value,
+      email: mmEmail.value,
     })
 
     await new Promise((resolve) => setTimeout(resolve, 2500))
@@ -633,9 +690,13 @@ const closeErrorModal = () => {
   showErrorModal.value = false
 }
 
+const closePaymentInstructions = () => {
+  showReviewModal.value = false
+}
+
 const retryPayment = () => {
   showErrorModal.value = false
-  showConfirmationModal.value = true
+  showReviewModal.value = true
 }
 
 const downloadReceipt = async () => {
@@ -654,11 +715,11 @@ const downloadReceipt = async () => {
 
 const resetMobileMoneyForm = () => {
   mmSelectedNetwork.value = 'orange'
-  mmPhoneNumber.value = ''
-  mmPhoneError.value = ''
   mmAmount.value = 100
   mmCurrency.value = 'USD'
-  mmDonorName.value = ''
+  mmProject.value = 'unity-sport-tournament'
+  mmEmail.value = ''
+  mmEmailError.value = ''
 }
 
 const initiatePayment = async (paymentData) => {
