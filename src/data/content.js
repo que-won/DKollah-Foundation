@@ -1,8 +1,8 @@
 export const programs = [
   {
     id: 1,
-    slug: 'guawin-elementary-school-renovation',
-    title: 'Guawin Elementary School Renovation',
+    slug: 'guawin-public-school-renovation',
+    title: 'Guawin Public School Renovation',
     description:
       'The DKollah Foundation for Hope & Development (DFoHD) is transforming an abandoned school in Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia into a safe and inspiring learning environment for children.',
     coverImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1786138550/School_renovation_qrsas2.jpg',
@@ -373,8 +373,8 @@ export const projects = [
   },
   {
     id: 4,
-    slug: 'guawin-elementary-school-renovation',
-    title: 'Guawin Elementary School Renovation',
+    slug: 'guawin-public-school-renovation',
+    title: 'Guawin Public School Renovation',
     description:
       'The DKollah Foundation for Hope & Development (DFoHD) is transforming an abandoned school in Gbehyi Guawin, Wee-Gbehyi Mahn District, Nimba County, Liberia into a safe and inspiring learning environment for children.',
     coverImage:
