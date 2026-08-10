@@ -583,7 +583,7 @@ const handleSectionClick = (section) => {
   min-height: 56px;
   padding: 1rem 1.25rem;
   border: 1px solid #cbd5e1;
-  border-radius: 16px;
+  border-radius: 6px;
   font-size: 1rem;
   color: #0f172a;
   outline: none;
@@ -596,7 +596,7 @@ const handleSectionClick = (section) => {
 
 .site-search-suggestions {
   border-top: 1px solid #e2e8f0;
-  padding: 1rem 1.75rem 1.75rem;
+  padding: 0.51rem 1.75rem 0.51rem;
 }
 
 .site-search-suggestions__label {
@@ -619,9 +619,8 @@ const handleSectionClick = (section) => {
 .site-search-suggestion__button {
   width: 100%;
   text-align: left;
-  padding: 1rem 1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  padding: 0.31rem 1rem;
+  border-radius: 6px;
   background: #f8fafc;
   color: #0f172a;
   cursor: pointer;

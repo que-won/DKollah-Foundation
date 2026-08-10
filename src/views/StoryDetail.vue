@@ -35,11 +35,11 @@
           <img
             :src="story.image"
             :alt="story.title"
-            class="h-[360px] w-full rounded-3xl object-cover shadow-lg"
+            class="h-[360px] w-full object-cover shadow-lg"
           />
         </div>
 
-        <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div class=" p-8 shadow-sm">
           <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#32B9E8]">At a glance</p>
           <h2 class="mt-3 text-2xl font-black text-[#0A3B5F]">Why this story matters</h2>
           <p class="mt-4 text-lg leading-8 text-slate-700">
@@ -57,7 +57,7 @@
     </section>
 
     <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 lg:p-10">
+      <div class=" p-8 shadow-sm lg:p-10">
         <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#32B9E8]">The story</p>
         <h2 class="mt-3 text-3xl font-black text-[#0A3B5F]">What changed</h2>
         <div class="mt-6 space-y-5 text-lg leading-8 text-slate-700">
@@ -98,7 +98,7 @@
           v-for="item in relatedStories"
           :key="item.slug"
           :to="{ name: 'StoryDetail', params: { slug: item.slug } }"
-          class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          class="rounded-[5px] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
         >
           <h3 class="text-xl font-bold text-[#0A3B5F]">{{ item.title }}</h3>
           <p class="mt-3 text-sm leading-7 text-slate-600">{{ item.summary }}</p>

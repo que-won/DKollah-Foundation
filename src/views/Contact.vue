@@ -12,9 +12,9 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-6 w-full max-w-[580px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
-      <h1 id="contact-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
-        Contact
+    <div class="mx-6 w-full max-w-[480px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="contact-banner-title" class="text-4xl font-extrabold leading-none tracking-normal sm:text-5xl lg:text-6xl">
+        Contact Us
       </h1>
       <p class="mt-6 max-w-[360px] text-2xl font-bold leading-tight text-white sm:text-2xl">
         DKollah Foundation for Hope and Development

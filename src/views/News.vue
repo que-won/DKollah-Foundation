@@ -26,7 +26,7 @@
     </section>
 
     <section class="news-hero">
-      <p class="news-kicker">Foundation News</p>
+      <p class="news-kicker">Dkollah Foundation for Hope and Developmenty News</p>
       <h1>Latest updates from DKollah Foundation</h1>
       <p>
         Follow announcements, community stories, program updates, and upcoming
@@ -133,7 +133,7 @@ import { newsItems } from '@/data/content'
 
 .news-kicker {
   margin: 0 0 12px;
-  color: #d9a441;
+  color: #32B9E8;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;

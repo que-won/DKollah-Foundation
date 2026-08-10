@@ -134,7 +134,7 @@
           <div
             v-for="pillar in pillars"
             :key="pillar.title"
-            class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200"
+            class="p-6 shadow-sm border-l"
           >
             <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#32B9E8]/15 text-[#0A3B5F]">
               <component :is="pillar.icon" class="h-6 w-6" />

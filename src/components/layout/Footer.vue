@@ -30,7 +30,7 @@
           <h3 class="font-poppins font-bold mb-4">Support</h3>
           <ul class="space-y-2 text-sm text-gray-300">
             <li><RouterLink to="/donate" class="hover:text-[#34c0f7] transition-colors">Donate</RouterLink></li>
-            <li><RouterLink to="/get-involved" class="hover:text-[#34c0f7] transition-colors">Get Involved</RouterLink></li>
+            <li><RouterLink to="/volunteer" class="hover:text-[#34c0f7] transition-colors">Get Involved</RouterLink></li>
             <li><RouterLink to="/contact" class="hover:text-[#34c0f7] transition-colors">Contact</RouterLink></li>
             <li><a href="#" class="hover:text-[#34c0f7] transition-colors">FAQs</a></li>
           </ul>

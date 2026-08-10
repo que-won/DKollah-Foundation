@@ -50,16 +50,16 @@
 
       <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid gap-8 lg:grid-cols-[1fr_0.42fr]">
-          <article class="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200 md:p-8">
+          <article class="rounded-[6px] bg-slate-50 p-6 ring-1 ring-slate-200 md:p-8">
             <p class="text-sm font-bold uppercase tracking-wide text-[#32B9E8]">Report details</p>
             <h2 class="mt-2 text-2xl font-bold text-[#0A3B5F]">About this publication</h2>
             <p class="mt-4 leading-7 text-slate-700">{{ selectedReport.detail }}</p>
             <div class="mt-8 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+              <div class="rounded-[5px] bg-white p-4 ring-1 ring-slate-200">
                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Topic</p>
                 <p class="mt-1 font-bold text-[#0A3B5F]">{{ selectedReport.topic }}</p>
               </div>
-              <div class="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+              <div class="rounded-[5px] bg-white p-4 ring-1 ring-slate-200">
                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Published</p>
                 <p class="mt-1 font-bold text-[#0A3B5F]">{{ selectedReport.date }}</p>
               </div>

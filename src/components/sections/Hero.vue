@@ -329,8 +329,7 @@
               <button
                 type="button"
                 @click="showReviewModal = false"
-                class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
-              >
+                class="inline-flex items-center justify-center   bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
                 Close
               </button>
             </div>
@@ -338,34 +337,34 @@
             <div class="mt-6 space-y-5 text-left">
               <div class="rounded-1xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
                 <p class="mb-0 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
-                <p class="rounded-2xl bg-white px-4 py-4 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
+                <p class="rounded-1xl bg-white px-2 py-2 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
                 </div>
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
                 </div>
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Recipient Name</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">Dkollah Foundation for Hope and Development</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">Dkollah Foundation for Hope and Development</p>
                 </div>
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Payment Network</p>
-                  <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</p>
                 </div>
               </div>
 
-              <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                 <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Reference Code</p>
-                <p class="rounded-2xl bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-900">{{ referenceCode }}</p>
+                <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ referenceCode }}</p>
               </div>
 
               <p class="text-sm leading-6 text-slate-600">Please include the reference code when making the payment to ensure quick processing.</p>
@@ -375,8 +374,7 @@
               <button
                 type="button"
                 @click="showReviewModal = false"
-                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50"
-              >
+                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50">
                 Back
               </button>
               <button
@@ -585,7 +583,7 @@ onBeforeUnmount(() => {
 
 const activeDonationTab = ref('overview')
 const visaDonationType = ref('one-time')
-const selectedVisaAmount = ref(100)
+const selectedVisaAmount = ref(5)
 const visaCustomAmount = ref(0)
 const oneTimeVisaAmounts = [1, 2, 4, 5]
 const monthlyVisaAmounts = [10, 15, 20, 25]
@@ -595,8 +593,8 @@ const currentVisaAmounts = computed(() =>
 
 const projectOptions = [
   { value: 'unity-sport-tournament', label: 'Unity Sports Tournament' },
-  { value: 'children-slippers-donation', label: 'Children Slippers Donation' },
-  { value: 'education-support', label: 'Education Support' },
+  { value: 'July 26 Give away', label: 'July 26 Give away' },
+  { value: 'Guawin Public School Renovation', label: 'Guawin Public School Renovation' },
   { value: 'community-empowerment', label: 'Community Empowerment' }
 ]
 
