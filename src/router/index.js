@@ -29,7 +29,7 @@ const routes = [
   {
     path: '/campaign-with-us',
     name: 'CampaignWithUs',
-    component: () => import('../views/GetInvolved.vue'),
+    component: () => import('../views/Donate.vue'),
   },
   {
     path: '/updates',
@@ -139,7 +139,7 @@ const routes = [
   {
     path: '/get-involved',
     name: 'GetInvolved',
-    component: () => import('../views/GetInvolved.vue'),
+    component: () => import('../views/Donate.vue'),
     meta: {
       title: 'Get Involved - DKollah Foundation',
       description: 'Join us in making a difference',
