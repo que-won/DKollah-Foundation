@@ -38,15 +38,14 @@
             <span>Beneficiaries</span>
             <strong>{{ campaign.beneficiaries }}</strong>
           </div>
-          <a
+          <button
             class="campaign-action-button"
-            :href="campaign.fundraiserUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            :aria-label="`Donate to ${campaign.title} in a new tab`"
+            type="button"
+            @click="openDonate"
+            :aria-label="`Open donate popup for ${campaign.title}`"
           >
             Donate Now
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -97,7 +96,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { programs, projects } from '@/data/content'
 
 const route = useRoute()
@@ -185,6 +184,18 @@ const formatCurrency = (value) => {
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(Number(value))
+}
+
+const router = useRouter()
+const openDonate = () => {
+  try {
+    // prefer router navigation
+    router.push({ path: '/donate', query: { open: '1', campaign: campaign.value.routeSlug } })
+  } catch (e) {
+    // fallback to full navigation if router fails
+    const slug = campaign.value?.routeSlug || campaign.value?.routeSlug === '' ? campaign.value.routeSlug : ''
+    window.location.href = `/donate?open=1&campaign=${encodeURIComponent(slug)}`
+  }
 }
 </script>
 
@@ -293,9 +304,8 @@ const formatCurrency = (value) => {
 
 .campaign-stat {
   padding: 1.25rem;
-  border-radius: 1rem;
+  border-radius: 6px;
   background: #f8fbff;
-  border: 1px solid #e2e8f0;
 }
 
 .campaign-stat span {

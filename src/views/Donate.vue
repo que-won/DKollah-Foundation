@@ -7,6 +7,10 @@
       primaryCTA="Read More"
       :showDonationBox="true"
       :onDonateNow="handleHeroDonateNow"
+      :openReview="Boolean(route.query.open)"
+      :initialProject="route.query.campaign"
+      :initialAmount="route.query.amount"
+      :initialNetwork="route.query.network"
     />
 
     <!--
@@ -188,15 +192,14 @@
                 >
                   View Details
                 </RouterLink>
-                <a
+                <button
                   class="campaign-button"
-                  :href="campaign.fundraiserUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="`Donate to ${campaign.title} in a new tab`"
+                  type="button"
+                  @click="openCampaignDonate(campaign)"
+                  :aria-label="`Open donate popup for ${campaign.title}`"
                 >
                   Donate Now
-                </a>
+                </button>
               </div>
             </div>
           </article>
@@ -217,11 +220,12 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 // import DonationForm from '../components/DonationForm.vue'
 import DonationSafeSection from '../components/sections/DonationSafeSection.vue'
 import DonationSpendSection from '../components/sections/DonationSpendSection.vue'
 import Hero from '../components/sections/Hero.vue'
+import { useRoute } from 'vue-router'
 // import { formsService } from '@/services/api/index'
 import { programs, projects } from '@/data/content'
 
@@ -284,6 +288,25 @@ const handleHeroDonateNow = () => {
   if (section) {
     section.scrollIntoView({ behavior: 'smooth' })
   }
+}
+
+const route = useRoute()
+watch(
+  () => route.query.open,
+  (val) => {
+    if (val) {
+      showDonationModal.value = true
+    }
+  },
+  { immediate: true }
+)
+
+const openCampaignDonate = (campaign) => {
+  const slug = campaign.routeSlug || campaign.slug || campaign.id || campaign.title || ''
+  const encoded = encodeURIComponent(String(slug))
+  // update URL to include query so modal watcher opens
+  window.history.replaceState({}, '', `/donate?open=1&campaign=${encoded}`)
+  showDonationModal.value = true
 }
 
 const normalizeSlug = (value = '') =>

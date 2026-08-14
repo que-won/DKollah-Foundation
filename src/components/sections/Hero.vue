@@ -474,6 +474,22 @@ const props = defineProps({
     type: Function,
     default: null,
   },
+  openReview: {
+    type: [Boolean, String],
+    default: false,
+  },
+  initialProject: {
+    type: String,
+    default: '',
+  },
+  initialAmount: {
+    type: [Number, String],
+    default: null,
+  },
+  initialNetwork: {
+    type: String,
+    default: '',
+  },
   slides: {
     type: Array,
     default: () => [],
@@ -702,6 +718,21 @@ const closeErrorModal = () => {
 const closePaymentInstructions = () => {
   showReviewModal.value = false
 }
+
+// openReview prop triggers showing the payment instructions modal from parent
+watch(
+  () => props.openReview,
+  (val) => {
+    if (val) {
+      // prefill project/network/amount if provided
+      if (props.initialProject) mmProject.value = String(props.initialProject)
+      if (props.initialAmount) mmAmount.value = Number(props.initialAmount)
+      if (props.initialNetwork) mmSelectedNetwork.value = String(props.initialNetwork)
+      showReviewModal.value = true
+    }
+  },
+  { immediate: true }
+)
 
 const retryPayment = () => {
   showErrorModal.value = false

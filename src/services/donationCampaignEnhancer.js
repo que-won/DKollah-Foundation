@@ -390,8 +390,10 @@ function campaignImage(campaign) {
 }
 
 function openFundraiser(campaign) {
-  if (!campaign.fundraiserUrl || campaign.fundraiserUrl === '#') return;
-  window.open(campaign.fundraiserUrl, '_blank', 'noopener,noreferrer');
+  // Prefer internal donate flow: navigate to donate page with query to open modal
+  const slug = campaign.slug || campaign.id || campaign.title || '';
+  const encoded = encodeURIComponent(String(slug));
+  window.location.href = `/donate?open=1&campaign=${encoded}`;
 }
 
 function createModal() {
@@ -471,18 +473,19 @@ function card(campaign, modal) {
       <h3>${campaign.title}</h3>
       <p class="campaign-description">${campaign.shortDescription}</p>
       <div class="campaign-target">Target: ${money(campaign.targetAmount)}</div>
-      <div class="campaign-actions">
-        <button class="campaign-button secondary" type="button" data-view-details>View Details</button>
-        <a class="campaign-button" href="${campaign.fundraiserUrl}" target="_blank" rel="noopener noreferrer" aria-label="Donate to ${campaign.title} in a new tab">Donate Now</a>
-      </div>
+        <div class="campaign-actions">
+          <button class="campaign-button secondary" type="button" data-view-details>View Details</button>
+          <button class="campaign-button" type="button" data-card-donate aria-label="Open donate popup for ${campaign.title}">Donate Now</button>
+        </div>
     </div>
   `;
   article.querySelector('[data-view-details]').addEventListener('click', () => modal.open(campaign));
-  if (!campaign.fundraiserUrl || campaign.fundraiserUrl === '#') {
-    const donate = article.querySelector('a.campaign-button');
-    donate.setAttribute('aria-disabled', 'true');
-    donate.removeAttribute('href');
-    donate.addEventListener('click', (event) => event.preventDefault());
+  const donateBtn = article.querySelector('[data-card-donate]');
+  if (donateBtn) {
+    donateBtn.addEventListener('click', () => openFundraiser(campaign));
+    if (!campaign.fundraiserUrl || campaign.fundraiserUrl === '#') {
+      donateBtn.setAttribute('aria-disabled', 'true');
+    }
   }
   return article;
 }
