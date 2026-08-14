@@ -22,7 +22,7 @@
   <section class="about-banner" aria-labelledby="about-banner-title">
     <img
       class="about-banner__image"
-      src="https://res.cloudinary.com/enlxs7ct/image/upload/c_auto,h_683,w_1024/f_auto/q_auto/Impact3_wluou9.png"
+      src="https://res.cloudinary.com/enlxs7ct/image/upload/v1782254586/adorable-african-black-kids_eviygl.jpg"
       alt="DKollah Foundation for Hope and Development"
     />
     

@@ -245,7 +245,6 @@ const routeSearchItems = [
   { title: 'Impact Stories', subtitle: 'Read our stories', to: '/impact-stories' },
   { title: 'News', subtitle: 'Latest news and updates', to: '/news' },
   { title: 'Reports', subtitle: 'Browse reports', to: '/reports' },
-  { title: 'Research', subtitle: 'Research and insight', to: '/research' },
   { title: 'Donate', subtitle: 'Support our work', to: '/donate' },
   { title: 'Volunteer', subtitle: 'Volunteer opportunities', to: '/volunteer' },
   { title: 'Partner With Us', subtitle: 'Partner opportunities', to: '/partner' },
@@ -316,7 +315,6 @@ const routeModules = {
   '/impact-stories': () => import('../../views/OurImpact.vue'),
   '/news': () => import('../../views/News.vue'),
   '/reports': () => import('../../views/Report.vue'),
-  '/research': () => import('../../views/News.vue'),
   '/donate': () => import('../../views/Donate.vue'),
   '/volunteer': () => import('../../views/BecomeVolunteer.vue'),
   '/partner': () => import('../../views/Partner.vue'),
@@ -364,7 +362,6 @@ const navSections = [
     label: 'RESEARCH & REPORT',
     items: [
       { label: 'Reports', to: '/reports' },
-      { label: 'Research', to: '/research' },
     ],
   },
   {

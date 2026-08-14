@@ -13,14 +13,14 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-6 w-full max-w-[680px] bg-[#0f4c81]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
-      <h1 id="about-banner-title" class="text-5xl font-extrabold leading-none tracking-normal sm:text-6xl lg:text-7xl">
+    <div class="mx-6 w-full max-w-[480px] bg-[#0f4c81]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+      <h1 id="about-banner-title" class="text-xl font-extrabold leading-none tracking-normal sm:text-4xl lg:text-5xl">
        Partner with Us
       </h1>
-      <p class="mt-6 max-w-[560px] text-2xl font-bold leading-tight text-white sm:text-3xl">
+      <p class="mt-6 max-w-[360px] text-[9px] font-bold leading-tight text-white sm:text-xl">
         DKollah Foundation for Hope and Development
       </p>
-      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-xl">
+      <span class="mt-2 block text-lg leading-snug text-white/85 sm:text-[13px]">
         Become a partner and help us create lasting change in the lives of youth in need.
       </span>
     </div>

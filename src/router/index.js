@@ -42,11 +42,6 @@ const routes = [
     component: () => import('../views/News.vue'),
   },
   {
-    path: '/research',
-    name: 'Research',
-    component: () => import('../views/News.vue'),
-  },
-  {
     path: '/partner',
     name: 'Partner',
     component: () => import('../views/Partner.vue'),
