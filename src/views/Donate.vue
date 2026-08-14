@@ -292,6 +292,8 @@ const handleHeroDonateNow = () => {
 }
 
 const route = useRoute()
+import { useRouter } from 'vue-router'
+const router = useRouter()
 watch(
   () => route.query.open,
   (val) => {
@@ -305,11 +307,14 @@ watch(
 const openCampaignDonate = (campaign) => {
   const slug = campaign.routeSlug || campaign.slug || campaign.id || ''
   const title = campaign.title || ''
-  const encoded = encodeURIComponent(String(slug))
-  const encodedTitle = encodeURIComponent(String(title))
-  // update URL to include query so modal watcher opens; include default amount
-  window.history.replaceState({}, '', `/donate?open=1&campaign=${encoded}&campaignTitle=${encodedTitle}&amount=10`)
-  showDonationModal.value = true
+  const amount = 10
+  try {
+    // use router so `route.query` updates and `Hero` receives props and opens
+    router.replace({ path: '/donate', query: { open: '1', campaign: slug, campaignTitle: title, amount: String(amount) } })
+  } catch (e) {
+    // fallback to full navigation if router fails
+    window.location.href = `/donate?open=1&campaign=${encodeURIComponent(slug)}&campaignTitle=${encodeURIComponent(title)}&amount=${amount}`
+  }
 }
 
 const normalizeSlug = (value = '') =>
