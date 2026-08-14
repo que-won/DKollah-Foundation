@@ -391,9 +391,11 @@ function campaignImage(campaign) {
 
 function openFundraiser(campaign) {
   // Prefer internal donate flow: navigate to donate page with query to open modal
-  const slug = campaign.slug || campaign.id || campaign.title || '';
+  const slug = campaign.slug || campaign.id || '';
+  const title = campaign.title || '';
   const encoded = encodeURIComponent(String(slug));
-  window.location.href = `/donate?open=1&campaign=${encoded}`;
+  const encodedTitle = encodeURIComponent(String(title));
+  window.location.href = `/donate?open=1&campaign=${encoded}&campaignTitle=${encodedTitle}&amount=10`;
 }
 
 function createModal() {

@@ -341,10 +341,29 @@
               </div>
 
               <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
-                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
-                </div>
+                <template v-if="showBothAccounts">
+                  <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
+                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Orange Money Account</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">0761890474</p>
+                  </div>
+                  <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
+                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">MTN Mobile Money Account</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">0880880403</p>
+                  </div>
+                </template>
+                <template v-else>
+                  <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
+                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
+                  </div>
+                  <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
+                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
+                  </div>
+                </template>
+              </div>
+
+              <div v-if="showBothAccounts" class="mt-4">
                 <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
                   <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
                   <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
@@ -479,6 +498,10 @@ const props = defineProps({
     default: false,
   },
   initialProject: {
+    type: String,
+    default: '',
+  },
+  initialProjectLabel: {
     type: String,
     default: '',
   },
@@ -638,7 +661,9 @@ const validateEmail = (email) => {
 
 const selectedProjectLabel = computed(() => {
   const option = projectOptions.find((item) => item.value === mmProject.value)
-  return option ? option.label : 'Selected project'
+  if (option) return option.label
+  if (props.initialProjectLabel) return props.initialProjectLabel
+  return 'Selected project'
 })
 
 const goToDonatePage = () => {
@@ -709,6 +734,7 @@ const sendPaymentRequest = async () => {
 const closeSuccessModal = () => {
   showSuccessModal.value = false
   resetMobileMoneyForm()
+  showBothAccounts.value = false
 }
 
 const closeErrorModal = () => {
@@ -717,7 +743,10 @@ const closeErrorModal = () => {
 
 const closePaymentInstructions = () => {
   showReviewModal.value = false
+  showBothAccounts.value = false
 }
+
+const showBothAccounts = ref(false)
 
 // openReview prop triggers showing the payment instructions modal from parent
 watch(
@@ -725,9 +754,12 @@ watch(
   (val) => {
     if (val) {
       // prefill project/network/amount if provided
-      if (props.initialProject) mmProject.value = String(props.initialProject)
-      if (props.initialAmount) mmAmount.value = Number(props.initialAmount)
-      if (props.initialNetwork) mmSelectedNetwork.value = String(props.initialNetwork)
+      // this flow is triggered from campaign donate buttons — show both MM numbers
+      showBothAccounts.value = true
+      mmProject.value = props.initialProject ? String(props.initialProject) : mmProject.value
+      mmAmount.value = props.initialAmount ? Number(props.initialAmount) : 10
+      mmCurrency.value = 'USD'
+      // keep selected network as-is but display both numbers in the modal
       showReviewModal.value = true
     }
   },

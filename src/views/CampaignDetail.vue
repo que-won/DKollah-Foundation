@@ -188,13 +188,14 @@ const formatCurrency = (value) => {
 
 const router = useRouter()
 const openDonate = () => {
+  const slug = campaign.value?.routeSlug || ''
+  const title = campaign.value?.title || ''
   try {
-    // prefer router navigation
-    router.push({ path: '/donate', query: { open: '1', campaign: campaign.value.routeSlug } })
+    // prefer router navigation; include title and default amount
+    router.push({ path: '/donate', query: { open: '1', campaign: slug, campaignTitle: title, amount: '10' } })
   } catch (e) {
     // fallback to full navigation if router fails
-    const slug = campaign.value?.routeSlug || campaign.value?.routeSlug === '' ? campaign.value.routeSlug : ''
-    window.location.href = `/donate?open=1&campaign=${encodeURIComponent(slug)}`
+    window.location.href = `/donate?open=1&campaign=${encodeURIComponent(slug)}&campaignTitle=${encodeURIComponent(title)}&amount=10`
   }
 }
 </script>

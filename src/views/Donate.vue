@@ -9,6 +9,7 @@
       :onDonateNow="handleHeroDonateNow"
       :openReview="Boolean(route.query.open)"
       :initialProject="route.query.campaign"
+      :initialProjectLabel="route.query.campaignTitle"
       :initialAmount="route.query.amount"
       :initialNetwork="route.query.network"
     />
@@ -302,10 +303,12 @@ watch(
 )
 
 const openCampaignDonate = (campaign) => {
-  const slug = campaign.routeSlug || campaign.slug || campaign.id || campaign.title || ''
+  const slug = campaign.routeSlug || campaign.slug || campaign.id || ''
+  const title = campaign.title || ''
   const encoded = encodeURIComponent(String(slug))
-  // update URL to include query so modal watcher opens
-  window.history.replaceState({}, '', `/donate?open=1&campaign=${encoded}`)
+  const encodedTitle = encodeURIComponent(String(title))
+  // update URL to include query so modal watcher opens; include default amount
+  window.history.replaceState({}, '', `/donate?open=1&campaign=${encoded}&campaignTitle=${encodedTitle}&amount=10`)
   showDonationModal.value = true
 }
 
