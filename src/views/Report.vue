@@ -103,30 +103,47 @@
       </div>
 
       <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <div class="max-w-3xl">
-          <p class="mb-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
-            Research, Reports & Publications
-          </p>
-          <h1 class="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            Evidence and learning from DKollah Foundation programs
-          </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-blue-50">
-            Explore annual reports, research papers, policy briefs, strategic plans, and field-based
-            impact assessments focused on community development across Liberia.
-          </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#download-reports"
-              class="inline-flex items-center justify-center rounded-xl bg-[#32B9E8] px-6 py-3 text-sm font-bold text-[#062C47] shadow-lg shadow-cyan-900/20 transition hover:bg-white focus:outline-none focus:ring-4 focus:ring-cyan-200"
-            >
-              Browse Reports
-            </a>
-            <a
-              href="#stay-updated"
-              class="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#0A3B5F] focus:outline-none focus:ring-4 focus:ring-white/30"
-            >
-              Get Publication Updates
-            </a>
+        <div class="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="max-w-3xl">
+            <p class="mb-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
+              Research, Reports & Publications
+            </p>
+            <h1 class="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Evidence and learning from DKollah Foundation programs
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-blue-50">
+              Explore annual reports, research papers, policy briefs, strategic plans, and field-based
+              impact assessments focused on community development across Liberia.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#download-reports"
+                class="inline-flex items-center justify-center rounded-xl bg-[#32B9E8] px-6 py-3 text-sm font-bold text-[#062C47] shadow-lg shadow-cyan-900/20 transition hover:bg-white focus:outline-none focus:ring-4 focus:ring-cyan-200"
+              >
+                Browse Reports
+              </a>
+              <a
+                href="#stay-updated"
+                class="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#0A3B5F] focus:outline-none focus:ring-4 focus:ring-white/30"
+              >
+                Get Publication Updates
+              </a>
+            </div>
+          </div>
+
+          <div class="relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md overflow-hidden rounded-[28px] border border-white/20 bg-white/5 shadow-2xl shadow-cyan-950/20 backdrop-blur-sm">
+              <img
+                src="https://res.cloudinary.com/enlxs7ct/image/upload/v1785604349/sport_day_19_ej3vjn.jpg"
+                alt="DKollah Foundation community learning"
+                class="h-[280px] w-full object-cover sm:h-[340px]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#062C47]/75 via-[#062C47]/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-100">Impact stories</p>
+                <p class="mt-2 text-xl font-bold text-white">Learning that drives change</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

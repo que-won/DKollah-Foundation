@@ -322,84 +322,133 @@
           </div>
         </div>
 
-        <div v-if="showReviewModal" class="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-4 sm:p-6">
-          <div class="w-full max-w-2xl rounded-xl bg-white p-4 shadow-2xl sm:p-6">
+        <div v-if="showReviewModal" class="fixed inset-0 z-[99999] flex min-h-screen items-center justify-center overflow-y-auto bg-black bg-opacity-50 p-3 sm:p-4">
+          <div class="w-full max-w-xl rounded-xl bg-white p-3 shadow-2xl sm:p-4">
             <div class="flex flex-col gap-2 border-b border-slate-200 pb-2 sm:flex-row sm:items-center sm:justify-between">
-              <h3 class="text-lg font-bold text-[#0A3B5F] sm:text-xl">Payment Instructions</h3>
+              <h3 class="text-lg font-bold text-[#0A3B5F] sm:text-lg">Payment Instructions</h3>
               <button
                 type="button"
                 @click="showReviewModal = false"
-                class="inline-flex items-center justify-center   bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+                class="inline-flex items-center justify-center bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
                 Close
               </button>
             </div>
 
-            <div class="mt-6 space-y-5 text-left">
-              <div class="rounded-1xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
-                <p class="mb-0 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Amount to Send</p>
-                <p class="rounded-1xl bg-white px-2 py-2 text-lg font-bold text-primary shadow-sm sm:text-xl">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
+            <div class="mt-4 space-y-3 text-left">
+              <div class="rounded-1xl border border-primary/20 bg-primary/5 p-3 sm:p-4">
+                <p class="mb-0 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Amount to Send</p>
+
+                <template v-if="showBothAccounts">
+                  <div class="mt-2 flex items-center gap-2">
+                    <span class="text-lg font-bold text-primary">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}</span>
+                    <input
+                      v-model.number="mmAmount"
+                      type="number"
+                      min="1"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-bold text-primary shadow-sm focus:border-primary focus:outline-none"
+                    />
+                    <select v-model="mmCurrency" class="rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-700 focus:border-primary focus:outline-none">
+                      <option value="USD">USD</option>
+                      <option value="LRD">LRD</option>
+                    </select>
+                  </div>
+                </template>
+
+                <template v-else>
+                  <p class="rounded-1xl bg-white px-2 py-2 text-base font-bold text-primary shadow-sm sm:text-lg">{{ mmCurrency === 'USD' ? '$' : 'LD$' }}{{ mmAmount }} {{ mmCurrency }}</p>
+                </template>
               </div>
 
-              <div class="grid gap-4 sm:grid-cols-2">
+              <div v-if="showBothAccounts" class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
+                <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Choose Payment Method</p>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    @click="mmSelectedNetwork = 'orange'"
+                    :class="[
+                      'rounded-xl border px-3 py-3 text-left transition-all',
+                      mmSelectedNetwork === 'orange'
+                        ? 'border-orange-500 bg-orange-50 shadow-sm'
+                        : 'border-slate-200 bg-slate-50 hover:border-orange-500'
+                    ]"
+                  >
+                    <span class="block text-xs font-semibold text-slate-900">Orange Money</span>
+                  </button>
+                  <button
+                    type="button"
+                    @click="mmSelectedNetwork = 'mtn'"
+                    :class="[
+                      'rounded-xl border px-3 py-3 text-left transition-all',
+                      mmSelectedNetwork === 'mtn'
+                        ? 'border-yellow-700 bg-yellow-50 shadow-sm'
+                        : 'border-slate-200 bg-slate-50 hover:border-yellow-700'
+                    ]"
+                  >
+                    <span class="block text-xs font-semibold text-slate-900">MTN Mobile Money</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
                 <template v-if="showBothAccounts">
                   <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Orange Money Account</p>
-                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">0761890474</p>
+                    <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-base font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
                   </div>
                   <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">MTN Mobile Money Account</p>
-                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">0880880403</p>
+                    <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Selected Project/Programme</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
                   </div>
                 </template>
                 <template v-else>
                   <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
-                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
+                    <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">{{ mmSelectedNetwork === 'orange' ? 'Orange Money Account' : 'MTN Mobile Money Account' }}</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-base font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? '0761890474' : '0880880403' }}</p>
                   </div>
                   <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                    <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
-                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
+                    <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Selected Project/Programme</p>
+                    <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
                   </div>
                 </template>
               </div>
 
-              <div v-if="showBothAccounts" class="mt-4">
+              <div v-if="showBothAccounts" class="mt-2">
                 <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Selected Project/Programme</p>
-                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
+                  <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Selected Project/Programme</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">{{ selectedProjectLabel }}</p>
                 </div>
               </div>
 
-              <div class="grid gap-4 sm:grid-cols-2">
+              <div class="grid gap-3 sm:grid-cols-2">
                 <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Recipient Name</p>
-                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">Dkollah Foundation for Hope and Development</p>
+                  <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Recipient Name</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">Dkollah Foundation for Hope and Development</p>
                 </div>
                 <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                  <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Payment Network</p>
-                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</p>
+                  <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Payment Network</p>
+                  <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">{{ mmSelectedNetwork === 'orange' ? 'Orange Money' : 'MTN Mobile Money' }}</p>
                 </div>
               </div>
 
               <div class="rounded-1xl border border-slate-200 bg-white p-2 shadow-sm">
-                <p class="mb-2 text-xs uppercase tracking-[0.24em] text-[#0A3B5F]">Reference Code</p>
-                <p class="rounded-1xl bg-slate-50 px-2 py-2 text-lg font-semibold text-slate-900">{{ referenceCode }}</p>
+                <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#0A3B5F]">Reference Code</p>
+                <p class="rounded-1xl bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-900">{{ referenceCode }}</p>
               </div>
 
-              <p class="text-sm leading-6 text-slate-600">Please include the reference code when making the payment to ensure quick processing.</p>
+              <p class="text-xs leading-5 text-slate-600">Please include the reference code when making the payment to ensure quick processing.</p>
             </div>
 
-            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 @click="showReviewModal = false"
-                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50">
+                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0A3B5F] transition hover:bg-slate-50">
                 Back
               </button>
               <button
                 type="button"
                 @click="closePaymentInstructions"
-                class="w-full rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                class="w-full rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 Done
               </button>
@@ -631,16 +680,19 @@ const currentVisaAmounts = computed(() =>
 )
 
 const projectOptions = [
-  { value: 'unity-sport-tournament', label: 'Unity Sports Tournament' },
-  { value: 'July 26 Give away', label: 'July 26 Give away' },
   { value: 'Guawin Public School Renovation', label: 'Guawin Public School Renovation' },
-  { value: 'community-empowerment', label: 'Community Empowerment' }
+  { value: 'Education & Capacity Building', label: 'Education & Capacity Building' },
+  { value: 'Health Promotion', label: 'Health Promotion' },
+  { value: 'Youth Empowerment & Skills Development', label: 'Youth Empowerment & Skills Development' },
+  { value: 'Advocacy & Human Rights', label: 'Advocacy & Human Rights' },
+  { value: 'community-Development', label: 'Community Development' },
+  { value: 'Women & Girls Empowerment', label: 'Women & Girls Empowerment' }
 ]
 
 const mmSelectedNetwork = ref('orange')
 const mmAmount = ref(100)
 const mmCurrency = ref('USD')
-const mmProject = ref('unity-sport-tournament')
+const mmProject = ref('Guawin Public School Renovation')
 const mmEmail = ref('')
 const mmEmailError = ref('')
 const showReviewModal = ref(false)
@@ -759,7 +811,7 @@ watch(
       mmProject.value = props.initialProject ? String(props.initialProject) : mmProject.value
       mmAmount.value = props.initialAmount ? Number(props.initialAmount) : 10
       mmCurrency.value = 'USD'
-      // keep selected network as-is but display both numbers in the modal
+      mmSelectedNetwork.value = props.initialNetwork === 'mtn' ? 'mtn' : 'orange'
       showReviewModal.value = true
     }
   },
@@ -789,7 +841,7 @@ const resetMobileMoneyForm = () => {
   mmSelectedNetwork.value = 'orange'
   mmAmount.value = 100
   mmCurrency.value = 'USD'
-  mmProject.value = 'unity-sport-tournament'
+  mmProject.value = 'Guawin Public School Renovation'
   mmEmail.value = ''
   mmEmailError.value = ''
 }

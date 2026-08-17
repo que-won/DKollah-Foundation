@@ -2,7 +2,7 @@
   <div v-if="program" class="bg-slate-50">
     <section class="relative isolate overflow-hidden bg-slate-950 text-white">
       <img
-        :src="program.image"
+        :src="program.image || program.coverImage || 'https://res.cloudinary.com/enlxs7ct/image/upload/v1786138550/School_renovation_qrsas2.jpg'"
         :alt="program.title"
         class="absolute inset-0 h-full w-full object-cover"
       />
@@ -16,11 +16,11 @@
           ← Back to all programs
         </RouterLink>
 
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Program spotlight</p>
-        <h1 class="mt-3 max-w-3xl text-4xl font-black leading-tight sm:text-5xl">
+        <p class="text-base font-semibold uppercase tracking-[0.2em] text-cyan-300">Program spotlight</p>
+        <h1 class="mt-3 max-w-3xl text-5xl font-black leading-tight sm:text-6xl">
           {{ program.title }}
         </h1>
-        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-200">
+        <p class="mt-5 max-w-3xl text-xl leading-8 text-slate-200">
           {{ program.description }}
         </p>
 
@@ -33,11 +33,11 @@
     <section class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
       <div class="grid gap-10 lg:grid-cols-[1.35fr_0.8fr]">
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Program overview</p>
-          <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+          <p class="text-base font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Program overview</p>
+          <h2 class="mt-3 text-4xl font-black text-slate-900 sm:text-5xl">
             What this initiative does
           </h2>
-          <p class="mt-5 text-lg leading-8 text-slate-700">
+          <p class="mt-5 text-xl leading-8 text-slate-700">
             {{ program.overview }}
           </p>
 
@@ -47,19 +47,19 @@
               :key="item.title"
               class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <h3 class="text-lg font-bold text-slate-900">{{ item.title }}</h3>
-              <p class="mt-2 text-sm leading-7 text-slate-600">{{ item.description }}</p>
+              <h3 class="text-xl font-bold text-slate-900">{{ item.title }}</h3>
+              <p class="mt-2 text-base leading-7 text-slate-600">{{ item.description }}</p>
             </div>
           </div>
         </div>
 
         <aside class="rounded-3xl bg-[#0f4b6c] p-8 text-white shadow-xl">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Why it matters</p>
+          <p class="text-base font-semibold uppercase tracking-[0.2em] text-cyan-200">Why it matters</p>
           <p class="mt-4 text-lg leading-8 text-slate-100">
             {{ program.impact }}
           </p>
 
-          <ul class="mt-8 space-y-3 text-sm text-slate-100">
+          <ul class="mt-8 space-y-3 text-base text-slate-100">
             <li
               v-for="point in program.focusAreas"
               :key="point"
@@ -75,8 +75,8 @@
 
     <section class="border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-        <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">How we work</p>
-        <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+        <p class="text-base font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">How we work</p>
+        <h2 class="mt-3 text-4xl font-black text-slate-900 sm:text-5xl">
           A practical approach from planning to delivery
         </h2>
 
@@ -87,15 +87,15 @@
             class="rounded-2xl border border-slate-200 bg-slate-50 p-6"
           >
             <h3 class="text-xl font-bold text-slate-900">{{ step.title }}</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600">{{ step.description }}</p>
+            <p class="mt-3 text-base leading-7 text-slate-600">{{ step.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <section v-if="program.gallery?.length" class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
-      <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Program photos</p>
-      <h2 class="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">Project gallery</h2>
+      <p class="text-base font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Program photos</p>
+      <h2 class="mt-3 text-4xl font-black text-slate-900 sm:text-5xl">Project gallery</h2>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <img
@@ -111,8 +111,8 @@
     <section class="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-16">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Related work</p>
-          <h2 class="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">
+          <p class="text-base font-bold uppercase tracking-[0.22em] text-[#0f4b6c]">Related work</p>
+          <h2 class="mt-2 text-4xl font-black text-slate-900 sm:text-5xl">
             Explore more programs
           </h2>
         </div>
@@ -132,8 +132,8 @@
   </div>
 
   <div v-else class="mx-auto max-w-4xl px-6 py-20 text-center sm:px-8 lg:px-16">
-    <h1 class="text-3xl font-black text-slate-900">Program not found</h1>
-    <p class="mt-4 text-lg text-slate-600">The program you requested does not exist yet.</p>
+    <h1 class="text-4xl font-black text-slate-900">Program not found</h1>
+    <p class="mt-4 text-xl text-slate-600">The program you requested does not exist yet.</p>
     <RouterLink to="/programs" class="mt-8 inline-flex rounded-full bg-[#0f4b6c] px-6 py-3 text-sm font-semibold text-white">
       Return to programs
     </RouterLink>

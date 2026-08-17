@@ -489,7 +489,7 @@ const heroStyle = computed(() => ({
 .eyebrow {
   margin: 0 0 12px;
   color: #0077a8;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -509,25 +509,26 @@ p {
 h1 {
   max-width: 760px;
   margin-bottom: 18px;
-  font-size: clamp(2.1rem, 5vw, 4.6rem);
-  line-height: 1.02;
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  line-height: 0.98;
 }
 
 h2 {
   max-width: 820px;
   margin-bottom: 18px;
-  font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+  font-size: clamp(2.4rem, 4vw, 4.2rem);
   line-height: 1.08;
 }
 
 h3 {
   margin-bottom: 10px;
-  font-size: 1.05rem;
+  font-size: 1.5rem;
 }
 
 p {
   max-width: 820px;
   color: #14395b;
+  font-size: 1.25rem;
   line-height: 1.8;
 }
 
@@ -539,6 +540,8 @@ iframe {
 
 .hero-summary {
   color: #fff;
+  font-size: 1.4rem;
+  line-height: 1.65;
   font-weight: 600;
 }
 
@@ -554,7 +557,7 @@ iframe {
   background: rgba(255, 255, 255, 0.18);
   padding: 8px 12px;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -594,7 +597,11 @@ iframe {
 
 .detail-copy {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.6rem;
+}
+
+.detail-copy p {
+  font-size: 1.25rem;
 }
 
 .detail-copy.continuation {
@@ -636,8 +643,12 @@ iframe {
 
 .highlight-copy h3 {
   margin: 0;
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-size: clamp(1.8rem, 2.3vw, 2.4rem);
   color: #073b5a;
+}
+
+.highlight-copy p {
+  font-size: 1.15rem;
 }
 
 .project-all-links {
