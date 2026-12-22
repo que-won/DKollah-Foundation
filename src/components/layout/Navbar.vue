@@ -31,6 +31,12 @@
         >
           Donate
         </RouterLink>
+        <RouterLink
+          to="/admin"
+          class="site-navbar__login"
+        >
+          Login
+        </RouterLink>
       </section>
     </div>
 
@@ -487,6 +493,18 @@ const handleSectionClick = (section) => {
   color: #ffffff;
   text-decoration: none;
 }
+.site-navbar__donate-section .site-navbar__login {
+  margin-left: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.site-navbar__donate-section .site-navbar__login:hover,
+.site-navbar__donate-section .site-navbar__login:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
 .site-navbar__bar {
   display: flex;
   align-items: center;
@@ -830,6 +848,12 @@ const handleSectionClick = (section) => {
   .site-navbar__donate {
     min-height: 38px;
     padding: 0 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .site-navbar__donate-section .site-navbar__login {
+    margin-left: 0.45rem;
+    padding: 0.4rem 0.55rem;
     font-size: 0.78rem;
   }
 }
