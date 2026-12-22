@@ -270,7 +270,7 @@ async function submitForm(form) {
 }
 
 function enhanceForm(form) {
-  if (form.dataset.enhancedSubmission === 'true') return;
+  if (form.dataset.noEnhance === 'true' || form.dataset.enhancedSubmission === 'true') return;
   form.dataset.enhancedSubmission = 'true';
   ensureHoneypot(form);
 

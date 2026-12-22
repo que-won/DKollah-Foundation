@@ -35,6 +35,7 @@
         </p>
         <form
           class="mt-6 space-y-4"
+          data-no-enhance="true"
           @submit.prevent="signIn"
         >
           <label class="block text-sm font-semibold">
