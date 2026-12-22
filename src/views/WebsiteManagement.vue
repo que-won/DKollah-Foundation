@@ -23,25 +23,36 @@
       <section v-else-if="authChecked && !user" class="rounded-xl bg-rose-50 p-5 text-rose-900">
         Administrator access is required. <RouterLink class="font-bold underline" to="/admin">Return to sign in</RouterLink>.
       </section>
-      <section v-else-if="user" class="space-y-6">
-        <nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-4" aria-label="Website management modules">
-          <button
-            v-for="module in modules"
-            :key="module.key"
-            class="rounded-lg px-4 py-2 text-sm font-bold"
-            :class="activeModule === module.key ? 'bg-[#0f4b6c] text-white' : 'bg-white text-slate-700 hover:bg-sky-50'"
-            type="button"
-            :aria-current="activeModule === module.key ? 'page' : undefined"
-            @click="activeModule = module.key"
+      <section v-else-if="user" class="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <aside class="h-fit rounded-2xl bg-white p-4 shadow-sm">
+          <h2 class="px-3 pb-3 text-xs font-bold uppercase tracking-widest text-slate-500">Admin workspace</h2>
+          <RouterLink
+            class="mb-2 block rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-slate-50"
+            to="/admin"
           >
-            {{ module.label }}
-          </button>
-        </nav>
+            Content Studio
+          </RouterLink>
+          <nav class="space-y-1" aria-label="Website management modules">
+            <button
+              v-for="module in modules"
+              :key="module.key"
+              class="w-full rounded-lg px-3 py-3 text-left text-sm font-bold"
+              :class="activeModule === module.key ? 'bg-sky-50 text-sky-900' : 'text-slate-700 hover:bg-slate-50'"
+              type="button"
+              :aria-current="activeModule === module.key ? 'page' : undefined"
+              @click="activeModule = module.key"
+            >
+              {{ module.label }}
+            </button>
+          </nav>
+        </aside>
 
-        <NavigationManager v-if="activeModule === 'navigation'" />
-        <PagesManager v-else-if="activeModule === 'pages'" :admin-user-id="user.id" />
-        <MediaLibrary v-else-if="activeModule === 'media'" />
-        <WebsitePreview v-else />
+        <div class="min-w-0 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+          <NavigationManager v-if="activeModule === 'navigation'" />
+          <PagesManager v-else-if="activeModule === 'pages'" :admin-user-id="user.id" />
+          <MediaLibrary v-else-if="activeModule === 'media'" />
+          <WebsitePreview v-else />
+        </div>
       </section>
       <p v-else-if="authChecked" class="rounded-xl bg-white p-5 text-slate-600">Checking administrator access…</p>
     </div>

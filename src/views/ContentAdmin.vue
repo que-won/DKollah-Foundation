@@ -104,6 +104,12 @@
           >
             {{ collection.label }}
           </button>
+          <RouterLink
+            class="mt-4 block rounded-lg border border-slate-200 px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            to="/admin/website"
+          >
+            Website pages &amp; navigation
+          </RouterLink>
         </aside>
 
         <section class="min-w-0 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
@@ -274,16 +280,13 @@
                   This controls the project/program lifecycle shown on related public features.
                 </span>
               </label>
-              <label class="block text-sm font-semibold">
-                Other content fields (JSON)
-                <textarea
-                  v-model="fieldsJson"
-                  class="mt-1 min-h-72 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
-                  spellcheck="false"
-                  required
+              <fieldset class="space-y-3 rounded-xl border border-slate-200 p-4">
+                <legend class="px-1 text-sm font-bold">Content details</legend>
+                <StructuredContentFields
+                  v-model="contentDraft"
+                  :shape="contentShape"
                 />
-                <span class="mt-1 block font-normal text-slate-500">Edit descriptions, images, links, and other fields. Use valid JSON.</span>
-              </label>
+              </fieldset>
               <label class="block text-sm font-semibold">
                 Publication status
                 <select v-model="draft.is_published" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
@@ -318,6 +321,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import StructuredContentFields from '@/components/admin/StructuredContentFields.vue'
 import { cmsClient, contentCollections, contentService } from '@/lib/cms'
 import {
   impactStories,
@@ -334,7 +338,8 @@ const password = ref('')
 const selectedCollection = ref('programs')
 const records = ref([])
 const draft = ref({})
-const fieldsJson = ref('{}')
+const contentDraft = ref({})
+const contentShape = ref({})
 const editing = ref(false)
 const isNewItem = ref(false)
 const slugAuto = ref(true)
@@ -367,6 +372,24 @@ const filteredRecords = computed(() => {
 const selectedLabel = computed(
   () => contentCollections.find((collection) => collection.key === selectedCollection.value)?.label
 )
+const collectionShape = computed(() => {
+  const shape = { ...(defaultsByCollection[selectedCollection.value]?.[0] || {}) }
+  delete shape.id
+  delete shape.slug
+  delete shape.title
+  delete shape.status
+  return shape
+})
+
+function emptyContentFromShape(shape) {
+  return Object.fromEntries(Object.entries(shape).map(([key, value]) => {
+    if (Array.isArray(value)) return [key, []]
+    if (typeof value === 'number') return [key, null]
+    if (typeof value === 'boolean') return [key, false]
+    if (value && typeof value === 'object') return [key, emptyContentFromShape(value)]
+    return [key, '']
+  }))
+}
 
 function setError(error) {
   errorMessage.value = error instanceof Error ? error.message : String(error)
@@ -444,6 +467,7 @@ function editRecord(record) {
   const workflowStatus = hasWorkflowStatus.value ? content.status || 'Active' : undefined
   delete content.id
   if (hasWorkflowStatus.value) delete content.status
+  contentShape.value = { ...content }
   draft.value = {
     id,
     slug: record.slug,
@@ -451,7 +475,7 @@ function editRecord(record) {
     is_published: record.is_published,
     workflow_status: workflowStatus,
   }
-  fieldsJson.value = JSON.stringify(content, null, 2)
+  contentDraft.value = content
   isNewItem.value = false
   slugAuto.value = false
   editing.value = true
@@ -465,7 +489,8 @@ function newItem() {
     is_published: false,
     workflow_status: hasWorkflowStatus.value ? 'Active' : undefined,
   }
-  fieldsJson.value = '{}'
+  contentShape.value = collectionShape.value
+  contentDraft.value = emptyContentFromShape(collectionShape.value)
   isNewItem.value = true
   slugAuto.value = true
   editing.value = true
@@ -487,17 +512,7 @@ function updateNewSlug() {
 
 async function saveItem() {
   clearMessages()
-  let content
-  try {
-    content = JSON.parse(fieldsJson.value)
-    if (!content || Array.isArray(content) || typeof content !== 'object') {
-      throw new Error('Content fields must be a JSON object.')
-    }
-  } catch (error) {
-    setError(error)
-    return
-  }
-
+  const content = { ...contentDraft.value }
   if (hasWorkflowStatus.value) content.status = draft.value.workflow_status || 'Active'
 
   busy.value = true
