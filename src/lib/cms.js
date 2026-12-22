@@ -25,7 +25,7 @@ export const contentService = {
 
   async list(collection) {
     if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
-
+ 
     const { data, error } = await cmsClient
       .from('site_content')
       .select('collection, slug, title, content, is_published, updated_at')

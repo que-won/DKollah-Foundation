@@ -1,14 +1,14 @@
 <template>
   <section class="space-y-6">
     <header>
-      <h2 class="text-2xl font-black text-[#0A3B5F]">Website preview</h2>
+      <h2 class="text-2xl font-black text-[#1558B0]">Website preview</h2>
       <p class="mt-1 text-sm text-slate-600">Open published pages and review recent administrator changes.</p>
     </header>
 
     <p v-if="errorMessage" class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{{ errorMessage }}</p>
 
     <div class="grid gap-6 xl:grid-cols-2">
-      <section class="rounded-xl border border-slate-200 p-4">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h3 class="font-bold">Pages</h3>
           <input v-model="search" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" type="search" placeholder="Search pages" aria-label="Search preview pages">
@@ -24,7 +24,7 @@
             </span>
             <a
               v-if="page.status === 'published'"
-              class="shrink-0 rounded-lg bg-[#0f4b6c] px-3 py-2 text-xs font-semibold text-white"
+              class="shrink-0 rounded-xl bg-[#1558B0] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#10498f]"
               :href="page.route_path"
               target="_blank"
               rel="noopener noreferrer"
@@ -35,7 +35,7 @@
         </ul>
       </section>
 
-      <section class="rounded-xl border border-slate-200 p-4">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h3 class="mb-3 font-bold">Recent activity</h3>
         <ul v-if="audit.length" class="max-h-[34rem] space-y-3 overflow-y-auto">
           <li v-for="entry in audit" :key="entry.id" class="border-b border-slate-100 pb-3 last:border-0">

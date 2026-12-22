@@ -2,7 +2,7 @@
   <section class="space-y-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-black text-[#0A3B5F]">Media library</h2>
+        <h2 class="text-2xl font-black text-[#1558B0]">Media library</h2>
         <p class="mt-1 text-sm text-slate-600">Upload and reuse approved images in managed page sections.</p>
       </div>
       <input v-model="search" class="w-full rounded-lg border border-slate-300 px-3 py-2 sm:max-w-xs" type="search" placeholder="Search media" aria-label="Search media">
@@ -12,7 +12,7 @@
     <p v-if="notice" class="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{{ notice }}</p>
 
     <div class="grid gap-6 lg:grid-cols-[minmax(280px,0.7fr)_minmax(0,1.3fr)]">
-      <section class="h-fit rounded-xl border border-slate-200 p-4">
+      <section class="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h3 class="mb-3 font-bold">Upload an image</h3>
         <label class="mb-4 block text-sm font-semibold">
           Accessibility text (alt text)
@@ -39,7 +39,7 @@
           No media matches this search.
         </div>
         <ul v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <li v-for="asset in filteredMedia" :key="asset.id" class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <li v-for="asset in filteredMedia" :key="asset.id" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             <img class="h-48 w-full object-cover" :src="asset.secure_url" :alt="asset.alt_text" loading="lazy">
             <div class="space-y-2 p-3">
               <p class="truncate text-sm font-semibold" :title="asset.cloudinary_public_id">{{ asset.alt_text || asset.cloudinary_public_id }}</p>

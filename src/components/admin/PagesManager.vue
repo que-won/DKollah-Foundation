@@ -2,12 +2,12 @@
   <section class="space-y-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-black text-[#0A3B5F]">Pages management</h2>
+        <h2 class="text-2xl font-black text-[#1558B0]">Pages management</h2>
         <p class="mt-1 text-sm text-slate-600">Manage page details, SEO, publication, and ordered content sections.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <input v-model="search" class="rounded-lg border border-slate-300 px-3 py-2" type="search" placeholder="Search pages" aria-label="Search pages">
-        <button class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-semibold text-white" type="button" @click="createPage">
+        <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-[#10498f]" type="button" @click="createPage">
           Add page
         </button>
       </div>
@@ -17,7 +17,7 @@
     <p v-if="notice" class="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800" role="status">{{ notice }}</p>
 
     <div class="grid gap-6 xl:grid-cols-[minmax(240px,0.65fr)_minmax(0,1.35fr)]">
-      <section class="rounded-xl border border-slate-200 p-4">
+      <section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm">
         <div class="mb-3 flex flex-wrap gap-2">
           <select v-model="statusFilter" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" aria-label="Filter by publication status">
             <option value="all">All statuses</option>
@@ -29,8 +29,8 @@
         <ul v-else class="space-y-2">
           <li v-for="page in filteredPages" :key="page.id">
             <button
-              class="w-full rounded-lg border p-3 text-left"
-              :class="selectedPage?.id === page.id ? 'border-sky-500 bg-sky-50' : 'border-slate-200 hover:border-slate-400'"
+              class="w-full rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              :class="selectedPage?.id === page.id ? 'border-sky-400 ring-2 ring-sky-100' : 'border-slate-200 hover:border-sky-200'"
               type="button"
               @click="selectPage(page)"
             >
@@ -51,7 +51,7 @@
       </section>
 
       <section v-if="draft" class="min-w-0 space-y-6">
-        <form data-no-enhance="true" class="space-y-5 rounded-xl border border-slate-200 p-4 sm:p-6" @submit.prevent="savePageDraft">
+        <form data-no-enhance="true" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" @submit.prevent="savePageDraft">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold">{{ isNewPage ? 'Create page' : 'Page settings' }}</h3>
@@ -156,14 +156,14 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button class="rounded-lg bg-[#0f4b6c] px-5 py-2.5 font-bold text-white" :disabled="loading" type="submit">
+            <button class="rounded-xl bg-[#1558B0] px-5 py-2.5 font-bold text-white transition hover:bg-[#10498f]" :disabled="loading" type="submit">
               {{ loading ? 'Saving…' : 'Save page' }}
             </button>
             <span class="text-xs text-slate-500">Only published pages and sections are visible publicly.</span>
           </div>
         </form>
 
-        <section class="rounded-xl border border-slate-200 p-4 sm:p-6">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold">Page sections</h3>
@@ -180,7 +180,7 @@
             <li
               v-for="(section, index) in sections"
               :key="section.id"
-              class="flex items-center gap-2 rounded-lg border border-slate-200 p-3"
+              class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-sky-200 hover:bg-white"
               draggable="true"
               @dragstart="draggedSectionId = section.id"
               @dragover.prevent
@@ -267,7 +267,7 @@
               Publish this section when its page is published
             </label>
             <div class="flex flex-wrap gap-2">
-              <button class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-semibold text-white" :disabled="loading" type="submit">
+              <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white transition hover:bg-[#10498f]" :disabled="loading" type="submit">
                 {{ loading ? 'Saving…' : 'Save section' }}
               </button>
               <button class="rounded-lg border border-slate-300 px-4 py-2 text-sm" type="button" @click="sectionEditing = false">
@@ -291,7 +291,7 @@
           </button>
         </header>
         <div class="max-h-[80vh] overflow-y-auto">
-          <section class="relative isolate overflow-hidden bg-[#0A3B5F] px-6 py-16 text-white sm:px-10">
+          <section class="relative isolate overflow-hidden bg-[#1558B0] px-6 py-16 text-white sm:px-10">
             <img
               v-if="draft.hero_media_id || draft.hero_image"
               class="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"

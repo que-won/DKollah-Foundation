@@ -340,9 +340,19 @@ const titleFromSlug = (slug) =>
 const currentSlug = computed(() =>
   normalizeSlug(route.params.slug || route.params.id || route.params.project || '')
 )
-const managedProjectStatus = computed(() =>
-  managedProjects.find((item) => normalizeSlug(item.slug) === currentSlug.value)?.status || 'Active'
-)
+const managedProjectStatus = computed(() => {
+  const directMatch = managedProjects.find(
+    (item) => normalizeSlug(item.slug) === currentSlug.value
+  )
+  if (directMatch) return directMatch.status || 'Active'
+
+  const legacyMatch = projects.find(
+    (item) => item.slug === currentSlug.value || item.aliases.includes(currentSlug.value)
+  )
+  return managedProjects.find(
+    (item) => normalizeSlug(item.slug) === normalizeSlug(legacyMatch?.slug)
+  )?.status || 'Active'
+})
 
 const project = computed(() => {
   const match = projects.find(
