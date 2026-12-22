@@ -66,6 +66,9 @@
                 :alt="project.title"
                 class="project-card__image h-56 w-full object-cover transition duration-500 group-hover:scale-105"
               />
+              <span class="absolute right-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-800 shadow">
+                {{ project.status || 'Active' }}
+              </span>
               <div class="project-card__label absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent px-5 py-4 text-white">
                 <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">Project</p>
                 <h3 class="mt-2 text-xl font-black leading-tight">{{ project.title }}</h3>

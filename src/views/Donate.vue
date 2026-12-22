@@ -363,8 +363,7 @@ const normalizeCampaign = (item) => {
   }
 }
 
-const allCampaigns = [...programs, ...projects]
-const campaigns = computed(() => allCampaigns.map(normalizeCampaign))
+const campaigns = computed(() => [...programs, ...projects].map(normalizeCampaign))
 const activeCampaigns = computed(() =>
   campaigns.value.filter((campaign) => !['inactive', 'closed', 'archived', 'completed'].includes(campaign.status.toLowerCase()))
 )

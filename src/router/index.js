@@ -249,6 +249,55 @@ const dynamicContentRouteNames = new Set([
   'StoryDetail',
   'NewsDetail',
 ])
+const contentCollectionsByRoute = {
+  ProgramDetail: ['programs'],
+  ProjectDetail: ['projects'],
+  StoryDetail: ['impact_stories'],
+  NewsDetail: ['news'],
+  CampaignDetail: ['programs', 'projects'],
+}
+
+function normalizeContentSlug(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
+
+async function isPublishedManagedContentRoute(to) {
+  const collections = contentCollectionsByRoute[to.name] || []
+  if (!collections.length) return true
+
+  const { data: states, error: stateError } = await cmsClient
+    .from('website_content_collections')
+    .select('collection, is_managed')
+    .in('collection', collections)
+  if (stateError) throw stateError
+
+  const managedCollections = (states || [])
+    .filter((state) => state.is_managed)
+    .map((state) => state.collection)
+  if (!managedCollections.length) return true
+
+  const records = await Promise.all(managedCollections.map(async (collection) => {
+    const { data, error } = await cmsClient
+      .from('site_content')
+      .select('slug, is_published')
+      .eq('collection', collection)
+    if (error) throw error
+    return data || []
+  }))
+  const requestedSlug = normalizeContentSlug(to.params.slug)
+  const isPublished = records.some((collectionRecords) =>
+    collectionRecords.some((record) =>
+      record.is_published && normalizeContentSlug(record.slug) === requestedSlug
+    )
+  )
+
+  return isPublished || managedCollections.length < collections.length
+}
 
 // Apply CMS SEO fields and prevent direct access to unpublished legacy pages.
 router.beforeEach(async (to) => {
@@ -274,7 +323,12 @@ router.beforeEach(async (to) => {
       return isLegacyPage ? '/404' : true
     }
 
-    if (!data) return isLegacyPage ? '/404' : true
+    if (!data) {
+      if (isLegacyPage) return '/404'
+      if (!isDynamicContentRoute) return true
+      const isPublished = await isPublishedManagedContentRoute(to)
+      return isPublished ? true : '/404'
+    }
     if (data.status !== 'published') return '/404'
     to.meta.cmsManagedPage = data.render_mode === 'cms' || !data.legacy_component
     document.title = data.seo_title || data.title

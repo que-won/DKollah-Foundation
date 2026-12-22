@@ -14,6 +14,15 @@ export const contentCollections = [
 ]
 
 export const contentService = {
+  async setCollectionManaged(collection) {
+    if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
+
+    const { error } = await cmsClient
+      .from('website_content_collections')
+      .upsert({ collection, is_managed: true }, { onConflict: 'collection' })
+    if (error) throw error
+  },
+
   async list(collection) {
     if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
 
@@ -44,10 +53,19 @@ export const contentService = {
 
     if (error) throw error
 
-    const { error: stateError } = await cmsClient
-      .from('website_content_collections')
-      .upsert({ collection, is_managed: true }, { onConflict: 'collection' })
-    if (stateError) throw stateError
+    await this.setCollectionManaged(collection)
+  },
+
+  async setPublished(collection, slug, isPublished) {
+    if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
+
+    const { error } = await cmsClient
+      .from('site_content')
+      .update({ is_published: isPublished })
+      .eq('collection', collection)
+      .eq('slug', slug)
+    if (error) throw error
+    await this.setCollectionManaged(collection)
   },
 
   async remove(collection, slug) {
@@ -60,5 +78,6 @@ export const contentService = {
       .eq('slug', slug)
 
     if (error) throw error
+    await this.setCollectionManaged(collection)
   },
 }

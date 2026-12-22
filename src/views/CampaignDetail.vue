@@ -41,10 +41,11 @@
           <button
             class="campaign-action-button"
             type="button"
+            :disabled="!canAcceptDonations"
             @click="openDonate"
             :aria-label="`Open donate popup for ${campaign.title}`"
           >
-            Donate Now
+            {{ canAcceptDonations ? 'Donate Now' : 'Donations closed' }}
           </button>
         </div>
       </div>
@@ -139,11 +140,11 @@ const normalizeCampaign = (item) => {
   }
 }
 
-const allCampaigns = [...programs, ...projects].map(normalizeCampaign)
-const currentSlug = normalizeSlug(route.params.slug || '')
+const allCampaigns = computed(() => [...programs, ...projects].map(normalizeCampaign))
+const currentSlug = computed(() => normalizeSlug(route.params.slug || ''))
 const campaign = computed(() =>
-  allCampaigns.find((item) => item.routeSlug === currentSlug) || {
-    routeSlug: currentSlug,
+  allCampaigns.value.find((item) => item.routeSlug === currentSlug.value) || {
+    routeSlug: currentSlug.value,
     title: 'Campaign not found',
     category: 'Campaign',
     status: 'Unavailable',
@@ -159,9 +160,14 @@ const campaign = computed(() =>
     videoUrl: '',
   }
 )
+const canAcceptDonations = computed(() =>
+  !['inactive', 'closed', 'archived', 'completed', 'unavailable'].includes(
+    String(campaign.value.status).toLowerCase()
+  )
+)
 
 const relatedCampaigns = computed(() =>
-  allCampaigns
+  allCampaigns.value
     .filter((item) => item.routeSlug !== campaign.value.routeSlug)
     .slice(0, 3)
 )
@@ -188,6 +194,7 @@ const formatCurrency = (value) => {
 
 const router = useRouter()
 const openDonate = () => {
+  if (!canAcceptDonations.value) return
   const slug = campaign.value?.routeSlug || ''
   const title = campaign.value?.title || ''
   try {
@@ -335,6 +342,11 @@ const openDonate = () => {
   font-weight: 800;
   text-decoration: none;
   text-align: center;
+}
+
+.campaign-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .campaign-video__embed {

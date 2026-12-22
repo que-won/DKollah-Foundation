@@ -840,3 +840,37 @@ Object.keys(contentCollections).forEach((collection) => {
     console.error(`Unable to load published ${collection} content:`, error)
   })
 })
+
+const collectionRefreshTimers = new Map()
+
+function refreshChangedCollection(payload) {
+  const collection = payload.new?.collection || payload.old?.collection
+  if (!collection || !contentCollections[collection]) return
+
+  clearTimeout(collectionRefreshTimers.get(collection))
+  collectionRefreshTimers.set(collection, setTimeout(() => {
+    refreshContentCollection(collection).catch((error) => {
+      console.error(`Unable to refresh published ${collection} content:`, error)
+    })
+  }, 50))
+}
+
+if (cmsClient) {
+  cmsClient
+    .channel('public-site-content')
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'website_content_collections',
+    }, refreshChangedCollection)
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'site_content',
+    }, refreshChangedCollection)
+    .subscribe((status) => {
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        console.error(`Public content realtime subscription failed: ${status}`)
+      }
+    })
+}

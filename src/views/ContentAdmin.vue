@@ -148,6 +148,30 @@
             {{ errorMessage }}
           </p>
 
+          <div class="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <input
+              v-model.trim="search"
+              class="rounded-lg border border-slate-300 px-3 py-2"
+              type="search"
+              placeholder="Search title or slug"
+              aria-label="Search content"
+            >
+            <select v-model="publicationFilter" class="rounded-lg border border-slate-300 px-3 py-2" aria-label="Filter by publication status">
+              <option value="all">All publication statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <select
+              v-if="hasWorkflowStatus"
+              v-model="workflowFilter"
+              class="rounded-lg border border-slate-300 px-3 py-2"
+              aria-label="Filter by project status"
+            >
+              <option value="all">All {{ workflowStatusLabel.toLowerCase() }} values</option>
+              <option v-for="status in workflowStatuses" :key="status" :value="status">{{ status }}</option>
+            </select>
+          </div>
+
           <div class="grid gap-6 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)]">
             <div>
               <p
@@ -157,34 +181,49 @@
                 Loading content…
               </p>
               <p
-                v-else-if="!records.length"
+                v-else-if="!filteredRecords.length"
                 class="rounded-lg bg-slate-50 p-5 text-sm leading-6 text-slate-600"
               >
-                No entries are stored yet. Import the current site content to start managing it here.
+                {{ records.length ? 'No entries match the current filters.' : 'No entries are stored yet. Import the current site content to start managing it here.' }}
               </p>
               <ul
                 v-else
                 class="space-y-2"
               >
                 <li
-                  v-for="record in records"
+                  v-for="record in filteredRecords"
                   :key="record.slug"
                 >
-                  <button
-                    class="w-full rounded-xl border p-3 text-left"
-                    :class="draft.slug === record.slug ? 'border-sky-500 bg-sky-50' : 'border-slate-200 hover:border-slate-400'"
-                    type="button"
-                    @click="editRecord(record)"
+                  <div
+                    class="flex items-start gap-2 rounded-xl border p-3"
+                    :class="draft.slug === record.slug ? 'border-sky-500 bg-sky-50' : 'border-slate-200'"
                   >
-                    <span class="block font-bold">{{ record.title }}</span>
-                    <span class="mt-1 block truncate text-xs text-slate-500">{{ record.slug }}</span>
-                    <span
-                      class="mt-2 inline-flex rounded-full px-2 py-1 text-xs font-bold"
-                      :class="record.is_published ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'"
+                    <button class="min-w-0 flex-1 text-left" type="button" @click="editRecord(record)">
+                      <span class="block font-bold">{{ record.title }}</span>
+                      <span class="mt-1 block truncate text-xs text-slate-500">{{ record.slug }}</span>
+                      <span
+                        class="mt-2 inline-flex rounded-full px-2 py-1 text-xs font-bold"
+                        :class="record.is_published ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'"
+                      >
+                        {{ record.is_published ? 'Published' : 'Draft' }}
+                      </span>
+                      <span
+                        v-if="hasWorkflowStatus"
+                        class="ml-1 mt-2 inline-flex rounded-full bg-sky-100 px-2 py-1 text-xs font-bold text-sky-900"
+                      >
+                        {{ record.content?.status || 'Active' }}
+                      </span>
+                    </button>
+                    <button
+                      class="shrink-0 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold hover:bg-slate-50 disabled:opacity-50"
+                      type="button"
+                      :disabled="busy"
+                      :aria-label="`${record.is_published ? 'Unpublish' : 'Publish'} ${record.title}`"
+                      @click="togglePublication(record)"
                     >
-                      {{ record.is_published ? 'Published' : 'Draft' }}
-                    </span>
-                  </button>
+                      {{ record.is_published ? 'Unpublish' : 'Publish' }}
+                    </button>
+                  </div>
                 </li>
               </ul>
             </div>
@@ -213,6 +252,7 @@
                   v-model.trim="draft.title"
                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
                   required
+                  @input="updateNewSlug"
                 >
               </label>
               <label class="block text-sm font-semibold">
@@ -220,9 +260,19 @@
                 <input
                   v-model.trim="draft.slug"
                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                  pattern="[a-zA-Z0-9][a-zA-Z0-9_-]*"
+                  :pattern="isNewItem ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined"
                   required
+                  @input="slugAuto = false"
                 >
+              </label>
+              <label v-if="hasWorkflowStatus" class="block text-sm font-semibold">
+                {{ workflowStatusLabel }}
+                <select v-model="draft.workflow_status" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+                  <option v-for="status in workflowStatuses" :key="status" :value="status">{{ status }}</option>
+                </select>
+                <span class="mt-1 block font-normal text-slate-500">
+                  This controls the project/program lifecycle shown on related public features.
+                </span>
               </label>
               <label class="block text-sm font-semibold">
                 Other content fields (JSON)
@@ -234,12 +284,12 @@
                 />
                 <span class="mt-1 block font-normal text-slate-500">Edit descriptions, images, links, and other fields. Use valid JSON.</span>
               </label>
-              <label class="flex items-center gap-2 text-sm font-semibold">
-                <input
-                  v-model="draft.is_published"
-                  type="checkbox"
-                >
-                Published on the public site
+              <label class="block text-sm font-semibold">
+                Publication status
+                <select v-model="draft.is_published" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+                  <option :value="false">Draft — hidden from the public site</option>
+                  <option :value="true">Published — visible on the public site</option>
+                </select>
               </label>
               <div class="flex gap-2">
                 <button
@@ -287,9 +337,33 @@ const draft = ref({})
 const fieldsJson = ref('{}')
 const editing = ref(false)
 const isNewItem = ref(false)
+const slugAuto = ref(true)
 const busy = ref(false)
 const notice = ref('')
 const errorMessage = ref('')
+const search = ref('')
+const publicationFilter = ref('all')
+const workflowFilter = ref('all')
+const workflowStatuses = ['Active', 'Completed', 'Closed', 'Archived', 'Inactive']
+const hasWorkflowStatus = computed(() => ['programs', 'projects'].includes(selectedCollection.value))
+const workflowStatusLabel = computed(() =>
+  selectedCollection.value === 'projects' ? 'Project status' : 'Program status'
+)
+const filteredRecords = computed(() => {
+  const query = search.value.toLowerCase()
+  return records.value.filter((record) => {
+    const matchesSearch = !query || `${record.title} ${record.slug}`.toLowerCase().includes(query)
+    const matchesPublication =
+      publicationFilter.value === 'all' ||
+      (publicationFilter.value === 'published' ? record.is_published : !record.is_published)
+    const currentWorkflowStatus = String(record.content?.status || 'Active').toLowerCase()
+    const matchesWorkflow =
+      !hasWorkflowStatus.value ||
+      workflowFilter.value === 'all' ||
+      currentWorkflowStatus === workflowFilter.value.toLowerCase()
+    return matchesSearch && matchesPublication && matchesWorkflow
+  })
+})
 const selectedLabel = computed(
   () => contentCollections.find((collection) => collection.key === selectedCollection.value)?.label
 )
@@ -358,31 +432,57 @@ async function signOut() {
 async function selectCollection(collection) {
   selectedCollection.value = collection
   editing.value = false
+  search.value = ''
+  publicationFilter.value = 'all'
+  workflowFilter.value = 'all'
   await loadRecords()
 }
 
 function editRecord(record) {
   const content = { ...(record.content || {}) }
   const id = content.id
+  const workflowStatus = hasWorkflowStatus.value ? content.status || 'Active' : undefined
   delete content.id
+  if (hasWorkflowStatus.value) delete content.status
   draft.value = {
     id,
     slug: record.slug,
     title: record.title,
     is_published: record.is_published,
+    workflow_status: workflowStatus,
   }
   fieldsJson.value = JSON.stringify(content, null, 2)
   isNewItem.value = false
+  slugAuto.value = false
   editing.value = true
   clearMessages()
 }
 
 function newItem() {
-  draft.value = { slug: '', title: '', is_published: false }
+  draft.value = {
+    slug: '',
+    title: '',
+    is_published: false,
+    workflow_status: hasWorkflowStatus.value ? 'Active' : undefined,
+  }
   fieldsJson.value = '{}'
   isNewItem.value = true
+  slugAuto.value = true
   editing.value = true
   clearMessages()
+}
+
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function updateNewSlug() {
+  if (isNewItem.value && slugAuto.value) draft.value.slug = slugify(draft.value.title)
 }
 
 async function saveItem() {
@@ -398,6 +498,8 @@ async function saveItem() {
     return
   }
 
+  if (hasWorkflowStatus.value) content.status = draft.value.workflow_status || 'Active'
+
   busy.value = true
   try {
     await contentService.save(
@@ -409,6 +511,28 @@ async function saveItem() {
     await refreshContentCollection(selectedCollection.value)
     notice.value = 'Content saved.'
     editing.value = false
+  } catch (error) {
+    setError(error)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function togglePublication(record) {
+  if (
+    record.is_published &&
+    !window.confirm(`Unpublish "${record.title}"? It will be hidden from public pages.`)
+  ) return
+
+  clearMessages()
+  busy.value = true
+  const nextStatus = !record.is_published
+  try {
+    await contentService.setPublished(selectedCollection.value, record.slug, nextStatus)
+    records.value = await contentService.list(selectedCollection.value)
+    await refreshContentCollection(selectedCollection.value)
+    if (draft.value.slug === record.slug) draft.value.is_published = nextStatus
+    notice.value = `${record.title} is now ${nextStatus ? 'published' : 'a draft'}.`
   } catch (error) {
     setError(error)
   } finally {

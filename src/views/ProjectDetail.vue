@@ -5,6 +5,9 @@
       <div class="hero-content">
         <RouterLink class="back-link" to="/projects">Back to all projects</RouterLink>
         <p class="eyebrow">Project spotlight</p>
+        <span class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase text-white">
+          {{ managedProjectStatus }}
+        </span>
         <h1>{{ project.title }}</h1>
         <p class="hero-summary">{{ project.summary }}</p>
         <div class="project-tags">
@@ -154,6 +157,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { projects as managedProjects } from '@/data/content'
 
 const route = useRoute()
 
@@ -335,6 +339,9 @@ const titleFromSlug = (slug) =>
 
 const currentSlug = computed(() =>
   normalizeSlug(route.params.slug || route.params.id || route.params.project || '')
+)
+const managedProjectStatus = computed(() =>
+  managedProjects.find((item) => normalizeSlug(item.slug) === currentSlug.value)?.status || 'Active'
 )
 
 const project = computed(() => {

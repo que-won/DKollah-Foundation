@@ -64,6 +64,7 @@
           <ProgramCard
             v-for="program in programs"
             :key="program.id"
+            :status="program.status || 'Active'"
             :title="program.title"
             :description="program.description"
             :image="program.image"
