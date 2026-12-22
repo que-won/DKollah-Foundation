@@ -1,33 +1,17 @@
 <template>
-  <main class="min-h-screen bg-slate-100 px-4 py-8 text-slate-900 sm:px-8">
-    <div class="mx-auto max-w-7xl">
-      <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
+  <main class="min-h-screen bg-slate-100 py-0 text-slate-900">
+    <div class="w-full">
+      <header v-if="!user" class="mb-7 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm sm:px-7">
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.2em] text-sky-700">
+          <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-sky-700">
             DKollah Foundation
           </p>
-          <h1 class="mt-1 text-3xl font-black">
-            Content studio
-          </h1>
-          <p class="mt-2 text-slate-600">
-            Manage the published content shown across your website.
-          </p>
+          <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 class="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Content studio</h1>
+            <span class="hidden text-slate-300 sm:inline">/</span>
+            <p class="text-sm text-slate-600 sm:text-base">Manage your public website content</p>
+          </div>
         </div>
-        <button
-          v-if="user"
-          class="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold hover:bg-slate-50"
-          type="button"
-          @click="signOut"
-        >
-          Sign out
-        </button>
-        <RouterLink
-          v-if="user"
-          class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-semibold text-white hover:bg-sky-800"
-          to="/admin/website"
-        >
-          Website management
-        </RouterLink>
       </header>
 
       <section
@@ -88,38 +72,99 @@
 
       <section
         v-else
-        class="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]"
+        class="grid min-h-0 gap-0 overflow-hidden border-0 bg-white shadow-none lg:min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]"
       >
-        <aside class="h-fit rounded-2xl bg-white p-4 shadow-sm">
-          <h2 class="px-3 pb-3 text-xs font-bold uppercase tracking-widest text-slate-500">
-            Content collections
-          </h2>
+        <aside class="flex flex-col bg-[#1558B0] px-3 py-4 text-white sm:px-4">
+          <div class="mb-5 flex items-center gap-3 px-2 py-2">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-[#1558B0] shadow-sm">DK</span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-extrabold">DKollah Foundation</p>
+              <p class="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-100">Admin workspace</p>
+            </div>
+          </div>
+          <button
+            class="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 text-sm font-extrabold text-[#1558B0] shadow-md transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+            :disabled="busy"
+            type="button"
+            @click="newItem"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 4a1 1 0 011 1v4h4a1 1 0 110 2h-4v4a1 1 0 11-2 0v-4H5a1 1 0 110-2h4V5a1 1 0 011-1z" />
+            </svg>
+            Add content
+          </button>
+          <h2 class="px-3 pb-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-100">Content collections</h2>
           <button
             v-for="collection in contentCollections"
             :key="collection.key"
-            class="mb-1 flex w-full items-center justify-between rounded-lg px-3 py-3 text-left font-semibold"
-            :class="selectedCollection === collection.key ? 'bg-sky-50 text-sky-900' : 'text-slate-700 hover:bg-slate-50'"
+            class="group mb-1 flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left text-sm font-semibold transition"
+            :class="selectedCollection === collection.key ? 'bg-white text-[#1558B0] shadow-md' : 'text-blue-50 hover:bg-white/10'"
             type="button"
+            :aria-current="selectedCollection === collection.key ? 'page' : undefined"
             @click="selectCollection(collection.key)"
           >
-            {{ collection.label }}
+            <span
+              class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black"
+              :class="selectedCollection === collection.key ? 'bg-blue-100 text-[#1558B0]' : 'bg-white/15 text-white'"
+            >
+              {{ collection.label.charAt(0) }}
+            </span>
+            <span class="min-w-0 flex-1 truncate">{{ collection.label }}</span>
+            <span class="text-xs tabular-nums" :class="selectedCollection === collection.key ? 'text-blue-700' : 'text-blue-100'">
+              {{ collectionRecords[collection.key]?.length ?? '—' }}
+            </span>
           </button>
           <RouterLink
-            class="mt-4 block rounded-lg border border-slate-200 px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            class="mt-6 flex items-center justify-between gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-3 text-sm font-bold text-white transition hover:bg-white/20 lg:mt-auto"
             to="/admin/website"
           >
-            Website pages &amp; navigation
+            <span>Website management</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+            </svg>
           </RouterLink>
         </aside>
 
-        <section class="min-w-0 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
-          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <section class="min-w-0 bg-slate-50">
+          <header class="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white px-6 py-3 sm:px-8 lg:px-10">
+            <label class="flex min-w-[220px] flex-1 items-center gap-3 rounded-xl bg-slate-100 px-4 py-2.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-200">
+              <svg class="h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M8.5 3a5.5 5.5 0 103.478 9.762l3.63 3.63a1 1 0 001.414-1.414l-3.63-3.63A5.5 5.5 0 008.5 3zM5 8.5a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0z" clip-rule="evenodd" />
+              </svg>
+              <input
+                v-model.trim="search"
+                class="w-full border-0 bg-transparent p-0 text-sm outline-none placeholder:text-slate-500 focus:ring-0"
+                type="search"
+                placeholder="Search this collection"
+                aria-label="Search content"
+              >
+            </label>
+            <div class="ml-auto flex items-center gap-2 sm:gap-3">
+              <div class="hidden text-right sm:block">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Administrator</p>
+                <p class="max-w-48 truncate text-xs font-semibold text-slate-800">{{ user.email }}</p>
+              </div>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-black text-[#1558B0]">
+                {{ user.email?.charAt(0).toUpperCase() || 'A' }}
+              </span>
+              <button
+                class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                type="button"
+                @click="signOut"
+              >
+                Sign out
+              </button>
+            </div>
+          </header>
+
+          <div class="p-6 sm:p-8 lg:p-10">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl font-bold">
                 {{ selectedLabel }}
               </h2>
               <p class="mt-1 text-sm text-slate-600">
-                Create, edit, publish, or remove content entries.
+                Your content library and publishing workspace.
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -127,9 +172,9 @@
                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50"
                 :disabled="busy"
                 type="button"
-                @click="importDefaults"
+                @click="importAllDefaults"
               >
-                Import existing site content
+                {{ busy ? 'Importing…' : 'Import all site content' }}
               </button>
               <button
                 class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-semibold text-white hover:bg-sky-800"
@@ -140,6 +185,37 @@
               </button>
             </div>
           </div>
+
+          <section class="mb-6" aria-labelledby="quick-access-heading">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h3 id="quick-access-heading" class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Quick access</h3>
+                <p class="mt-1 text-sm text-slate-600">Jump to a content collection</p>
+              </div>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <button
+                v-for="collection in contentCollections"
+                :key="`quick-${collection.key}`"
+                class="flex min-w-0 items-center gap-3 rounded-xl border bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                :class="selectedCollection === collection.key ? 'border-blue-300 ring-1 ring-blue-100' : 'border-slate-200'"
+                type="button"
+                @click="selectCollection(collection.key)"
+              >
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg" :class="selectedCollection === collection.key ? 'bg-blue-100 text-[#1558B0]' : 'bg-slate-100 text-slate-600'">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-9l-3-2z" />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-bold text-slate-900">{{ collection.label }}</span>
+                  <span class="mt-0.5 block text-xs text-slate-500">
+                    {{ collectionRecords[collection.key]?.length ?? 'Loading' }} {{ collectionRecords[collection.key]?.length === 1 ? 'item' : 'items' }}
+                  </span>
+                </span>
+              </button>
+            </div>
+          </section>
 
           <p
             v-if="notice"
@@ -154,14 +230,7 @@
             {{ errorMessage }}
           </p>
 
-          <div class="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <input
-              v-model.trim="search"
-              class="rounded-lg border border-slate-300 px-3 py-2"
-              type="search"
-              placeholder="Search title or slug"
-              aria-label="Search content"
-            >
+          <div class="mb-4 grid gap-3 sm:grid-cols-2">
             <select v-model="publicationFilter" class="rounded-lg border border-slate-300 px-3 py-2" aria-label="Filter by publication status">
               <option value="all">All publication statuses</option>
               <option value="published">Published</option>
@@ -178,7 +247,11 @@
             </select>
           </div>
 
-          <div class="grid gap-6 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)]">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <h3 class="font-bold text-slate-800">All {{ selectedLabel.toLowerCase() }}</h3>
+            <span class="text-xs font-semibold text-slate-500">{{ filteredRecords.length }} shown</span>
+          </div>
+          <div>
             <div>
               <p
                 v-if="busy"
@@ -190,7 +263,7 @@
                 v-else-if="!filteredRecords.length"
                 class="rounded-lg bg-slate-50 p-5 text-sm leading-6 text-slate-600"
               >
-                {{ records.length ? 'No entries match the current filters.' : 'No entries are stored yet. Import the current site content to start managing it here.' }}
+                {{ records.length ? 'No entries match the current filters.' : 'No entries are stored yet. Import existing site content to populate this workspace.' }}
               </p>
               <ul
                 v-else
@@ -234,83 +307,121 @@
               </ul>
             </div>
 
-            <form
-              v-if="editing"
-              class="space-y-4 border-t border-slate-200 pt-5 xl:border-l xl:border-t-0 xl:pl-6 xl:pt-0"
-              @submit.prevent="saveItem"
-            >
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="text-lg font-bold">
-                  {{ isNewItem ? 'New entry' : 'Edit entry' }}
-                </h3>
-                <button
-                  v-if="!isNewItem"
-                  class="text-sm font-semibold text-rose-700 hover:underline"
-                  type="button"
-                  @click="deleteItem"
-                >
-                  Delete
-                </button>
+            <Teleport to="body">
+              <div
+                v-if="editing"
+                class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="content-editor-title"
+                @keydown.esc="editing = false"
+              >
+                <section class="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/60 bg-white shadow-2xl">
+                  <header class="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50 px-5 py-4 sm:px-7">
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold uppercase tracking-[0.16em] text-sky-700">{{ selectedLabel }}</p>
+                      <h2 id="content-editor-title" class="mt-1 text-xl font-black text-slate-950 sm:text-2xl">
+                        {{ isNewItem ? 'Create entry' : 'Edit entry' }}
+                      </h2>
+                      <p class="mt-1 text-sm text-slate-600">Update the details shown on your public website.</p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-2">
+                      <button
+                        v-if="!isNewItem"
+                        class="rounded-lg px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-50"
+                        type="button"
+                        :disabled="busy"
+                        @click="deleteItem"
+                      >
+                        Delete
+                      </button>
+                      <button
+                        class="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                        type="button"
+                        aria-label="Close editor"
+                        :disabled="busy"
+                        @click="editing = false"
+                      >
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
+                  </header>
+
+                  <form data-no-enhance="true" class="flex min-h-0 flex-1 flex-col" @submit.prevent="saveItem">
+                    <div class="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-7">
+                      <p v-if="errorMessage" class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">
+                        {{ errorMessage }}
+                      </p>
+                      <div class="grid gap-4 sm:grid-cols-2">
+                        <label class="block text-sm font-semibold sm:col-span-2">
+                          Title
+                          <input
+                            v-model.trim="draft.title"
+                            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5"
+                            required
+                            autofocus
+                            @input="updateNewSlug"
+                          >
+                        </label>
+                        <label class="block text-sm font-semibold sm:col-span-2">
+                          URL slug
+                          <input
+                            v-model.trim="draft.slug"
+                            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5"
+                            :pattern="isNewItem ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined"
+                            required
+                            @input="slugAuto = false"
+                          >
+                        </label>
+                        <label v-if="hasWorkflowStatus" class="block text-sm font-semibold sm:col-span-2">
+                          {{ workflowStatusLabel }}
+                          <select v-model="draft.workflow_status" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5">
+                            <option v-for="status in workflowStatuses" :key="status" :value="status">{{ status }}</option>
+                          </select>
+                          <span class="mt-1 block font-normal text-slate-500">
+                            This controls the project/program lifecycle shown on related public features.
+                          </span>
+                        </label>
+                      </div>
+                      <fieldset class="space-y-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
+                        <legend class="px-1 text-sm font-bold text-slate-800">Content details</legend>
+                        <StructuredContentFields v-model="contentDraft" :shape="contentShape" />
+                      </fieldset>
+                      <label class="block text-sm font-semibold">
+                        Publication status
+                        <select v-model="draft.is_published" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5">
+                          <option :value="false">Draft — hidden from the public site</option>
+                          <option :value="true">Published — visible on the public site</option>
+                        </select>
+                        <span class="mt-1 block font-normal text-slate-500">
+                          Published changes appear on the website after saving. Drafts remain private.
+                        </span>
+                      </label>
+                    </div>
+                    <footer class="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
+                      <button
+                        class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        type="button"
+                        :disabled="busy"
+                        @click="editing = false"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="rounded-lg bg-[#0f4b6c] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0A3B5F] disabled:cursor-not-allowed disabled:opacity-60"
+                        :disabled="busy"
+                        type="submit"
+                      >
+                        {{ busy ? 'Saving…' : draft.is_published ? 'Save and publish' : 'Save draft' }}
+                      </button>
+                    </footer>
+                  </form>
+                </section>
               </div>
-              <label class="block text-sm font-semibold">
-                Title
-                <input
-                  v-model.trim="draft.title"
-                  class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                  required
-                  @input="updateNewSlug"
-                >
-              </label>
-              <label class="block text-sm font-semibold">
-                URL slug
-                <input
-                  v-model.trim="draft.slug"
-                  class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                  :pattern="isNewItem ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined"
-                  required
-                  @input="slugAuto = false"
-                >
-              </label>
-              <label v-if="hasWorkflowStatus" class="block text-sm font-semibold">
-                {{ workflowStatusLabel }}
-                <select v-model="draft.workflow_status" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-                  <option v-for="status in workflowStatuses" :key="status" :value="status">{{ status }}</option>
-                </select>
-                <span class="mt-1 block font-normal text-slate-500">
-                  This controls the project/program lifecycle shown on related public features.
-                </span>
-              </label>
-              <fieldset class="space-y-3 rounded-xl border border-slate-200 p-4">
-                <legend class="px-1 text-sm font-bold">Content details</legend>
-                <StructuredContentFields
-                  v-model="contentDraft"
-                  :shape="contentShape"
-                />
-              </fieldset>
-              <label class="block text-sm font-semibold">
-                Publication status
-                <select v-model="draft.is_published" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-                  <option :value="false">Draft — hidden from the public site</option>
-                  <option :value="true">Published — visible on the public site</option>
-                </select>
-              </label>
-              <div class="flex gap-2">
-                <button
-                  class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-bold text-white hover:bg-sky-800"
-                  :disabled="busy"
-                  type="submit"
-                >
-                  {{ busy ? 'Saving…' : 'Save changes' }}
-                </button>
-                <button
-                  class="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50"
-                  type="button"
-                  @click="editing = false"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
+            </Teleport>
+          </div>
           </div>
         </section>
       </section>
@@ -337,6 +448,7 @@ const email = ref('')
 const password = ref('')
 const selectedCollection = ref('programs')
 const records = ref([])
+const collectionRecords = ref({})
 const draft = ref({})
 const contentDraft = ref({})
 const contentShape = ref({})
@@ -404,11 +516,23 @@ function isAdmin(sessionUser) {
   return sessionUser?.app_metadata?.role === 'admin'
 }
 
-async function loadRecords() {
+async function loadRecords(loadAllCollections = false) {
   clearMessages()
   busy.value = true
   try {
-    records.value = await contentService.list(selectedCollection.value)
+    if (loadAllCollections) {
+      const collections = await Promise.all(contentCollections.map(async (collection) => [
+        collection.key,
+        await contentService.list(collection.key),
+      ]))
+      collectionRecords.value = Object.fromEntries(collections)
+    } else {
+      collectionRecords.value = {
+        ...collectionRecords.value,
+        [selectedCollection.value]: await contentService.list(selectedCollection.value),
+      }
+    }
+    records.value = collectionRecords.value[selectedCollection.value] || []
   } catch (error) {
     setError(error)
   } finally {
@@ -431,7 +555,7 @@ async function signIn() {
       throw new Error('This account does not have the required administrator role.')
     }
     user.value = data.user
-    await loadRecords()
+    await loadRecords(true)
   } catch (error) {
     setError(error)
   } finally {
@@ -446,6 +570,7 @@ async function signOut() {
     if (error) throw error
     user.value = null
     records.value = []
+    collectionRecords.value = {}
     editing.value = false
   } catch (error) {
     setError(error)
@@ -545,6 +670,10 @@ async function togglePublication(record) {
   try {
     await contentService.setPublished(selectedCollection.value, record.slug, nextStatus)
     records.value = await contentService.list(selectedCollection.value)
+    collectionRecords.value = {
+      ...collectionRecords.value,
+      [selectedCollection.value]: records.value,
+    }
     await refreshContentCollection(selectedCollection.value)
     if (draft.value.slug === record.slug) draft.value.is_published = nextStatus
     notice.value = `${record.title} is now ${nextStatus ? 'published' : 'a draft'}.`
@@ -572,17 +701,29 @@ async function deleteItem() {
   }
 }
 
-async function importDefaults() {
+async function importAllDefaults() {
   clearMessages()
   busy.value = true
   try {
-    const defaults = defaultsByCollection[selectedCollection.value]
-    for (const item of defaults) {
-      await contentService.save(selectedCollection.value, item, true)
+    let importedCount = 0
+    for (const collection of contentCollections) {
+      const existingRecords = await contentService.list(collection.key)
+      const existingSlugs = new Set(existingRecords.map((record) => record.slug))
+      const missingItems = (defaultsByCollection[collection.key] || [])
+        .filter((item) => !existingSlugs.has(item.slug))
+
+      importedCount += await contentService.importMissing(collection.key, missingItems)
+      await refreshContentCollection(collection.key)
+      collectionRecords.value = {
+        ...collectionRecords.value,
+        [collection.key]: await contentService.list(collection.key),
+      }
     }
-    await loadRecords()
-    await refreshContentCollection(selectedCollection.value)
-    notice.value = `${defaults.length} existing site entries imported.`
+
+    records.value = collectionRecords.value[selectedCollection.value] || []
+    notice.value = importedCount
+      ? `Imported ${importedCount} missing entries across all collections. Existing records were preserved.`
+      : 'All existing site content is already imported. No records were changed.'
   } catch (error) {
     setError(error)
   } finally {
@@ -599,7 +740,7 @@ onMounted(async () => {
   }
   if (isAdmin(data.session?.user)) {
     user.value = data.session.user
-    await loadRecords()
+    await loadRecords(true)
   }
 })
 </script>

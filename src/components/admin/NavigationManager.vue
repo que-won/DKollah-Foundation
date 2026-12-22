@@ -55,7 +55,7 @@
           </li>
         </ul>
 
-        <form v-if="menuEditing" class="mt-5 space-y-3 border-t border-slate-200 pt-4" @submit.prevent="saveMenuForm">
+        <form v-if="menuEditing" data-no-enhance="true" class="mt-5 space-y-3 border-t border-slate-200 pt-4" @submit.prevent="saveMenuForm">
           <h4 class="font-bold">{{ menuDraft.id ? 'Edit menu' : 'Create menu' }}</h4>
           <label class="block text-sm font-semibold">
             Menu label
@@ -134,7 +134,7 @@
           </li>
         </ul>
 
-        <form v-if="itemEditing" class="grid gap-4 rounded-lg bg-slate-50 p-4 md:grid-cols-2" @submit.prevent="saveItem">
+        <form v-if="itemEditing" data-no-enhance="true" class="grid gap-4 rounded-lg bg-slate-50 p-4 md:grid-cols-2" @submit.prevent="saveItem">
           <h4 class="font-bold md:col-span-2">{{ itemDraft.id ? 'Edit dropdown item' : 'Create dropdown item' }}</h4>
           <label class="block text-sm font-semibold">
             Label

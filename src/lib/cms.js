@@ -56,6 +56,31 @@ export const contentService = {
     await this.setCollectionManaged(collection)
   },
 
+  async importMissing(collection, items) {
+    if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
+    if (!items.length) return 0
+
+    const rows = items.map((item) => {
+      const { id, slug, title, ...content } = item
+      return {
+        collection,
+        slug,
+        title,
+        content: id === undefined ? content : { id, ...content },
+        is_published: true,
+      }
+    })
+    const { data, error } = await cmsClient
+      .from('site_content')
+      .upsert(rows, { onConflict: 'collection,slug', ignoreDuplicates: true })
+      .select('slug')
+
+    if (error) throw error
+    const importedCount = data?.length || 0
+    if (importedCount) await this.setCollectionManaged(collection)
+    return importedCount
+  },
+
   async setPublished(collection, slug, isPublished) {
     if (!cmsClient) throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable the content studio.')
 

@@ -51,7 +51,7 @@
       </section>
 
       <section v-if="draft" class="min-w-0 space-y-6">
-        <form class="space-y-5 rounded-xl border border-slate-200 p-4 sm:p-6" @submit.prevent="savePageDraft">
+        <form data-no-enhance="true" class="space-y-5 rounded-xl border border-slate-200 p-4 sm:p-6" @submit.prevent="savePageDraft">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-xl font-bold">{{ isNewPage ? 'Create page' : 'Page settings' }}</h3>
@@ -198,7 +198,7 @@
             </li>
           </ul>
 
-          <form v-if="sectionEditing" class="mt-5 space-y-4 border-t border-slate-200 pt-5" @submit.prevent="saveSection">
+          <form v-if="sectionEditing" data-no-enhance="true" class="mt-5 space-y-4 border-t border-slate-200 pt-5" @submit.prevent="saveSection">
             <div class="flex items-center justify-between gap-3">
               <h4 class="font-bold">{{ sectionDraft.id ? 'Edit section' : 'New section' }}</h4>
               <button v-if="sectionDraft.id" class="text-sm font-semibold text-rose-700" type="button" @click="removeSection">
