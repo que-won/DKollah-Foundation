@@ -2,6 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
   {
+    path: '/admin',
+    name: 'ContentAdmin',
+    component: () => import('../views/ContentAdmin.vue'),
+    meta: {
+      title: 'Content Studio - DKollah Foundation',
+    },
+  },
+  {
     path: '/history',
     name: 'History',
     component: () => import('../views/History.vue'),

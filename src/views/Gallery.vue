@@ -258,6 +258,69 @@ const photos = [
   {
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604241/26_celebration_6_lm7qzx.jpg',
   },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968407/IMG_1304.JPG_xselba.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968409/IMG_1312.JPG_w4hotq.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968408/IMG_1324.JPG_bthsuu.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968410/IMG_1346.JPG_dwjkol.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968411/IMG_1347.JPG_jpeh1r.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968411/IMG_1349.JPG_x16znd.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968418/IMG_1354.JPG_kbdv3x.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968421/IMG_1355.JPG_hu4eau.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968425/IMG_1356.JPG_sfiwe7.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968420/IMG_1361.JPG_dtfksu.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968421/IMG_1362.JPG_asubmm.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968421/IMG_1365.JPG_u7hdpj.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968430/IMG_1369.JPG_ibigik.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968429/IMG_1374.JPG_qgsrkt.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968433/IMG_1379.JPG_ilf9zg.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968437/IMG_1381.JPG_t32lht.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968435/IMG_1382.JPG_zim7ay.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968446/IMG_1384.JPG_rixkxd.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968443/IMG_1392.JPG_fmmsr4.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968450/IMG_1393.JPG_cw55ul.jpg',
+  },
+  {
+    image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968445/IMG_1397.JPG_tdngls.jpg',
+  },
 ]
 
 const videos = [

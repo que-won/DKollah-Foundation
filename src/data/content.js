@@ -1,4 +1,7 @@
-export const programs = [
+import { reactive } from 'vue'
+import { cmsClient } from '@/lib/cms'
+
+export const programs = reactive([
   {
     id: 1,
     slug: 'guawin-public-school-renovation',
@@ -297,9 +300,9 @@ export const programs = [
       },
     ],
   },
-]
+])
 
-export const projects = [
+export const projects = reactive([
   {
     id: 2,
     slug: 'children-slippers-donation',
@@ -519,9 +522,9 @@ export const projects = [
   //     'https://res.cloudinary.com/enlxs7ct/image/upload/v1784053376/banner2_obappx.jpg',
   //   ],
   // },
-]
+])
 
-export const impactStories = [
+export const impactStories = reactive([
   {
     slug: 'keeping-children-connected-to-learning',
     title: 'Keeping children connected to learning',
@@ -690,9 +693,9 @@ export const impactStories = [
       'https://images.unsplash.com/photo-1497493292307-31c376b6e479?w=1200&h=900&fit=crop',
     ],
   },
-]
+])
 
-export const newsItems = [
+export const newsItems = reactive([
   {
     id: 1,
     slug: 'community-health-fair-reaches-2000-people',
@@ -789,4 +792,44 @@ export const newsItems = [
     author: 'DKollah Team',
     highlight: 'The summit strengthened young people’s confidence and connected them to new leadership opportunities.',
   },
-]
+])
+
+const contentCollections = {
+  programs,
+  projects,
+  impact_stories: impactStories,
+  news: newsItems,
+}
+
+export async function refreshContentCollection(collection) {
+  const items = contentCollections[collection]
+  if (!cmsClient || !items) return
+
+  const { data, error } = await cmsClient
+    .from('site_content')
+    .select('slug, title, content')
+    .eq('collection', collection)
+    .eq('is_published', true)
+    .order('title')
+
+  if (error) throw error
+
+  if (data.length) {
+    items.splice(
+      0,
+      items.length,
+      ...data.map((record) => ({
+        ...record.content,
+        id: record.content.id ?? record.slug,
+        slug: record.slug,
+        title: record.title,
+      }))
+    )
+  }
+}
+
+Object.keys(contentCollections).forEach((collection) => {
+  refreshContentCollection(collection).catch((error) => {
+    console.error(`Unable to load published ${collection} content:`, error)
+  })
+})
