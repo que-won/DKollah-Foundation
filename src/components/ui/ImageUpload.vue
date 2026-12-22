@@ -5,7 +5,7 @@
       <input
         ref="fileInput"
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
         class="hidden"
         @change="handleFileSelect"
       />
@@ -31,7 +31,7 @@
         isDragging ? 'border-primary bg-primary bg-opacity-5' : 'border-gray-300',
       ]"
     >
-      <p class="text-sm text-gray-500">PNG, JPG up to 10MB</p>
+      <p class="text-sm text-gray-500">JPG, PNG, WebP, GIF or AVIF up to 10MB</p>
     </div>
 
     <!-- Error Messages -->
@@ -118,12 +118,12 @@ const processFile = async (file) => {
 
   isUploading.value = true
   uploadProgress.value = 0
+  let progressInterval
 
   try {
-    // Simulate progress
-    const progressInterval = setInterval(() => {
+    progressInterval = setInterval(() => {
       if (uploadProgress.value < 90) {
-        uploadProgress.value += Math.random() * 30
+        uploadProgress.value = Math.min(90, uploadProgress.value + 8)
       }
     }, 200)
 
@@ -149,6 +149,7 @@ const processFile = async (file) => {
       fileInput.value.value = ''
     }
   } catch (err) {
+    clearInterval(progressInterval)
     error.value = err.message
     emit('error', err.message)
   } finally {

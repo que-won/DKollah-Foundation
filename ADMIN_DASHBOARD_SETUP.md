@@ -1,47 +1,92 @@
-# Content Studio Setup
+# Website Content Management Setup
 
-The website includes a browser-based content studio at `/admin`. It manages
-programs, projects, news, and impact stories; published changes are loaded by
-the public website from Supabase. Use the studio for routine content edits
-instead of changing source files or using the CLI.
+The existing administrator sign-in at `/admin` now links to **Website
+Management** at `/admin/website`. The dashboard includes database-backed
+navigation, page management, a Cloudinary media library, page preview, and
+audit history. Existing specialized Vue pages remain the default; admins can
+choose to render a page with editable CMS sections instead.
 
-## Configure Supabase
+## Supabase setup
 
-1. Add these values to the frontend environment (for local development, use
-   `.env.local`):
+Apply the migrations in order in the Supabase SQL Editor (or your normal
+migration workflow):
 
-   ```env
-   VITE_SUPABASE_URL=https://your-project.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-   ```
+1. `supabase/migrations/001_init_schema.sql`
+2. `supabase/migrations/202607170001_create_form_submissions.sql`
+3. `supabase/migrations/202612220001_create_site_content.sql`
+4. `supabase/migrations/202612220002_create_website_cms.sql`
 
-2. Apply `supabase/migrations/202612220001_create_site_content.sql` to your
-   Supabase project.
-3. Create an administrator in Supabase Authentication. Set the role in the
-   user's **app metadata** (not user metadata) using the Supabase SQL Editor:
+The website CMS migration creates and seeds the current main and header
+navigation, route records for existing pages, page sections, media attachments,
+publication policies, and audit history. Existing specialized page components
+are preserved by default. It also enables Supabase Realtime for navigation and
+page updates when the `supabase_realtime` publication is available.
 
-   ```sql
-   UPDATE auth.users
-   SET raw_app_meta_data =
-     COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-   WHERE id = 'your-auth-user-uuid';
-   ```
+Create an administrator in Supabase Authentication and set the user's **app
+metadata** (not user metadata) to `{"role":"admin"}`. From the SQL Editor:
 
-   Keep public sign-up disabled. Only accounts with this app metadata role can
-   edit content; published content is publicly readable. Sign out and back in
-   after changing the role so Supabase issues a refreshed access token.
-4. Deploy the site and open `/admin`. Sign in with the administrator account.
-   Choose a collection and use **Import existing site content** to copy the
-   current built-in entries into Supabase. After import, edits and publish
-   status changes appear on the public pages.
+```sql
+UPDATE auth.users
+SET raw_app_meta_data =
+  COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+WHERE id = 'your-auth-user-uuid';
+```
 
-## Editing entries
+Keep public sign-up disabled. Sign out and back in after setting the role to
+refresh the access token. Supabase Row Level Security allows public reads only
+of published pages, visible menus, and published page sections; all writes
+require the administrator app-metadata role.
 
-The studio supports creating, editing, publishing, unpublishing, and deleting
-entries in each collection. Title and URL slug are editable separately; all
-other content fields are edited as a JSON object so existing page-specific
-fields (images, descriptions, galleries, and similar data) remain available.
-Keep slugs unique within their collection and use valid JSON.
+## Environment
 
-An unconfigured Supabase project does not enable sign-in or persistence. In
-that case, the site continues to display its built-in content.
+Frontend values (local `.env.local` and the deployment build environment):
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+Do not expose a Supabase service-role key to the frontend.
+
+For administrator image uploads and deletion, configure these server-side
+values for the Netlify Functions:
+
+```env
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-server-only-service-role-key
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-server-only-api-secret
+CLOUDINARY_CMS_UPLOAD_PRESET=your-signed-restricted-preset
+```
+
+Configure the Cloudinary CMS preset as a **signed** preset restricted to JPG,
+PNG, WebP, GIF, and AVIF images with a 10 MB maximum. The upload-signature
+function verifies the Supabase administrator token before signing. Deploy the
+Netlify Functions along with the site; local image uploads require running the
+Netlify Functions development server rather than Vite alone.
+
+## Admin workflow
+
+- **Navigation Management:** edit main/header menus and links, assign internal
+  links to managed pages, use HTTPS for external links, choose tab behavior,
+  reorder by dragging, enable/disable, and preview.
+- **Pages Management:** edit page details, route, parent menu, hero, SEO, and
+  rich-text/image/gallery/video/download/button sections. New pages are drafts;
+  publishing makes their URL publicly readable. Existing routes keep their
+  specialized layout by default. Select the CMS page layout to replace a
+  legacy page body with editable sections.
+- **Media Library:** upload approved images to Cloudinary, set alt text, reuse
+  them as hero or section media, and remove unattached assets.
+- **Website Preview:** open published pages and review administrator audit
+  history. Draft pages can be previewed inside the page editor.
+- **Content records:** existing programs, projects, news, and impact stories
+  remain managed separately at `/admin`.
+
+Existing legacy page copy is not automatically imported into the CMS. Those
+pages keep their specialized layout and functionality by default, with CMS
+sections appended beneath it. Choosing the CMS page layout hides the legacy
+component so administrators can rebuild the page body with CMS sections; any
+specialized forms or interactions in the hidden component will also disappear.
+Recreate required content and workflows before publishing that layout change.
+

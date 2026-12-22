@@ -21,6 +21,13 @@
         >
           Sign out
         </button>
+        <RouterLink
+          v-if="user"
+          class="rounded-lg bg-[#0f4b6c] px-4 py-2 font-semibold text-white hover:bg-sky-800"
+          to="/admin/website"
+        >
+          Website management
+        </RouterLink>
       </header>
 
       <section
@@ -260,6 +267,7 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { cmsClient, contentCollections, contentService } from '@/lib/cms'
 import {
   impactStories,

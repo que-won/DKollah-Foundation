@@ -1,6 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { cmsClient } from '@/lib/cms'
 
 const routes = [
+  {
+    path: '/admin/website',
+    name: 'WebsiteManagement',
+    component: () => import('../views/WebsiteManagement.vue'),
+    meta: {
+      title: 'Website Management - DKollah Foundation',
+    },
+  },
   {
     path: '/admin',
     name: 'ContentAdmin',
@@ -182,7 +191,7 @@ const routes = [
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    component: () => import('../views/NotFound.vue'),
+    component: () => import('../views/CmsDynamicPage.vue'),
     meta: {
       title: 'Page Not Found - DKollah Foundation',
     },
@@ -201,14 +210,81 @@ const router = createRouter({
   },
 })
 
-// Update page title and meta tags
-router.beforeEach((to, from, next) => {
+const managedLegacyPaths = new Set([
+  '/',
+  '/history',
+  '/team',
+  '/become-a-member',
+  '/become-a-volunteer',
+  '/projects',
+  '/campaign-with-us',
+  '/updates',
+  '/testimonials',
+  '/partner',
+  '/gallery',
+  '/emergencies',
+  '/impact',
+  '/impact-stories',
+  '/programs',
+  '/about',
+  '/donate',
+  '/get-involved',
+  '/contact',
+  '/report',
+  '/reports',
+  '/volunteer',
+  '/news',
+  '/research',
+  '/our-work',
+  '/our-impact',
+  '/impactStories',
+  '/become-volunteer',
+  '/becomeVolunteer',
+  '/volunteers',
+])
+const dynamicContentRouteNames = new Set([
+  'ProgramDetail',
+  'ProjectDetail',
+  'CampaignDetail',
+  'StoryDetail',
+  'NewsDetail',
+])
+
+// Apply CMS SEO fields and prevent direct access to unpublished legacy pages.
+router.beforeEach(async (to) => {
   document.title = to.meta.title || 'DKollah Foundation'
   const metaDescription = document.querySelector('meta[name="description"]')
   if (to.meta.description && metaDescription) {
     metaDescription.setAttribute('content', to.meta.description)
   }
-  next()
+
+  const isLegacyPage = managedLegacyPaths.has(to.path)
+  const isDynamicContentRoute = dynamicContentRouteNames.has(to.name)
+  if (!cmsClient || (!isLegacyPage && !isDynamicContentRoute)) return true
+
+  try {
+    const { data, error } = await cmsClient
+      .from('website_pages')
+      .select('status, title, seo_title, seo_description, description, legacy_component, render_mode')
+      .eq('route_path', to.path)
+      .maybeSingle()
+
+    if (error) {
+      console.error('Unable to verify page publication status:', error)
+      return isLegacyPage ? '/404' : true
+    }
+
+    if (!data) return isLegacyPage ? '/404' : true
+    if (data.status !== 'published') return '/404'
+    to.meta.cmsManagedPage = data.render_mode === 'cms' || !data.legacy_component
+    document.title = data.seo_title || data.title
+    const description = data.seo_description || data.description || ''
+    if (metaDescription) metaDescription.setAttribute('content', description)
+  } catch (error) {
+    console.error('Unable to verify page publication status:', error)
+    return isLegacyPage ? '/404' : true
+  }
+  return true
 })
 
 router.addRoute({

@@ -4,9 +4,9 @@
  */
 
 import axios from 'axios'
+import { cmsClient } from '@/lib/cms'
 
 const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
-const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
 
 /**
  * Upload image to Cloudinary
@@ -15,19 +15,37 @@ const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
  * @returns {Promise<Object>} Upload response with URL
  */
 export const uploadImage = async (file, folder = 'dkollah-foundation') => {
-  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
-    throw new Error('Cloudinary configuration missing. Check environment variables.')
-  }
+  if (!cmsClient) throw new Error('Supabase authentication is required to upload images.')
 
   try {
+    const { data: sessionData, error: sessionError } = await cmsClient.auth.getSession()
+    if (sessionError) throw sessionError
+    const session = sessionData.session
+    if (session?.user?.app_metadata?.role !== 'admin') {
+      throw new Error('Administrator access is required to upload images.')
+    }
+
+    const signatureResponse = await axios.post(
+      '/.netlify/functions/cloudinary',
+      { action: 'upload-signature' },
+      { headers: { Authorization: `Bearer ${session.access_token}` } }
+    )
+    const signature = signatureResponse.data?.data
+    if (!signature?.cloudName || !signature.signature || !signature.apiKey) {
+      throw new Error('Cloudinary upload signature response was incomplete.')
+    }
+
     const formData = new FormData()
     formData.append('file', file)
-    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET)
-    formData.append('folder', folder)
-    formData.append('tags', 'dkollah-foundation')
+    formData.append('upload_preset', signature.upload_preset)
+    formData.append('folder', signature.folder || folder)
+    formData.append('tags', signature.tags)
+    formData.append('api_key', signature.apiKey)
+    formData.append('timestamp', String(signature.timestamp))
+    formData.append('signature', signature.signature)
 
     const response = await axios.post(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+      `https://api.cloudinary.com/v1_1/${signature.cloudName}/image/upload`,
       formData
     )
 
@@ -38,6 +56,8 @@ export const uploadImage = async (file, folder = 'dkollah-foundation') => {
       width: response.data.width,
       height: response.data.height,
       size: response.data.bytes,
+      format: response.data.format,
+      mimeType: file.type,
     }
   } catch (error) {
     console.error('[CLOUDINARY_UPLOAD_ERROR]', error)
@@ -53,12 +73,26 @@ export const uploadImage = async (file, folder = 'dkollah-foundation') => {
  */
 export const deleteImage = async (publicId) => {
   try {
-    // This should be called through your backend for security
-    const response = await axios.post('/api/cloudinary/delete', { publicId })
+    if (!cmsClient) throw new Error('Supabase authentication is required to delete images.')
+    const { data: sessionData, error: sessionError } = await cmsClient.auth.getSession()
+    if (sessionError) throw sessionError
+    const session = sessionData.session
+    if (session?.user?.app_metadata?.role !== 'admin') {
+      throw new Error('Administrator access is required to delete images.')
+    }
+
+    const response = await axios.post(
+      '/.netlify/functions/cloudinary',
+      { action: 'delete', publicId },
+      { headers: { Authorization: `Bearer ${session.access_token}` } }
+    )
+    if (!response.data?.success) {
+      throw new Error(response.data?.message || 'Image deletion failed.')
+    }
     return response.data
   } catch (error) {
     console.error('[CLOUDINARY_DELETE_ERROR]', error)
-    throw new Error('Failed to delete image')
+    throw new Error(error.response?.data?.message || error.message || 'Failed to delete image')
   }
 }
 
@@ -108,13 +142,24 @@ export const getThumbnailUrl = (publicId) => {
 export const validateImage = (file, maxSizeMB = 10) => {
   const errors = []
   const maxSizeBytes = maxSizeMB * 1024 * 1024
+  const allowedTypes = new Set([
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+    'image/avif',
+  ])
 
   if (!file) {
     errors.push('No file selected')
   }
 
-  if (file && !file.type.startsWith('image/')) {
-    errors.push('File must be an image')
+  if (file && !allowedTypes.has(file.type)) {
+    errors.push('Use a JPG, PNG, WebP, GIF, or AVIF image')
+  }
+
+  if (file && file.size < 1) {
+    errors.push('File is empty')
   }
 
   if (file && file.size > maxSizeBytes) {

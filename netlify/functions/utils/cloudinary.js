@@ -9,6 +9,7 @@ import crypto from 'crypto';
 const CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
 const CLOUDINARY_API_KEY = process.env.CLOUDINARY_API_KEY;
 const CLOUDINARY_API_SECRET = process.env.CLOUDINARY_API_SECRET;
+const CLOUDINARY_CMS_UPLOAD_PRESET = process.env.CLOUDINARY_CMS_UPLOAD_PRESET;
 
 /**
  * Make request to Cloudinary API
@@ -79,9 +80,10 @@ export const deleteCloudinaryImage = async (publicId) => {
   }
 
   try {
-    return await makeCloudinaryRequest('POST', '/resources/image/upload', {
-      public_id: publicId,
-    });
+    return await makeCloudinaryRequest(
+      'DELETE',
+      `/resources/image/upload/${encodeURIComponent(publicId)}`,
+    );
   } catch (error) {
     throw new Error(`Failed to delete image: ${error.message}`);
   }
@@ -98,11 +100,44 @@ export const getImageMetadata = async (publicId) => {
   }
 
   try {
-    const response = await makeCloudinaryRequest('GET', `/resources/image/upload?public_ids=${publicId}`);
+    const response = await makeCloudinaryRequest(
+      'GET',
+      `/resources/image/upload?public_ids=${encodeURIComponent(publicId)}`,
+    );
     return response.resources?.[0] || null;
   } catch (error) {
     throw new Error(`Failed to get image metadata: ${error.message}`);
   }
+};
+
+export const generateAdminUploadSignature = (folder = 'dkollah-foundation/cms') => {
+  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET || !CLOUDINARY_CMS_UPLOAD_PRESET) {
+    throw new Error('Cloudinary admin upload credentials and restricted CMS preset are required.');
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const params = {
+    folder,
+    tags: 'dkollah-foundation',
+    timestamp: String(timestamp),
+    upload_preset: CLOUDINARY_CMS_UPLOAD_PRESET,
+  };
+  const signatureBase = Object.keys(params)
+    .sort()
+    .map((key) => `${key}=${params[key]}`)
+    .join('&');
+  const signature = crypto
+    .createHash('sha1')
+    .update(`${signatureBase}${CLOUDINARY_API_SECRET}`)
+    .digest('hex');
+
+  return {
+    cloudName: CLOUDINARY_CLOUD_NAME,
+    apiKey: CLOUDINARY_API_KEY,
+    timestamp,
+    signature,
+    ...params,
+  };
 };
 
 /**

@@ -19,18 +19,24 @@
       </RouterLink>
 
       <section class="site-navbar__donate-section">
-        <RouterLink
-          to="/news"
-          class="site-navbar__news"
-        >
-          News
-        </RouterLink>
-        <RouterLink
-          to="/donate"
-          class="site-navbar__donate"
-        >
-          Donate
-        </RouterLink>
+        <template v-for="item in headerUtilityLinks" :key="item.id || item.to">
+          <RouterLink
+            v-if="item.linkType === 'internal' && item.target !== '_blank'"
+            :to="item.to"
+            :class="item.isHighlighted ? 'site-navbar__donate' : 'site-navbar__utility-link'"
+          >
+            {{ item.label }}
+          </RouterLink>
+          <a
+            v-else
+            :href="item.to"
+            :target="item.target"
+            :rel="item.target === '_blank' ? 'noopener noreferrer' : undefined"
+            :class="item.isHighlighted ? 'site-navbar__donate' : 'site-navbar__utility-link'"
+          >
+            {{ item.label }}
+          </a>
+        </template>
         <RouterLink
           to="/admin"
           class="site-navbar__login"
@@ -130,19 +136,62 @@
               <strong>{{ currentPageFor(section)?.label }}</strong>
             </div>
 
-            <RouterLink
+            <template
               v-for="item in section.items"
-              :key="item.to"
-              :to="item.to"
-              class="site-navbar__dropdown-link"
-              :class="{ 'is-current': isCurrentPath(item.to) }"
-              role="menuitem"
-              @mouseenter="preloadRoute(item.to)"
-              @focus="preloadRoute(item.to)"
-              @click="closeMobileNav"
+              :key="item.id || item.to"
             >
-              {{ item.label }}
-            </RouterLink>
+              <RouterLink
+                v-if="item.linkType === 'internal' && item.target !== '_blank'"
+                :to="item.to"
+                class="site-navbar__dropdown-link"
+                :class="{ 'is-current': isCurrentPath(item.to) }"
+                role="menuitem"
+                @mouseenter="preloadRoute(item.to)"
+                @focus="preloadRoute(item.to)"
+                @click="closeMobileNav"
+              >
+                {{ item.label }}
+              </RouterLink>
+              <a
+                v-else
+                :href="item.to"
+                :target="item.target"
+                :rel="item.target === '_blank' ? 'noopener noreferrer' : undefined"
+                class="site-navbar__dropdown-link"
+                role="menuitem"
+                @click="closeMobileNav"
+              >
+                {{ item.label }}
+              </a>
+              <template
+                v-for="child in item.children"
+                :key="child.id"
+              >
+                <RouterLink
+                  v-if="child.linkType === 'internal' && child.target !== '_blank'"
+                  :to="child.to"
+                  class="site-navbar__dropdown-link site-navbar__dropdown-link--child"
+                  :class="{ 'is-current': isCurrentPath(child.to) }"
+                  role="menuitem"
+                  @mouseenter="preloadRoute(child.to)"
+                  @focus="preloadRoute(child.to)"
+                  @click="closeMobileNav"
+                >
+                  {{ child.label }}
+                </RouterLink>
+                <a
+                  v-else
+                  :href="child.to"
+                  :target="child.target"
+                  :rel="child.target === '_blank' ? 'noopener noreferrer' : undefined"
+                  class="site-navbar__dropdown-link site-navbar__dropdown-link--child"
+                  role="menuitem"
+                  @click="closeMobileNav"
+                >
+                  {{ child.label }}
+                </a>
+              </template>
+            </template>
           </div>
         </li>
       </ul>
@@ -229,9 +278,11 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { programs, projects, impactStories } from '@/data/content'
+import { cmsClient } from '@/lib/cms'
+import { fetchNavigation } from '@/services/websiteCms'
 
 const route = useRoute()
 const router = useRouter()
@@ -240,26 +291,10 @@ const mobileOpen = ref(false)
 const searchOpen = ref(false)
 const searchQuery = ref('')
 const searchInput = ref(null)
-
-const routeSearchItems = [
-  { title: 'Home', subtitle: 'Go to homepage', to: '/' },
-  { title: 'About Us', subtitle: 'Learn about our mission', to: '/about' },
-  { title: 'Our Team', subtitle: 'Meet the team', to: '/team' },
-  { title: 'Contact', subtitle: 'Get in touch', to: '/contact' },
-  { title: 'Programs', subtitle: 'Explore our programs', to: '/programs' },
-  { title: 'Projects', subtitle: 'View our projects', to: '/projects' },
-  { title: 'Impact Stories', subtitle: 'Read our stories', to: '/impact-stories' },
-  { title: 'News', subtitle: 'Latest news and updates', to: '/news' },
-  { title: 'Reports', subtitle: 'Browse reports', to: '/reports' },
-  { title: 'Donate', subtitle: 'Support our work', to: '/donate' },
-  { title: 'Volunteer', subtitle: 'Volunteer opportunities', to: '/volunteer' },
-  { title: 'Partner With Us', subtitle: 'Partner opportunities', to: '/partner' },
-  { title: 'Emergencies', subtitle: 'Emergency response', to: '/emergencies' },
-  { title: 'Our Impact', subtitle: 'Impact overview', to: '/impact' },
-]
+let navigationChannel
 
 const searchItems = computed(() => [
-  ...routeSearchItems,
+  ...routeSearchItems.value,
   ...programs.map((program) => ({
     title: program.title,
     subtitle: program.description,
@@ -335,14 +370,14 @@ const preloadRoute = (path) => {
   }
 }
 
-const navSections = [
+const defaultNavSections = [
   {
     id: 'who-we-are',
     label: 'WHO WE ARE',
     items: [
-      { label: 'About Us', to: '/about' },
-      { label: 'Our Team', to: '/team' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'About Us', to: '/about', linkType: 'internal', target: '_self' },
+      { label: 'Our Team', to: '/team', linkType: 'internal', target: '_self' },
+      { label: 'Contact', to: '/contact', linkType: 'internal', target: '_self' },
     ],
   },
   {
@@ -350,42 +385,134 @@ const navSections = [
     label: 'WHAT WE DO',
     items: [
      
-      { label: 'Programs', to: '/programs' },
-      { label: 'Projects', to: '/projects' },
+      { label: 'Programs', to: '/programs', linkType: 'internal', target: '_self' },
+      { label: 'Projects', to: '/projects', linkType: 'internal', target: '_self' },
     ],
   },
   {
     id: 'stories',
     label: 'STORIES',
     items: [
-      { label: 'Impact Stories', to: '/impact-stories' },
-      { label: 'News', to: '/news' },
-      { label: 'Gallery', to: '/gallery' },
+      { label: 'Impact Stories', to: '/impact-stories', linkType: 'internal', target: '_self' },
+      { label: 'News', to: '/news', linkType: 'internal', target: '_self' },
+      { label: 'Gallery', to: '/gallery', linkType: 'internal', target: '_self' },
     ],
   },
   {
     id: 'research-report',
     label: 'RESEARCH & REPORT',
     items: [
-      { label: 'Reports', to: '/reports' },
+      { label: 'Reports', to: '/reports', linkType: 'internal', target: '_self' },
     ],
   },
   {
     id: 'take-action',
     label: 'TAKE ACTION',
     items: [
-  { label: 'Donate', to: '/donate' },
-      { label: 'Volunteer', to: '/volunteer' },
-      { label: 'Partner With Us', to: '/partner' },
+      { label: 'Donate', to: '/donate', linkType: 'internal', target: '_self' },
+      { label: 'Volunteer', to: '/volunteer', linkType: 'internal', target: '_self' },
+      { label: 'Partner With Us', to: '/partner', linkType: 'internal', target: '_self' },
     ],
   },
 ]
+
+const navSections = ref(defaultNavSections)
+const headerUtilityLinks = ref([
+  { label: 'News', to: '/news', linkType: 'internal', target: '_self' },
+  { label: 'Donate', to: '/donate', linkType: 'internal', target: '_self', isHighlighted: true },
+])
+const routeSearchItems = computed(() => {
+  const links = [
+    ...navSections.value.flatMap((section) => section.items.map((item) => ({ ...item, sectionLabel: section.label }))),
+    ...headerUtilityLinks.value,
+  ]
+  const uniqueLinks = new Map()
+  links.forEach((item) => {
+    if (item.linkType === 'internal' && item.to) {
+      uniqueLinks.set(item.to, {
+        title: item.label,
+        subtitle: item.sectionLabel || 'Website page',
+        to: item.to,
+      })
+      item.children?.forEach((child) => {
+        if (child.linkType === 'internal' && child.to) {
+          uniqueLinks.set(child.to, {
+            title: child.label,
+            subtitle: item.label,
+            to: child.to,
+          })
+        }
+      })
+    }
+  })
+  return [{ title: 'Home', subtitle: 'Go to homepage', to: '/' }, ...uniqueLinks.values()]
+})
+
+async function loadNavigation() {
+  if (!cmsClient) return
+
+  try {
+    const menus = await fetchNavigation()
+    const normalizeMenu = (menu) => {
+      const activeItems = menu.items.filter((item) => item.is_enabled)
+      const toNavItem = (item, children = []) => ({
+        id: item.id,
+        label: item.label,
+        linkType: item.link_type,
+        to: item.link_type === 'internal' ? item.page?.route_path : item.external_url,
+        target: item.target,
+        isHighlighted: item.is_highlighted,
+        children,
+      })
+      return {
+        id: menu.slug,
+        label: menu.label,
+        items: activeItems
+          .filter((item) => !item.parent_item_id)
+          .map((item) => toNavItem(
+            item,
+            activeItems
+              .filter((child) => child.parent_item_id === item.id)
+              .map((child) => toNavItem(child))
+          )),
+      }
+    }
+
+    navSections.value = menus
+      .filter((menu) => menu.placement === 'primary')
+      .map(normalizeMenu)
+    headerUtilityLinks.value = menus
+      .filter((menu) => menu.placement === 'utility')
+      .flatMap((menu) => normalizeMenu(menu).items)
+  } catch (error) {
+    console.error('Unable to load website navigation:', error)
+    navSections.value = []
+    headerUtilityLinks.value = []
+  }
+}
+
+function subscribeToNavigation() {
+  if (!cmsClient) return
+  navigationChannel = cmsClient
+    .channel('public-website-navigation')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'website_navigation_menus' }, loadNavigation)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'website_navigation_items' }, loadNavigation)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'website_pages' }, loadNavigation)
+    .subscribe((status) => {
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        console.error(`Website navigation realtime subscription failed: ${status}`)
+      }
+    })
+}
 
 const normalizePath = (path) => path.replace(/\/$/, '') || '/'
 
 const isCurrentPath = (path) => normalizePath(route.path) === normalizePath(path)
 
-const currentPageFor = (section) => section.items.find((item) => isCurrentPath(item.to))
+const currentPageFor = (section) =>
+  section.items.find((item) =>
+    isCurrentPath(item.to) || item.children?.some((child) => isCurrentPath(child.to))
+  )
 
 const isSectionActive = (section) => Boolean(currentPageFor(section))
 
@@ -403,14 +530,17 @@ const closeMobileNav = () => {
 }
 
 const handleSectionClick = (section) => {
-  if (section.id === 'who-we-are') {
-    router.push('/')
-    closeMobileNav()
-    return
-  }
-
   toggleDropdown(section.id)
 }
+
+onMounted(() => {
+  loadNavigation()
+  subscribeToNavigation()
+})
+onUnmounted(() => {
+  navigationChannel?.unsubscribe()
+})
+watch(() => route.fullPath, loadNavigation)
 </script>
 
 <style scoped>
@@ -489,6 +619,11 @@ const handleSectionClick = (section) => {
   border-radius: 4px;
 }
 .site-navbar__donate-section .site-navbar__news {
+  margin-right: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+.site-navbar__donate-section .site-navbar__utility-link {
   margin-right: 1rem;
   color: #ffffff;
   text-decoration: none;
@@ -771,6 +906,10 @@ const handleSectionClick = (section) => {
   font-weight: 800;
   text-decoration: none;
   
+}
+
+.site-navbar__dropdown-link--child {
+  padding-left: 1.75rem;
 }
 
 .site-navbar__dropdown-link:hover,

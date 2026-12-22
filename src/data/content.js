@@ -805,6 +805,15 @@ export async function refreshContentCollection(collection) {
   const items = contentCollections[collection]
   if (!cmsClient || !items) return
 
+  const { data: state, error: stateError } = await cmsClient
+    .from('website_content_collections')
+    .select('is_managed')
+    .eq('collection', collection)
+    .maybeSingle()
+
+  if (stateError) throw stateError
+  if (!state?.is_managed) return
+
   const { data, error } = await cmsClient
     .from('site_content')
     .select('slug, title, content')
@@ -814,18 +823,16 @@ export async function refreshContentCollection(collection) {
 
   if (error) throw error
 
-  if (data.length) {
-    items.splice(
-      0,
-      items.length,
-      ...data.map((record) => ({
-        ...record.content,
-        id: record.content.id ?? record.slug,
-        slug: record.slug,
-        title: record.title,
-      }))
-    )
-  }
+  items.splice(
+    0,
+    items.length,
+    ...data.map((record) => ({
+      ...record.content,
+      id: record.content.id ?? record.slug,
+      slug: record.slug,
+      title: record.title,
+    }))
+  )
 }
 
 Object.keys(contentCollections).forEach((collection) => {

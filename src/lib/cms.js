@@ -43,6 +43,11 @@ export const contentService = {
     )
 
     if (error) throw error
+
+    const { error: stateError } = await cmsClient
+      .from('website_content_collections')
+      .upsert({ collection, is_managed: true }, { onConflict: 'collection' })
+    if (stateError) throw stateError
   },
 
   async remove(collection, slug) {
