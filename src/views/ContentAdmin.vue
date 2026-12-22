@@ -33,6 +33,15 @@
         <p class="mt-2 text-sm text-slate-600">
           Use a Supabase account granted the admin role.
         </p>
+        <p
+          v-if="!cmsClient"
+          class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"
+          role="alert"
+        >
+          Supabase is not configured. Add VITE_SUPABASE_URL and
+          VITE_SUPABASE_PUBLISHABLE_KEY to .env.local, then restart the dev
+          server.
+        </p>
         <form
           class="mt-6 space-y-4"
           data-no-enhance="true"
@@ -43,6 +52,7 @@
             <input
               v-model.trim="email"
               class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              name="email"
               autocomplete="username"
               type="email"
               required
@@ -53,6 +63,7 @@
             <input
               v-model="password"
               class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              name="password"
               autocomplete="current-password"
               type="password"
               required
@@ -60,7 +71,7 @@
           </label>
           <button
             class="w-full rounded-lg bg-[#0f4b6c] px-4 py-3 font-bold text-white hover:bg-sky-800"
-            :disabled="busy"
+            :disabled="busy || !cmsClient"
             type="submit"
           >
             {{ busy ? 'Signing in…' : 'Sign in' }}
