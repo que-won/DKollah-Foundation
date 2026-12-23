@@ -30,7 +30,10 @@ export const handler = async (event) => {
     return await loadAnalytics();
   } catch (requestError) {
     console.error('[ADMIN_ANALYTICS_ERROR]', requestError);
-    if (authenticatedAdmin || requestError.message === 'Missing Supabase environment variables') {
+    if (
+      authenticatedAdmin ||
+      /^Missing SUPABASE_(URL|SERVICE_ROLE_KEY)/.test(requestError.message || '')
+    ) {
       const code = requestError.code ? `${requestError.code}: ` : '';
       return error('Unable to load website analytics.', [`${code}${requestError.message}`], 500);
     }
