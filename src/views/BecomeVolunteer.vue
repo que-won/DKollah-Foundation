@@ -93,59 +93,11 @@
       </div>
 
       <div class="volunteer-steps-list">
-        <article class="volunteer-step">
-          <span class="volunteer-step-number">1</span>
+        <article v-for="(step, index) in volunteerSteps" :key="step.slug" class="volunteer-step">
+          <span class="volunteer-step-number">{{ index + 1 }}</span>
           <div>
-            <h3> Express Interest</h3>
-            <p>
-              Reach out to our team through phone, email, or our 
-              office to indicate your interest in volunteering.
-
-            </p>
-          </div>
-        </article>
-
-        <article class="volunteer-step">
-          <span class="volunteer-step-number">2</span>
-          <div>
-            <h3>Submit Your Information</h3>
-            <p>
-              Provide your basic personal details, skills, interests, and areas 
-              where you would like to contribute.
-            </p>
-          </div>
-        </article>
-
-        <article class="volunteer-step">
-          <span class="volunteer-step-number">3</span>
-          <div>
-            <h3>Orientation & Introduction</h3>
-            <p>
-              Attend a short orientation session to 
-              learn about DFoHD, our mission, values, and ongoing programs.
-            </p>
-          </div>
-        </article>
-
-         <article class="volunteer-step">
-          <span class="volunteer-step-number">4</span>
-          <div>
-            <h3>Placement & Role Assignment</h3>
-            <p>
-              Based on your skills and availability, you will be assigned to a
-               suitable program or activity area.
-            </p>
-          </div>
-        </article>
-
-         <article class="volunteer-step">
-          <span class="volunteer-step-number">5</span>
-          <div>
-            <h3>Active Participation & Impact</h3>
-            <p>
-              Begin volunteering, participate in activities, and contribute meaningfully to community development 
-              while gaining experience and skills.
-            </p>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
           </div>
         </article>
       </div>
@@ -245,6 +197,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
+import { volunteerSteps } from '@/data/content'
 import { formsService } from '@/services/api/index'
 
 const isSubmitting = ref(false)
@@ -296,32 +249,6 @@ const handleSubmit = async () => {
   isSubmitting.value = false
 }
 
-const opportunities = [
-  {
-    number: '01',
-    title: 'Community outreach',
-    description:
-      'Help connect with families, local groups, and community leaders so support is informed by real needs.',
-  },
-  {
-    number: '02',
-    title: 'Events and logistics',
-    description:
-      'Assist with setup, registration, distribution, coordination, and follow-up for foundation activities.',
-  },
-  {
-    number: '03',
-    title: 'Education support',
-    description:
-      'Support school-focused efforts, learning activities, mentoring, and resource drives for children and young people.',
-  },
-  {
-    number: '04',
-    title: 'Professional skills',
-    description:
-      'Offer skills in communications, design, finance, technology, planning, or administration to strengthen the work.',
-  },
-]
 </script>
 
 <style scoped>

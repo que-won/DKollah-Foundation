@@ -15,12 +15,19 @@ migration workflow):
 2. `supabase/migrations/202607170001_create_form_submissions.sql`
 3. `supabase/migrations/202612220001_create_site_content.sql`
 4. `supabase/migrations/202612220002_create_website_cms.sql`
+5. `supabase/migrations/202612230001_expand_site_content_collections.sql`
 
 The website CMS migration creates and seeds the current main and header
 navigation, route records for existing pages, page sections, media attachments,
 publication policies, and audit history. Existing specialized page components
 are preserved by default. It also enables Supabase Realtime for navigation and
 page updates when the `supabase_realtime` publication is available.
+
+The collection expansion migration enables database-backed Gallery, Our Team,
+Reports, Volunteer, and Partner entries. After applying it, sign in to Content
+Studio and choose **Import all site content** (or import an empty collection)
+to copy the existing bundled entries into Supabase without overwriting rows
+already stored there.
 
 Create an administrator in Supabase Authentication and set the user's **app
 metadata** (not user metadata) to `{"role":"admin"}`. From the SQL Editor:

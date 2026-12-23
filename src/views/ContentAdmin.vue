@@ -111,9 +111,9 @@
 
       <section
         v-else
-        class="grid min-h-0 gap-0 overflow-hidden border-0 bg-white shadow-none lg:min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]"
+        class="grid min-h-0 gap-0 border-0 bg-white shadow-none lg:min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]"
       >
-        <aside class="flex flex-col bg-[#1558B0] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
+        <aside class="flex flex-col bg-[#1558B0] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto">
           <div class="mb-5 flex items-center gap-3 px-2 py-2">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-[#1558B0] shadow-sm">DK</span>
             <div class="min-w-0">
@@ -201,7 +201,7 @@
                   type="button"
                   @click="importAllDefaults"
                 >
-                  {{ busy ? 'Importing…' : 'Import site content' }}
+                  {{ busy ? 'Importing…' : 'Import all site content' }}
                 </button>
                 <button
                   class="rounded-xl bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#10498f] disabled:opacity-60"
@@ -272,12 +272,23 @@
               >
                 Loading content…
               </p>
-              <p
+              <div
                 v-else-if="!filteredRecords.length"
-                class="rounded-lg bg-slate-50 p-5 text-sm leading-6 text-slate-600"
+                class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center"
               >
-                {{ records.length ? 'No entries match the current filters.' : 'No entries are stored yet. Import existing site content to populate this workspace.' }}
-              </p>
+                <p class="text-sm leading-6 text-slate-600">
+                  {{ records.length ? 'No entries match the current filters.' : `No ${selectedLabel.toLowerCase()} entries are in the database yet.` }}
+                </p>
+                <button
+                  v-if="!records.length"
+                  class="mt-4 rounded-xl bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#10498f] disabled:cursor-not-allowed disabled:opacity-60"
+                  :disabled="busy"
+                  type="button"
+                  @click="importSelectedDefaults"
+                >
+                  {{ busy ? 'Importing…' : `Import existing ${selectedLabel.toLowerCase()} data` }}
+                </button>
+              </div>
               <ul
                 v-else
                 class="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3"
@@ -491,12 +502,27 @@ import { cmsClient, contentCollections, contentService } from '@/lib/cms'
 import {
   impactStories,
   newsItems,
+  galleryItems,
+  teamMembers,
+  reports,
+  volunteerSteps,
+  partnerTypes,
   programs,
   projects,
   refreshContentCollection,
 } from '@/data/content'
 
-const defaultsByCollection = { programs, projects, news: newsItems, impact_stories: impactStories }
+const defaultsByCollection = {
+  programs,
+  projects,
+  news: newsItems,
+  impact_stories: impactStories,
+  gallery: galleryItems,
+  team: teamMembers,
+  reports,
+  volunteers: volunteerSteps,
+  partners: partnerTypes,
+}
 const user = ref(null)
 const email = ref('')
 const password = ref('')
@@ -846,7 +872,11 @@ async function importAllDefaults() {
       const missingItems = (defaultsByCollection[collection.key] || [])
         .filter((item) => !existingSlugs.has(item.slug))
 
-      importedCount += await contentService.importMissing(collection.key, missingItems)
+      const collectionImportCount = await contentService.importMissing(collection.key, missingItems)
+      importedCount += collectionImportCount
+      if (!collectionImportCount && existingRecords.length) {
+        await contentService.setCollectionManaged(collection.key)
+      }
       await refreshContentCollection(collection.key)
       collectionRecords.value = {
         ...collectionRecords.value,
@@ -858,6 +888,42 @@ async function importAllDefaults() {
     notice.value = importedCount
       ? `Imported ${importedCount} missing entries across all collections. Existing records were preserved.`
       : 'All existing site content is already imported. No records were changed.'
+  } catch (error) {
+    setError(error)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function importSelectedDefaults() {
+  clearMessages()
+  busy.value = true
+  const collection = selectedCollection.value
+  try {
+    const existingRecords = await contentService.list(collection)
+    const existingSlugs = new Set(existingRecords.map((record) => record.slug))
+    const missingItems = (defaultsByCollection[collection] || [])
+      .filter((item) => !existingSlugs.has(item.slug))
+    const importedCount = await contentService.importMissing(collection, missingItems)
+    const updatedRecords = await contentService.list(collection)
+
+    if (!importedCount && updatedRecords.length) {
+      await contentService.setCollectionManaged(collection)
+    }
+    await refreshContentCollection(collection)
+
+    records.value = updatedRecords
+    collectionRecords.value = {
+      ...collectionRecords.value,
+      [collection]: updatedRecords,
+    }
+    if (importedCount) {
+      notice.value = `Imported ${importedCount} missing ${selectedLabel.value.toLowerCase()} entries. Existing database records were preserved.`
+    } else if (updatedRecords.length) {
+      notice.value = `Loaded ${updatedRecords.length} existing ${selectedLabel.value.toLowerCase()} entries from the database.`
+    } else {
+      notice.value = `There is no existing ${selectedLabel.value.toLowerCase()} content to import.`
+    }
   } catch (error) {
     setError(error)
   } finally {

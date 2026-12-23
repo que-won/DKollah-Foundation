@@ -113,7 +113,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { galleryItems } from '@/data/content'
 
 const tabs = [
   { id: 'photos', label: 'View Photos' },
@@ -131,7 +132,7 @@ const closeMedia = () => {
   selectedMedia.value = null
 }
 
-const photos = [
+const photos = ref([
    {
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1785604242/26_celebration_12_geqhna.jpg',
   },
@@ -321,9 +322,9 @@ const photos = [
   {
     image: 'https://res.cloudinary.com/enlxs7ct/image/upload/v1797968445/IMG_1397.JPG_tdngls.jpg',
   },
-]
+])
 
-const videos = [
+const videos = ref([
   // {
   //   title: 'Impact highlights',
   //   description: 'A quick look at our recent community work.',
@@ -354,5 +355,14 @@ const videos = [
   //   description: '',
   //   url: 'https://www.youtube.com/embed/kJQP7kiw5Fk',
   // },
-]
+])
+
+watch(
+  galleryItems,
+  (items) => {
+    photos.value.splice(0, photos.value.length, ...items.filter((item) => item.mediaType !== 'video'))
+    videos.value.splice(0, videos.value.length, ...items.filter((item) => item.mediaType === 'video'))
+  },
+  { immediate: true, deep: true }
+)
 </script>

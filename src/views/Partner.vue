@@ -68,33 +68,9 @@
         </div>
 
         <div class="partner-card-grid">
-          <article>
-            <h3>Corporate partnerships</h3>
-            <p>
-              Align your company with focused community work through grants,
-              employee giving, cause campaigns, sponsorships, or matched gifts.
-            </p>
-          </article>
-          <article>
-            <h3>Foundations and institutions</h3>
-            <p>
-              Support measurable programmes in education, child welfare,
-              nutrition, outreach, and family resilience.
-            </p>
-          </article>
-          <article>
-            <h3>Community and faith groups</h3>
-            <p>
-              Mobilize your network around school drives, volunteer days,
-              family support projects, and local fundraising.
-            </p>
-          </article>
-          <article>
-            <h3>Skilled volunteers</h3>
-            <p>
-              Contribute professional skills in mentoring, communications,
-              operations, teaching, health, technology, or programme support.
-            </p>
+          <article v-for="partner in partnerTypes" :key="partner.slug">
+            <h3>{{ partner.title }}</h3>
+            <p>{{ partner.description }}</p>
           </article>
         </div>
       </div>
@@ -353,6 +329,7 @@
 import { reactive, ref } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
 import { formsService } from '@/services/api/index'
+import { partnerTypes } from '@/data/content'
 
 const isSubmitting = ref(false)
 const statusMessage = ref('')

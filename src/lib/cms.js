@@ -11,6 +11,11 @@ export const contentCollections = [
   { key: 'projects', label: 'Projects' },
   { key: 'news', label: 'News' },
   { key: 'impact_stories', label: 'Impact stories' },
+  { key: 'gallery', label: 'Gallery' },
+  { key: 'team', label: 'Our team' },
+  { key: 'reports', label: 'Reports' },
+  { key: 'volunteers', label: 'Volunteer' },
+  { key: 'partners', label: 'Partner' },
 ]
 
 export const contentService = {

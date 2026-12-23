@@ -112,10 +112,23 @@ CREATE TABLE IF NOT EXISTS public.website_content_audit (
 );
 
 CREATE TABLE IF NOT EXISTS public.website_content_collections (
-  collection TEXT PRIMARY KEY CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories')),
+  collection TEXT PRIMARY KEY CONSTRAINT website_content_collections_collection_check
+    CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories', 'gallery', 'team', 'reports', 'volunteers', 'partners')),
   is_managed BOOLEAN NOT NULL DEFAULT FALSE,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.site_content
+  DROP CONSTRAINT IF EXISTS site_content_collection_check;
+ALTER TABLE public.site_content
+  ADD CONSTRAINT site_content_collection_check
+  CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories', 'gallery', 'team', 'reports', 'volunteers', 'partners'));
+
+ALTER TABLE public.website_content_collections
+  DROP CONSTRAINT IF EXISTS website_content_collections_collection_check;
+ALTER TABLE public.website_content_collections
+  ADD CONSTRAINT website_content_collections_collection_check
+  CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories', 'gallery', 'team', 'reports', 'volunteers', 'partners'));
 
 ALTER TABLE public.website_navigation_menus
   ADD COLUMN IF NOT EXISTS is_highlighted BOOLEAN NOT NULL DEFAULT FALSE;
@@ -519,7 +532,12 @@ INSERT INTO public.website_content_collections (collection, is_managed) VALUES
   ('programs', FALSE),
   ('projects', FALSE),
   ('news', FALSE),
-  ('impact_stories', FALSE)
+  ('impact_stories', FALSE),
+  ('gallery', FALSE),
+  ('team', FALSE),
+  ('reports', FALSE),
+  ('volunteers', FALSE),
+  ('partners', FALSE)
 ON CONFLICT (collection) DO NOTHING;
 
 INSERT INTO public.website_navigation_menus (slug, label, sort_order) VALUES

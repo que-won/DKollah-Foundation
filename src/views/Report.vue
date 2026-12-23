@@ -440,8 +440,9 @@
 </template>
 
 <script setup>
-import { computed, defineComponent, h, onMounted, ref } from 'vue'
+import { computed, defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { reports as managedReports } from '@/data/content'
 
 const route = useRoute()
 const cloudinaryViewUrl =
@@ -449,7 +450,7 @@ const cloudinaryViewUrl =
 const cloudinaryReportUrl =
   'https://res.cloudinary.com/enlxs7ct/raw/upload/fl_attachment/v1782909361/2026_committee_plan_structured_ch9a4h.docx'
 
-const reports = [
+const reports = reactive([
   {
     id: 1,
     title: 'Annual Impact Report 2026',
@@ -594,7 +595,13 @@ const reports = [
     viewUrl: cloudinaryViewUrl,
     accent: '#64748B',
   },
-]
+])
+
+watch(
+  managedReports,
+  (items) => reports.splice(0, reports.length, ...items),
+  { immediate: true, deep: true }
+)
 
 const categoryChips = [
   'Annual Reports',
@@ -777,6 +784,13 @@ const ReportCover = defineComponent({
           'aria-label': `${props.report.title} report cover`,
         },
         [
+          props.report.coverImage
+            ? h('img', {
+              src: props.report.coverImage,
+              alt: '',
+              class: 'absolute inset-0 h-full w-full object-cover opacity-60',
+            })
+            : null,
           h('div', {
             class: 'absolute inset-0',
             style: {

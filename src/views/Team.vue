@@ -96,14 +96,14 @@
       <aside class="md:pt-2">
         <img
           class="mb-12 h-[222px] w-[222px] rounded-full border-4 border-sky-100 object-contain bg-slate-50 p-2 shadow-lg"
-          src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg"
-          alt="Daniel Y. Kollah"
+          :src="founder.image || 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Dkollah_Admin_Photo_eb3rx3.jpg'"
+          :alt="founder.title"
         />
 
         <h3 class="text-2xl font-extrabold uppercase leading-tight tracking-normal text-slate-950">
-          Daniel Y. Kollah MBA
+          {{ founder.title }}
         </h3>
-        <p class="mt-1 text-lg leading-7 text-slate-700">Founder & Chief Executive Officer <br></p> <span class="text-sm text-slate-500">DKollah Foundation for Hope and Development</span>
+        <p class="mt-1 text-lg leading-7 text-slate-700">{{ founder.role }}</p> <span class="text-sm text-slate-500">DKollah Foundation for Hope and Development</span>
         
         <div class="mt-5 flex items-center gap-3">
           <a
@@ -133,14 +133,8 @@
       </aside>
 
       <div class="space-y-5 text-base leading-7 text-slate-950 sm:text-lg sm:leading-8">
-        <h1 class="text-2xl font-bold text-slate-900 sm:text-2xl">About the Founder/CEO</h1>
-        <p>
-         Daniel Y. Kollah is a Liberian entrepreneur, business executive, and development advocate with over a decade of experience in business leadership, financial management, and community development.
-He is the Founder and Chief Executive Officer of DKOLLAH FOUNDATION FOR HOPE AND DEVELOPMENT, a 
-charitable organization dedicated to promoting education, youth empowerment, humanitarian assistance, 
-health initiatives, and sustainable community development.
-
-</p>
+        <h1 class="text-2xl font-bold text-slate-900 sm:text-2xl">About {{ founder.title }}</h1>
+        <p>{{ founder.biography }}</p>
 
         <p>
          Daniel holds a Bachelor of Science (BSc) degree in Accounting and Economics 
@@ -199,6 +193,22 @@ health initiatives, and sustainable community development.
     </div>
   </section>
 
+  <section v-if="teamMembers.length > 1" class="bg-slate-50 px-6 py-16 sm:px-8 lg:px-16">
+    <div class="mx-auto max-w-[1200px]">
+      <h2 class="mb-8 text-3xl font-extrabold text-slate-950">Our people</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article v-for="member in additionalTeamMembers" :key="member.slug" class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <img v-if="member.image" class="h-64 w-full object-cover" :src="member.image" :alt="member.title" loading="lazy">
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-slate-950">{{ member.title }}</h3>
+            <p class="mt-1 text-sm font-semibold text-blue-800">{{ member.role }}</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600">{{ member.description || member.biography }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!--our global board -->
  
   <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
@@ -244,7 +254,19 @@ health initiatives, and sustainable community development.
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
+import { teamMembers } from '@/data/content'
+
+const founder = computed(() => teamMembers.find((member) => member.slug === 'daniel-y-kollah') || teamMembers[0] || {
+  title: 'Our Team',
+  role: '',
+  image: '',
+  biography: '',
+})
+const additionalTeamMembers = computed(() =>
+  teamMembers.filter((member) => member.slug !== founder.value.slug)
+)
 </script>
 <style scoped>
  summary {

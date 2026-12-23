@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS public.site_content (
-  collection TEXT NOT NULL CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories')),
+  collection TEXT NOT NULL CONSTRAINT site_content_collection_check
+    CHECK (collection IN ('programs', 'projects', 'news', 'impact_stories', 'gallery', 'team', 'reports', 'volunteers', 'partners')),
   slug TEXT NOT NULL,
   title TEXT NOT NULL,
   content JSONB NOT NULL DEFAULT '{}'::jsonb,
@@ -10,11 +11,13 @@ CREATE TABLE IF NOT EXISTS public.site_content (
 
 ALTER TABLE public.site_content ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Public can read published site content" ON public.site_content;
 CREATE POLICY "Public can read published site content"
   ON public.site_content
   FOR SELECT
   USING (is_published = TRUE);
 
+DROP POLICY IF EXISTS "Administrators can manage site content" ON public.site_content;
 CREATE POLICY "Administrators can manage site content"
   ON public.site_content
   FOR ALL
@@ -31,6 +34,7 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS site_content_updated_at ON public.site_content;
 CREATE TRIGGER site_content_updated_at
 BEFORE UPDATE ON public.site_content
 FOR EACH ROW
