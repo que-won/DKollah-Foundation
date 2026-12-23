@@ -68,7 +68,7 @@ export const handler = async (event) => {
     }
 
     return success(
-      { id: subscriber.id, email, welcomeEmailSent },
+      { id: subscriber.id || null, email, welcomeEmailSent },
       welcomeEmailSent
         ? 'Successfully subscribed to our newsletter!'
         : 'You are subscribed, but we could not send the welcome email.',
@@ -85,7 +85,7 @@ export const handler = async (event) => {
     }
 
     console.error('[NEWSLETTER_HANDLER_ERROR]', error);
-    if (/SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY/.test(error.message || '')) {
+    if (/SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_SERVICE_KEY|VITE_SUPABASE_PUBLISHABLE_KEY/.test(error.message || '')) {
       return serverError('Newsletter database configuration is missing. Check the Netlify Function environment variables.', error);
     }
     if (error.code === 'PGRST205' || error.code === '42P01') {

@@ -5,6 +5,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 let supabase;
+let newsletterSupabase;
 
 /**
  * Initialize Supabase client
@@ -22,6 +23,26 @@ const getSupabaseClient = () => {
   }
 
   return supabase;
+};
+
+const getNewsletterSupabaseClient = () => {
+  if (!newsletterSupabase) {
+    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+      || process.env.SUPABASE_SERVICE_KEY
+      || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!url) {
+      throw new Error('SUPABASE_URL or VITE_SUPABASE_URL is missing from the Netlify Function environment.');
+    }
+    if (!key) {
+      throw new Error('A Supabase service key or VITE_SUPABASE_PUBLISHABLE_KEY is missing from the Netlify Function environment.');
+    }
+
+    newsletterSupabase = createClient(url, key);
+  }
+
+  return newsletterSupabase;
 };
 
 /**
@@ -59,37 +80,23 @@ const saveContactMessage = async (message) => {
  * @returns {Promise<Object>} Subscriber data
  */
 const saveNewsletterSubscriber = async (email) => {
-  const client = getSupabaseClient();
+  const client = getNewsletterSupabaseClient();
 
-  // Check if already subscribed
-  const { data: existing, error: checkError } = await client
+  const { error } = await client
     .from('newsletter_subscribers')
-    .select('id')
-    .eq('email', email)
-    .single();
-
-  if (checkError && checkError.code !== 'PGRST116') {
-    const error = new Error(`Database error: ${checkError.message}`);
-    error.code = checkError.code;
-    throw error;
-  }
-
-  if (existing) {
-    throw new Error('Email already subscribed');
-  }
-
-  const { data, error } = await client
-    .from('newsletter_subscribers')
-    .insert([{ email, subscribed_at: new Date() }])
-    .select();
+    .insert([{ email }]);
 
   if (error) {
+    if (error.code === '23505') {
+      throw new Error('Email already subscribed');
+    }
+
     const saveError = new Error(`Failed to save subscriber: ${error.message}`);
     saveError.code = error.code;
     throw saveError;
   }
 
-  return data?.[0];
+  return { email };
 };
 
 /**
