@@ -1,5 +1,5 @@
 <template>
-  <form class="flex flex-col gap-3 sm:flex-row" @submit.prevent="handleSubmit">
+  <form class="flex flex-col gap-3 sm:flex-row" data-no-enhance="true" @submit.prevent="handleSubmit">
     <input
       v-model="email"
       class="flex-grow rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
@@ -49,7 +49,7 @@ const handleSubmit = async () => {
       statusType.value = 'error'
     }
   } catch (err) {
-    statusMessage.value = 'Subscription failed. Please try again.'
+    statusMessage.value = err instanceof Error ? err.message : 'Subscription failed. Please try again.'
     statusType.value = 'error'
   } finally {
     isSubmitting.value = false

@@ -40,17 +40,27 @@
         <div>
           <h3 class="font-poppins font-bold mb-4">Newsletter</h3>
           <p class="text-sm text-gray-300 mb-4">Subscribe to our newsletter for updates and stories.</p>
-          <form @submit.prevent="handleNewsletterSubmit" class="space-y-2">
+          <form data-no-enhance="true" @submit.prevent="handleNewsletterSubmit" class="space-y-2">
             <input
               v-model="email"
               type="email"
               placeholder="Your email"
+              required
               class="w-full px-3 py-2 rounded-lg bg-white bg-opacity-10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#34c0f7]"
             />
-            <button type="submit" class="w-full bg-[#34c0f7] text-[#06283f] font-semibold py-2 rounded-lg hover:bg-[#65d3fb] transition-colors">
-              Subscribe
+            <button type="submit" :disabled="isSubmitting" class="w-full bg-[#34c0f7] text-[#06283f] font-semibold py-2 rounded-lg hover:bg-[#65d3fb] transition-colors disabled:cursor-not-allowed disabled:opacity-60">
+              {{ isSubmitting ? 'Subscribing…' : 'Subscribe' }}
             </button>
           </form>
+          <p
+            v-if="statusMessage"
+            class="mt-2 text-sm"
+            :class="statusType === 'error' ? 'text-red-300' : 'text-green-300'"
+            role="status"
+            aria-live="polite"
+          >
+            {{ statusMessage }}
+          </p>
         </div>
       </div>
 
@@ -116,7 +126,7 @@ const handleNewsletterSubmit = async () => {
       statusType.value = 'error'
     }
   } catch (error) {
-    statusMessage.value = 'Subscription failed. Please try again.'
+    statusMessage.value = error instanceof Error ? error.message : 'Subscription failed. Please try again.'
     statusType.value = 'error'
   } finally {
     isSubmitting.value = false
