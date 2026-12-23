@@ -13,11 +13,10 @@ let supabase;
 const getSupabaseClient = () => {
   if (!supabase) {
     const url = process.env.SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
 
-    if (!url || !key) {
-      throw new Error('Missing Supabase environment variables');
-    }
+    if (!url) throw new Error('SUPABASE_URL is missing from the Netlify Function environment.');
+    if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY is missing from the Netlify Function environment.');
 
     supabase = createClient(url, key);
   }
@@ -70,7 +69,9 @@ const saveNewsletterSubscriber = async (email) => {
     .single();
 
   if (checkError && checkError.code !== 'PGRST116') {
-    throw new Error(`Database error: ${checkError.message}`);
+    const error = new Error(`Database error: ${checkError.message}`);
+    error.code = checkError.code;
+    throw error;
   }
 
   if (existing) {
@@ -83,7 +84,9 @@ const saveNewsletterSubscriber = async (email) => {
     .select();
 
   if (error) {
-    throw new Error(`Failed to save subscriber: ${error.message}`);
+    const saveError = new Error(`Failed to save subscriber: ${error.message}`);
+    saveError.code = error.code;
+    throw saveError;
   }
 
   return data?.[0];

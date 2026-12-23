@@ -55,16 +55,24 @@ export const handler = async (event) => {
 
     const subscriber = await saveNewsletterSubscriber(email);
 
-    await sendNewsletterWelcomeEmail(email);
+    let welcomeEmailSent = false;
+    try {
+      await sendNewsletterWelcomeEmail(email);
+      welcomeEmailSent = true;
+    } catch (emailError) {
+      console.error('[NEWSLETTER_WELCOME_EMAIL_ERROR]', emailError);
+    }
 
     if (process.env.BREVO_API_KEY) {
       console.info('[NEWSLETTER_SUBMISSION]', { email, sourcePage: metadata.sourcePage, ipAddress: metadata.ipAddress });
     }
 
     return success(
-      { id: subscriber.id, email },
-      'Successfully subscribed to our newsletter!',
-      201
+      { id: subscriber.id, email, welcomeEmailSent },
+      welcomeEmailSent
+        ? 'Successfully subscribed to our newsletter!'
+        : 'You are subscribed, but we could not send the welcome email.',
+      201,
     );
   } catch (error) {
     // Handle duplicate subscription error gracefully
@@ -72,11 +80,17 @@ export const handler = async (event) => {
       return success(
         {},
         'Email already subscribed to newsletter',
-        200
+        200,
       );
     }
 
     console.error('[NEWSLETTER_HANDLER_ERROR]', error);
+    if (/SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY/.test(error.message || '')) {
+      return serverError('Newsletter database configuration is missing. Check the Netlify Function environment variables.', error);
+    }
+    if (error.code === 'PGRST205' || error.code === '42P01') {
+      return serverError('Newsletter storage is missing. Apply the Supabase schema migration that creates newsletter_subscribers.', error);
+    }
     return serverError('Failed to process newsletter subscription. Please try again later.', error);
   }
 };
