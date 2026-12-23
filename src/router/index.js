@@ -3,6 +3,14 @@ import { cmsClient } from '@/lib/cms'
 
 const routes = [
   {
+    path: '/admin/analytics',
+    name: 'AdminAnalytics',
+    component: () => import('../views/AdminAnalytics.vue'),
+    meta: {
+      title: 'Analytics Dashboard - DKollah Foundation',
+    },
+  },
+  {
     path: '/admin/website',
     name: 'WebsiteManagement',
     component: () => import('../views/WebsiteManagement.vue'),

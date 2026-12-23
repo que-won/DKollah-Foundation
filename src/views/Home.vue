@@ -136,7 +136,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4">
         <!-- Stat 1 -->
         <div @click="toggleFlip(0)"
-          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative":style="{ perspective: '1000px' }">
+          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative" :style="{ perspective: '1000px' }">
           <div :style="{
             transformStyle: 'preserve-3d',
             transform: flipped[0] ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -148,19 +148,18 @@
                 <i class="fas fa-users" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                1,000+
+              {{ formatImpactMetric(impactMetrics[0]) }}
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
-                Families Reached
+                {{ impactMetrics[0].label }}
               </p>
             </div>
 
             <!-- Back side -->
             <div v-show="flipped[0]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Over 1,000 families have directly benefited from our education, healthcare, and livelihood programs across
-                multiple communities.
+                {{ impactMetrics[0].description }}
               </p>
             </div>
           </div>
@@ -168,7 +167,7 @@
 
         <!-- Stat 2 -->
         <div @click="toggleFlip(1)"
-          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative":style="{ perspective: '1000px' }">
+          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative" :style="{ perspective: '1000px' }">
           <div :style="{
             transformStyle: 'preserve-3d',
             transform: flipped[1] ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -180,19 +179,18 @@
                 <i class="fas fa-globe" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                3
+                {{ formatImpactMetric(impactMetrics[1]) }}
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
-                Communities Served
+                {{ impactMetrics[1].label }}
               </p>
             </div>
 
             <!-- Back side -->
             <div v-show="flipped[1]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Our programs operate in 3 communities across Liberia, bringing sustainable development and empowerment
-                to underserved regions.
+                {{ impactMetrics[1].description }}
               </p>
             </div>
           </div>
@@ -200,7 +198,7 @@
 
         <!-- Stat 3 -->
         <div @click="toggleFlip(2)"
-          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative":style="{ perspective: '1000px' }">
+          class="text-center px-6 py-16 border-white/10 lg:border-r cursor-pointer hover:bg-blue-900 transition-all duration-300 h-full relative" :style="{ perspective: '1000px' }">
           <div :style="{
             transformStyle: 'preserve-3d',
             transform: flipped[2] ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -212,19 +210,18 @@
                 <i class="fas fa-heart" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                0
+                {{ formatImpactMetric(impactMetrics[2]) }}
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
-                Emergencies Responded
+                {{ impactMetrics[2].label }}
               </p>
             </div>
 
             <!-- Back side -->
             <div v-show="flipped[2]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                We've mobilized rapid emergency response to over 0 crisis situations including health outbreaks, food
-                shortages, and natural disasters.
+                {{ impactMetrics[2].description }}
               </p>
             </div>
           </div>
@@ -245,19 +242,18 @@
                 <i class="fas fa-briefcase" style="font-size: 2.5rem; color: #f97316;"></i>
               </div>
               <h3 class="text-5xl lg:text-6xl font-extrabold text-white">
-                0
+                {{ formatImpactMetric(impactMetrics[3]) }}
               </h3>
               <div class="w-14 h-1 bg-orange-400 mx-auto my-5 rounded-full"></div>
               <p class="text-blue-100 font-medium">
-                Youth Jobs Created
+                {{ impactMetrics[3].label }}
               </p>
             </div>
 
             <!-- Back side -->
             <div v-show="flipped[3]" style="backfaceVisibility: hidden; transform: rotateY(180deg)">
               <p class="text-white font-medium text-sm leading-relaxed">
-                Through vocational training and entrepreneurship programs, we've enabled 0 young people to secure
-                meaningful employment and create their own businesses.
+                {{ impactMetrics[3].description }}
               </p>
             </div>
           </div>
@@ -508,6 +504,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import Hero from '@/components/sections/Hero.vue'
 import NewsCard from '@/components/cards/NewsCard.vue'
 import NewsletterForm from '@/components/forms/NewsletterForm.vue'
+import { cmsClient } from '@/lib/cms'
+import { formatImpactMetric, impactMetrics, refreshImpactMetrics } from '@/data/impactMetrics'
 
 const heroSlides = [
   {
@@ -623,6 +621,8 @@ const currentTab = computed(() => tabs.find((tab) => tab.id === activeTab.value)
 const activeTestimonial = ref(0)
 const testimonyTouchStartX = ref(0)
 let testimonyTimer = null
+let impactRefreshTimer = null
+let impactRealtimeChannel = null
 
 const testimonials = [
   {
@@ -687,10 +687,38 @@ const handleTestimonyTouchEnd = (event) => {
 
 onMounted(() => {
   restartTestimonyTimer()
+  refreshImpactMetrics().catch((error) => {
+    console.error('Unable to load public impact figures:', error)
+  })
+  impactRefreshTimer = setInterval(() => {
+    refreshImpactMetrics().catch((error) => {
+      console.error('Unable to refresh public impact figures:', error)
+    })
+  }, 30000)
+  if (cmsClient) {
+    impactRealtimeChannel = cmsClient
+      .channel('public-impact-metrics')
+      .on('postgres_changes', {
+        event: '*',
+        schema: 'public',
+        table: 'website_impact_metrics',
+      }, () => {
+        refreshImpactMetrics().catch((error) => {
+          console.error('Unable to refresh public impact figures:', error)
+        })
+      })
+      .subscribe((status) => {
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          console.error(`Public impact metric realtime subscription failed: ${status}`)
+        }
+      })
+  }
 })
 
 onUnmounted(() => {
   if (testimonyTimer) clearInterval(testimonyTimer)
+  if (impactRefreshTimer) clearInterval(impactRefreshTimer)
+  if (impactRealtimeChannel) cmsClient?.removeChannel(impactRealtimeChannel)
 })
 </script>
 

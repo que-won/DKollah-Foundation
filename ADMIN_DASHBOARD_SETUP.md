@@ -16,6 +16,7 @@ migration workflow):
 3. `supabase/migrations/202612220001_create_site_content.sql`
 4. `supabase/migrations/202612220002_create_website_cms.sql`
 5. `supabase/migrations/202612230001_expand_site_content_collections.sql`
+6. `supabase/migrations/202612230002_create_website_impact_metrics.sql`
 
 The website CMS migration creates and seeds the current main and header
 navigation, route records for existing pages, page sections, media attachments,
@@ -28,6 +29,16 @@ Reports, Volunteer, and Partner entries. After applying it, sign in to Content
 Studio and choose **Import all site content** (or import an empty collection)
 to copy the existing bundled entries into Supabase without overwriting rows
 already stored there.
+
+The impact metrics migration stores the four homepage figures in Supabase,
+creates a value-change history for comparisons, and seeds the current displayed
+values. The `/admin/analytics` dashboard lets administrators update those
+figures and compares database-backed content, donations, form submissions, and
+newsletter subscriber totals. Analytics refresh every 30 seconds; impact
+figures also refresh on the homepage. Deploy the Netlify Functions and set
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for the secured analytics API.
+Use Netlify Dev locally when testing the analytics API; Vite alone does not run
+Netlify Functions.
 
 Create an administrator in Supabase Authentication and set the user's **app
 metadata** (not user metadata) to `{"role":"admin"}`. From the SQL Editor:

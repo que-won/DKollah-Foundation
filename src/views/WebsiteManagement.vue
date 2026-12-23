@@ -39,6 +39,13 @@
           </button>
         </nav>
         <RouterLink
+          class="mb-2 flex items-center justify-between gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+          to="/admin/analytics"
+        >
+          <span>Analytics dashboard</span>
+          <span class="text-blue-100" aria-hidden="true">↗</span>
+        </RouterLink>
+        <RouterLink
           class="mt-2 flex items-center justify-between gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-3 text-sm font-bold text-white transition hover:bg-white/20 lg:mt-auto"
           to="/admin"
         >
