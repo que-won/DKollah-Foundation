@@ -201,7 +201,7 @@
               </article>
               <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Form submissions · 30 days
+                  Form and contact submissions · 30 days
                 </p>
                 <p class="mt-3 text-3xl font-black tracking-tight text-slate-950">
                   {{ formatNumber(analytics.submissions.last30Days) }}
@@ -282,7 +282,7 @@
                 </div>
                 <div class="mt-3 flex flex-wrap gap-4 text-xs font-semibold text-slate-600">
                   <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#1558B0]" /> Completed donations</span>
-                  <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Form submissions</span>
+                  <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Form and contact submissions</span>
                   <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-500" /> Content updates</span>
                 </div>
               </article>
@@ -478,7 +478,7 @@
                 <div class="flex items-start justify-between gap-3">
                   <div>
                     <h3 class="font-extrabold text-slate-950">
-                      Form submissions
+                      Form and contact submissions
                     </h3>
                     <p class="mt-1 text-xs text-slate-500">
                       {{ formatNumber(analytics.submissions.total) }} records across all time
@@ -616,6 +616,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { cmsClient, contentCollections } from '@/lib/cms'
+import { loadAdminAnalytics, updateAdminImpactMetric } from '@/services/adminAnalytics'
 
 const router = useRouter()
 const user = ref(null)
@@ -690,45 +691,12 @@ onBeforeUnmount(() => {
   if (refreshTimer) window.clearInterval(refreshTimer)
 })
 
-async function requestAnalytics(method = 'GET', body) {
-  const { data, error } = await cmsClient.auth.getSession()
-  if (error) throw error
-  const token = data.session?.access_token
-  if (!token) throw new Error('Your administrator session has expired. Sign in again.')
-
-  const response = await fetch('/.netlify/functions/admin-analytics', {
-    method,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...(body ? { 'Content-Type': 'application/json' } : {}),
-    },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  })
-  const contentType = response.headers.get('content-type') || ''
-  if (!contentType.toLowerCase().includes('application/json')) {
-    throw new Error(
-      'The analytics API returned a webpage instead of JSON. Deploy the admin-analytics Netlify Function, or run Netlify Dev locally instead of Vite alone.'
-    )
-  }
-  const result = await response.json()
-  if (!response.ok || !result.success) {
-    const detail = Array.isArray(result.errors) ? result.errors[0] : ''
-    const detailText = typeof detail === 'string' ? detail : detail?.message
-    throw new Error(
-      detailText
-        ? `${result.message || 'Unable to retrieve analytics from the database.'} ${detailText}`
-        : result.message || 'Unable to retrieve analytics from the database.'
-    )
-  }
-  return result.data
-}
-
 async function loadDashboard() {
   if (!user.value || loading.value) return
   loading.value = true
   errorMessage.value = ''
   try {
-    const result = await requestAnalytics()
+    const result = await loadAdminAnalytics()
     analytics.value = result
     if (!metricDrafts.value || !Object.keys(metricDrafts.value).length) syncMetricDrafts(result.impactMetrics)
     if (!result.impactMetrics.some((metric) => metric.metric_key === selectedMetric.value)) {
@@ -759,11 +727,7 @@ async function saveMetric(metric) {
   errorMessage.value = ''
   notice.value = ''
   try {
-    await requestAnalytics('PUT', {
-      metric_key: metric.metric_key,
-      value: draft.value,
-      display_suffix: draft.display_suffix,
-    })
+    await updateAdminImpactMetric(metric.metric_key, draft.value, draft.display_suffix)
     await loadDashboard()
     syncMetricDrafts(analytics.value.impactMetrics)
     notice.value = `${metric.label} was updated. The public homepage will refresh automatically.`

@@ -17,6 +17,7 @@ migration workflow):
 4. `supabase/migrations/202612220002_create_website_cms.sql`
 5. `supabase/migrations/202612230001_expand_site_content_collections.sql`
 6. `supabase/migrations/202612230002_create_website_impact_metrics.sql`
+7. `supabase/migrations/202612230003_admin_analytics_policies.sql`
 
 The website CMS migration creates and seeds the current main and header
 navigation, route records for existing pages, page sections, media attachments,
@@ -34,11 +35,12 @@ The impact metrics migration stores the four homepage figures in Supabase,
 creates a value-change history for comparisons, and seeds the current displayed
 values. The `/admin/analytics` dashboard lets administrators update those
 figures and compares database-backed content, donations, form submissions, and
-newsletter subscriber totals. Analytics refresh every 30 seconds; impact
-figures also refresh on the homepage. Deploy the Netlify Functions and set
-`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for the secured analytics API.
-Use Netlify Dev locally when testing the analytics API; Vite alone does not run
-Netlify Functions.
+newsletter subscriber totals. Apply
+`supabase/migrations/202612230003_admin_analytics_policies.sql` after the impact
+metrics migration to grant read access to these metrics only for administrator
+accounts. Analytics refresh every 30 seconds; impact figures also refresh on
+the homepage. The dashboard uses the signed-in Supabase client and does not
+require additional Netlify environment variables.
 
 Create an administrator in Supabase Authentication and set the user's **app
 metadata** (not user metadata) to `{"role":"admin"}`. From the SQL Editor:

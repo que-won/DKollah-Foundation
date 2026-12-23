@@ -50,6 +50,8 @@ GRANT USAGE, SELECT ON SEQUENCE public.website_impact_metric_history_id_seq TO s
 CREATE OR REPLACE FUNCTION public.record_website_impact_metric_change()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   IF OLD.value IS DISTINCT FROM NEW.value THEN
