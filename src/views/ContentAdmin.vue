@@ -1,73 +1,112 @@
 <template>
-  <main class="min-h-screen bg-slate-100 py-0 text-slate-900">
+  <main class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 py-0 text-slate-900">
     <div class="w-full">
-      <header v-if="!user" class="mb-7 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm sm:px-7">
+      <header v-if="!user" class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-7">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-sky-700">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-700 sm:text-xs">
             DKollah Foundation
           </p>
           <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h1 class="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Content studio</h1>
+            <h1 class="text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Content studio</h1>
             <span class="hidden text-slate-300 sm:inline">/</span>
-            <p class="text-sm text-slate-600 sm:text-base">Manage your public website content</p>
+            <p class="hidden text-sm text-slate-600 sm:block">Manage your public website content</p>
           </div>
         </div>
+        <RouterLink class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#1558B0]" to="/">
+          Visit website
+        </RouterLink>
       </header>
 
       <section
         v-if="!user"
-        class="mx-auto max-w-md rounded-2xl bg-white p-7 shadow-sm"
+        class="mx-auto grid min-h-[calc(100vh-73px)] max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-16 lg:px-10"
       >
-        <h2 class="text-xl font-bold">
-          Administrator sign in
-        </h2>
-        <p class="mt-2 text-sm text-slate-600">
-          Use a Supabase account granted the admin role.
-        </p>
-        <p
-          v-if="!cmsClient"
-          class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"
-          role="alert"
-        >
-          Supabase is not configured. Add VITE_SUPABASE_URL and
-          VITE_SUPABASE_PUBLISHABLE_KEY to .env.local, then restart the dev
-          server.
-        </p>
-        <form
-          class="mt-6 space-y-4"
-          data-no-enhance="true"
-          @submit.prevent="signIn"
-        >
-          <label class="block text-sm font-semibold">
-            Email
-            <input
-              v-model.trim="email"
-              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-              name="email"
-              autocomplete="username"
-              type="email"
-              required
-            >
-          </label>
-          <label class="block text-sm font-semibold">
-            Password
-            <input
-              v-model="password"
-              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-              name="password"
-              autocomplete="current-password"
-              type="password"
-              required
-            >
-          </label>
-          <button
-            class="w-full rounded-lg bg-[#0f4b6c] px-4 py-3 font-bold text-white hover:bg-sky-800"
-            :disabled="busy || !cmsClient"
-            type="submit"
+        <div class="hidden lg:block">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1558B0] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            Secure administrator access
+          </span>
+          <h2 class="mt-6 max-w-xl text-4xl font-black leading-tight tracking-tight text-slate-950 xl:text-5xl">
+            Manage your website with confidence.
+          </h2>
+          <p class="mt-4 max-w-lg text-base leading-7 text-slate-600">
+            Sign in to update programs, projects, stories, and the pages visitors see across the DKollah Foundation website.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-slate-600">
+            <span class="rounded-xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm">Content publishing</span>
+            <span class="rounded-xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm">Website management</span>
+          </div>
+        </div>
+
+        <section class="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+          <div class="mb-6">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-sm font-black text-[#1558B0] ring-1 ring-blue-100">DK</span>
+            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">Administrator portal</p>
+            <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-950">Welcome back</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Sign in with your authorized administrator account.</p>
+          </div>
+          <p
+            v-if="!cmsClient"
+            class="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm leading-5 text-amber-900"
+            role="alert"
           >
-            {{ busy ? 'Signing in…' : 'Sign in' }}
-          </button>
-        </form>
+            Supabase is not configured. Set <code class="font-bold">VITE_SUPABASE_URL</code> and
+            <code class="font-bold">VITE_SUPABASE_PUBLISHABLE_KEY</code> in your deployment environment, then rebuild the site.
+          </p>
+          <p v-if="errorMessage" class="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm leading-5 text-rose-800" role="alert">
+            {{ errorMessage }}
+          </p>
+          <form class="space-y-5" data-no-enhance="true" @submit.prevent="signIn">
+            <label class="block text-sm font-bold text-slate-800">
+              Email address
+              <input
+                v-model.trim="email"
+                class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                name="email"
+                autocomplete="username"
+                type="email"
+                placeholder="admin@example.org"
+                required
+              >
+            </label>
+            <label class="block text-sm font-bold text-slate-800">
+              Password
+              <span class="relative mt-2 block">
+                <input
+                  v-model="password"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-16 text-sm font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                  name="password"
+                  autocomplete="current-password"
+                  :type="passwordVisible ? 'text' : 'password'"
+                  placeholder="Enter your password"
+                  required
+                >
+                <button
+                  class="absolute inset-y-0 right-3 my-auto h-8 rounded-md px-2 text-xs font-bold text-slate-500 transition hover:bg-slate-100 hover:text-[#1558B0]"
+                  type="button"
+                  :aria-label="passwordVisible ? 'Hide password' : 'Show password'"
+                  @click="passwordVisible = !passwordVisible"
+                >
+                  {{ passwordVisible ? 'Hide' : 'Show' }}
+                </button>
+              </span>
+            </label>
+            <button
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1558B0] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#10498f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+              :disabled="busy || !cmsClient"
+              type="submit"
+            >
+              <svg v-if="busy" class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+              </svg>
+              {{ busy ? 'Signing in…' : 'Sign in to dashboard' }}
+            </button>
+          </form>
+          <p class="mt-6 border-t border-slate-100 pt-5 text-center text-xs leading-5 text-slate-500">
+            Access is limited to accounts granted the administrator role.
+          </p>
+        </section>
       </section>
 
       <section
@@ -461,6 +500,7 @@ const defaultsByCollection = { programs, projects, news: newsItems, impact_stori
 const user = ref(null)
 const email = ref('')
 const password = ref('')
+const passwordVisible = ref(false)
 const selectedCollection = ref('programs')
 const records = ref([])
 const collectionRecords = ref({})
