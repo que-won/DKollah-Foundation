@@ -712,7 +712,13 @@ async function requestAnalytics(method = 'GET', body) {
   }
   const result = await response.json()
   if (!response.ok || !result.success) {
-    throw new Error(result.message || 'Unable to retrieve analytics from the database.')
+    const detail = Array.isArray(result.errors) ? result.errors[0] : ''
+    const detailText = typeof detail === 'string' ? detail : detail?.message
+    throw new Error(
+      detailText
+        ? `${result.message || 'Unable to retrieve analytics from the database.'} ${detailText}`
+        : result.message || 'Unable to retrieve analytics from the database.'
+    )
   }
   return result.data
 }

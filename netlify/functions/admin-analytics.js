@@ -14,6 +14,7 @@ export const handler = async (event) => {
     return error('Method not allowed', [], 405);
   }
 
+  let authenticatedAdmin = false;
   try {
     const token = (event.headers?.authorization || event.headers?.Authorization || '')
       .match(/^Bearer\s+([^\s]+)$/i)?.[1];
@@ -23,11 +24,16 @@ export const handler = async (event) => {
     if (authError || authData.user?.app_metadata?.role !== 'admin') {
       return unauthorized('Administrator authentication is required.');
     }
+    authenticatedAdmin = true;
 
     if (event.httpMethod === 'PUT') return updateImpactMetric(event);
     return await loadAnalytics();
   } catch (requestError) {
     console.error('[ADMIN_ANALYTICS_ERROR]', requestError);
+    if (authenticatedAdmin || requestError.message === 'Missing Supabase environment variables') {
+      const code = requestError.code ? `${requestError.code}: ` : '';
+      return error('Unable to load website analytics.', [`${code}${requestError.message}`], 500);
+    }
     return serverError('Unable to load website analytics.');
   }
 };
