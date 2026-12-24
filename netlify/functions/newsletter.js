@@ -86,7 +86,13 @@ export const handler = async (event) => {
     const errorCode = typeof error.code === 'string'
       ? error.code
       : (typeof error.name === 'string' ? error.name : 'UNKNOWN');
-    const diagnostic = `Stage: ${failureStage}; code: ${errorCode}`;
+    const errorMessage = typeof error.message === 'string' ? error.message : '';
+    const safeReason = errorMessage
+      .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email]')
+      .replace(/https?:\/\/\S+/gi, '[url]')
+      .replace(/\b(?:eyJ[a-zA-Z0-9_-]{20,}|sb_secret_[a-zA-Z0-9_-]+)\b/g, '[redacted]')
+      .slice(0, 180);
+    const diagnostic = `Stage: ${failureStage}; code: ${errorCode}; reason: ${safeReason || 'no error message'}`;
     if (/SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_SERVICE_KEY|VITE_SUPABASE_PUBLISHABLE_KEY/.test(error.message || '')) {
       return serverError(`Newsletter database configuration is missing. Check the Netlify Function environment variables. (${diagnostic})`, error);
     }
