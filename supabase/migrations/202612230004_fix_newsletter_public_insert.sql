@@ -1,6 +1,7 @@
 -- Allow the public newsletter form to insert subscribers.
 
 ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Allow insert newsletter subscribers" ON public.newsletter_subscribers;
 CREATE POLICY "Allow insert newsletter subscribers"

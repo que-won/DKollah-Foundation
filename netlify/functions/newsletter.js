@@ -6,7 +6,7 @@
 
 import { handleCors } from './middleware/cors.js';
 import { checkRateLimit, getClientIp, rateLimitResponse } from './middleware/rateLimiter.js';
-import { validateNewsletter, sanitizeInput, buildSubmissionMetadata } from './utils/validation.js';
+import { validateNewsletter, sanitizeInput } from './utils/validation.js';
 import { saveNewsletterSubscriber } from './utils/supabase.js';
 import { sendNewsletterWelcomeEmail } from './utils/email.js';
 import { success, validationError, serverError } from './utils/response.js';
@@ -27,6 +27,7 @@ export const handler = async (event) => {
     };
   }
 
+  let failureStage = 'request processing';
   try {
     // Rate limiting
     const clientIp = getClientIp(event);
@@ -50,21 +51,18 @@ export const handler = async (event) => {
       return validationError(validation.errors);
     }
 
-    const metadata = buildSubmissionMetadata(event);
     const email = sanitizeInput(body.email);
 
+    failureStage = 'database insert';
     const subscriber = await saveNewsletterSubscriber(email);
 
+    failureStage = 'welcome email';
     let welcomeEmailSent = false;
     try {
       await sendNewsletterWelcomeEmail(email);
       welcomeEmailSent = true;
     } catch (emailError) {
       console.error('[NEWSLETTER_WELCOME_EMAIL_ERROR]', emailError);
-    }
-
-    if (process.env.BREVO_API_KEY) {
-      console.info('[NEWSLETTER_SUBMISSION]', { email, sourcePage: metadata.sourcePage, ipAddress: metadata.ipAddress });
     }
 
     return success(
@@ -85,18 +83,22 @@ export const handler = async (event) => {
     }
 
     console.error('[NEWSLETTER_HANDLER_ERROR]', error);
+    const errorCode = typeof error.code === 'string'
+      ? error.code
+      : (typeof error.name === 'string' ? error.name : 'UNKNOWN');
+    const diagnostic = `Stage: ${failureStage}; code: ${errorCode}`;
     if (/SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_SERVICE_KEY|VITE_SUPABASE_PUBLISHABLE_KEY/.test(error.message || '')) {
-      return serverError('Newsletter database configuration is missing. Check the Netlify Function environment variables.', error);
+      return serverError(`Newsletter database configuration is missing. Check the Netlify Function environment variables. (${diagnostic})`, error);
     }
     if (error.code === 'PGRST205' || error.code === '42P01') {
-      return serverError('Newsletter storage is missing. Apply the Supabase schema migration that creates newsletter_subscribers.', error);
+      return serverError(`Newsletter storage is missing. Apply the Supabase schema migration that creates newsletter_subscribers. (${diagnostic})`, error);
     }
     if (error.code === '42501') {
-      return serverError('Newsletter database insert permission is missing. Apply the newsletter public-insert migration.', error);
+      return serverError(`Newsletter database insert permission is missing. Apply the newsletter public-insert migration. (${diagnostic})`, error);
     }
     if (error.code === '23514') {
-      return serverError('Newsletter database rejected the subscription data. Check the newsletter_subscribers constraints.', error);
+      return serverError(`Newsletter database rejected the subscription data. Check the newsletter_subscribers constraints. (${diagnostic})`, error);
     }
-    return serverError('Failed to process newsletter subscription. Please try again later.', error);
+    return serverError(`Newsletter subscription failed. Please share this diagnostic with support: ${diagnostic}.`, error);
   }
 };
