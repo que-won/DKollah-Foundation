@@ -53,8 +53,11 @@ export const handler = async (event) => {
 
     const email = sanitizeInput(body.email);
 
-    failureStage = 'database insert';
-    const subscriber = await saveNewsletterSubscriber(email);
+    let subscriber = {};
+    if (!body.emailOnly) {
+      failureStage = 'database insert';
+      subscriber = await saveNewsletterSubscriber(email);
+    }
 
     failureStage = 'welcome email';
     let welcomeEmailSent = false;

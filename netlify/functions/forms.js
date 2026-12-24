@@ -1,7 +1,7 @@
 import { handleCors } from './middleware/cors.js';
 import { checkRateLimit, getClientIp, rateLimitResponse } from './middleware/rateLimiter.js';
 import { sanitizeInput, buildSubmissionMetadata } from './utils/validation.js';
-import { saveContactMessage, saveDonation, saveNewsletterSubscriber } from './utils/supabase.js';
+import { saveFormSubmission, saveDonation, saveNewsletterSubscriber } from './utils/supabase.js';
 import {
   sendContactConfirmationEmail,
   sendContactNotificationEmail,
@@ -24,10 +24,11 @@ const getSubmissionType = (body = {}) => {
 const buildContactLikePayload = (type, body, metadata) => {
   const subject = sanitizeInput(body.subject || `${type} request`);
   const message = sanitizeInput(
-    body.message || body.notes || `${body.area || body.organization || ''} ${body.availability || ''}`.trim()
+    body.message || body.notes || `${body.area || body.organization || ''} ${body.availability || ''}`.trim(),
   );
 
   return {
+    type,
     name: sanitizeInput(body.name || body.fullName || ''),
     email: sanitizeInput(body.email || ''),
     phone: sanitizeInput(body.phone || body.mobile || ''),
@@ -38,6 +39,11 @@ const buildContactLikePayload = (type, body, metadata) => {
     user_agent: metadata.userAgent,
     ip_address: metadata.ipAddress,
     submitted_at: new Date().toISOString(),
+    metadata: {
+      area: sanitizeInput(body.area || ''),
+      availability: sanitizeInput(body.availability || ''),
+      organization: sanitizeInput(body.organization || ''),
+    },
   };
 };
 
@@ -75,9 +81,24 @@ export const handler = async (event) => {
         return validationError(['Please provide a valid email address']);
       }
 
-      const subscriber = await saveNewsletterSubscriber(email);
-      await sendNewsletterWelcomeEmail(email);
-      return success({ id: subscriber.id }, 'Successfully subscribed to our newsletter.', 201);
+      if (!body.emailOnly) {
+        await saveNewsletterSubscriber(email);
+      }
+
+      let welcomeEmailSent = false;
+      try {
+        await sendNewsletterWelcomeEmail(email);
+        welcomeEmailSent = true;
+      } catch (emailError) {
+        console.error('[NEWSLETTER_WELCOME_EMAIL_ERROR]', emailError);
+      }
+      return success(
+        { welcomeEmailSent },
+        welcomeEmailSent
+          ? 'Successfully subscribed to our newsletter.'
+          : 'Your subscription was saved, but we could not send the welcome email.',
+        201,
+      );
     }
 
     if (type === 'donation') {
@@ -109,18 +130,36 @@ export const handler = async (event) => {
       return validationError(['Please provide your name, email, and a message']);
     }
 
-    const saved = await saveContactMessage(submission);
-
-    if (type === 'volunteer') {
-      await sendVolunteerApplicationEmail(submission);
-    } else if (type === 'partnership') {
-      await sendPartnershipRequestEmail(submission);
-    } else {
-      await sendContactConfirmationEmail(submission.email, submission.name);
-      await sendContactNotificationEmail({ ...submission, submittedAt: submission.submitted_at, sourcePage: submission.source_page });
+    if (!submission.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      return validationError(['Please provide a valid email address']);
     }
 
-    return success({ id: saved.id }, 'Your submission was received successfully.', 201);
+    if (!body.emailOnly) {
+      await saveFormSubmission(submission);
+    }
+
+    let emailNotificationSent = true;
+    try {
+      if (type === 'volunteer') {
+        await sendVolunteerApplicationEmail(submission);
+      } else if (type === 'partnership') {
+        await sendPartnershipRequestEmail(submission);
+      } else {
+        await sendContactConfirmationEmail(submission.email, submission.name);
+        await sendContactNotificationEmail({ ...submission, submittedAt: submission.submitted_at, sourcePage: submission.source_page });
+      }
+    } catch (emailError) {
+      emailNotificationSent = false;
+      console.error('[FORM_SUBMISSION_EMAIL_ERROR]', emailError);
+    }
+
+    return success(
+      { emailNotificationSent },
+      emailNotificationSent
+        ? 'Your submission was received successfully.'
+        : 'Your submission was saved, but we could not send the notification email.',
+      201,
+    );
   } catch (error) {
     console.error('[FORMS_HANDLER_ERROR]', error);
     return serverError('We could not process your submission right now. Please try again later.', error);

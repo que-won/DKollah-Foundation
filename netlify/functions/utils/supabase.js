@@ -99,6 +99,32 @@ const saveNewsletterSubscriber = async (email) => {
   return { email };
 };
 
+const saveFormSubmission = async (submission) => {
+  const client = getNewsletterSupabaseClient();
+  const { error } = await client
+    .from('form_submissions')
+    .insert([{
+      type: submission.type,
+      full_name: submission.name,
+      email: submission.email,
+      phone: submission.phone || null,
+      subject: submission.subject || null,
+      message: submission.message || null,
+      source_page: submission.source_page || null,
+      ip_address: submission.ip_address || null,
+      user_agent: submission.user_agent || null,
+      metadata: submission.metadata || {},
+    }]);
+
+  if (error) {
+    const saveError = new Error(`Failed to save form submission: ${error.message}`);
+    saveError.code = error.code;
+    throw saveError;
+  }
+
+  return { success: true };
+};
+
 /**
  * Save comment
  * @param {Object} comment - Comment data
@@ -208,6 +234,7 @@ export {
   getSupabaseClient,
   saveContactMessage,
   saveNewsletterSubscriber,
+  saveFormSubmission,
   saveComment,
   getApprovedComments,
   saveDonation,

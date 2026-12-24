@@ -15,6 +15,7 @@
  */
 
 import axios from 'axios'
+import { cmsClient } from '@/lib/cms'
 
 // Configure base URL for API calls
 const defaultApiBase = import.meta.env.DEV
@@ -30,6 +31,45 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+const saveFormSubmission = async (type, data) => {
+  if (!cmsClient) {
+    throw new Error('Supabase is not configured for website submissions.')
+  }
+
+  const metadata = {}
+  for (const key of ['area', 'availability', 'organization']) {
+    if (typeof data[key] === 'string' && data[key].trim()) {
+      metadata[key] = data[key].trim().slice(0, 500)
+    }
+  }
+
+  const { error } = await cmsClient
+    .from('form_submissions')
+    .insert([{
+      type,
+      full_name: String(data.name || data.fullName || '').trim().slice(0, 160),
+      email: String(data.email || '').trim().toLowerCase().slice(0, 254),
+      phone: String(data.phone || '').trim().slice(0, 80) || null,
+      subject: String(data.subject || '').trim().slice(0, 180) || null,
+      message: String(data.message || '').trim().slice(0, 5000) || null,
+      source_page: String(data.source || '').trim().slice(0, 500) || null,
+      user_agent: String(data.userAgent || (typeof navigator !== 'undefined' ? navigator.userAgent : '')).slice(0, 500) || null,
+      metadata,
+    }])
+
+  if (error) throw error
+}
+
+const notifySubmission = async (endpoint, data) => {
+  try {
+    const response = await apiClient.post(endpoint, { ...data, emailOnly: true })
+    return response.data?.data?.emailNotificationSent !== false
+      && response.data?.data?.welcomeEmailSent !== false
+  } catch {
+    return false
+  }
+}
 
 /**
  * Contact Form Service
@@ -47,12 +87,14 @@ export const contactService = {
    */
   send: async (data) => {
     try {
-      const response = await apiClient.post('/contact', data)
+      await saveFormSubmission('contact', data)
+      const emailNotificationSent = await notifySubmission('/contact', data)
       return {
-        success: response.data.success,
-        message: response.data.message,
-        data: response.data.data,
-        status: response.status,
+        success: true,
+        message: emailNotificationSent
+          ? 'Thank you for your message. We will be in touch shortly.'
+          : 'Your message was saved. We could not send the notification email.',
+        status: 201,
       }
     } catch (error) {
       return handleError(error)
@@ -63,6 +105,18 @@ export const contactService = {
 export const formsService = {
   submit: async (data) => {
     try {
+      if (['contact', 'volunteer', 'partnership'].includes(data.type)) {
+        await saveFormSubmission(data.type, data)
+        const emailNotificationSent = await notifySubmission('/forms', data)
+        return {
+          success: true,
+          message: emailNotificationSent
+            ? 'Your submission was received successfully.'
+            : 'Your submission was saved. We could not send the notification email.',
+          status: 201,
+        }
+      }
+
       const response = await apiClient.post('/forms', data)
       return {
         success: response.data.success,
@@ -87,12 +141,31 @@ export const newsletterService = {
    */
   subscribe: async (email) => {
     try {
-      const response = await apiClient.post('/newsletter', { email })
+      if (!cmsClient) {
+        throw new Error('Supabase is not configured for newsletter subscriptions.')
+      }
+
+      const normalizedEmail = email.trim().toLowerCase()
+      const { error } = await cmsClient
+        .from('newsletter_subscribers')
+        .insert([{ email: normalizedEmail }])
+
+      if (error?.code === '23505') {
+        return {
+          success: true,
+          message: 'Email already subscribed to newsletter.',
+          status: 200,
+        }
+      }
+      if (error) throw error
+
+      const emailNotificationSent = await notifySubmission('/newsletter', { email: normalizedEmail })
       return {
-        success: response.data.success,
-        message: response.data.message,
-        data: response.data.data,
-        status: response.status,
+        success: true,
+        message: emailNotificationSent
+          ? 'Successfully subscribed to our newsletter!'
+          : 'You are subscribed, but we could not send the welcome email.',
+        status: 201,
       }
     } catch (error) {
       return handleError(error)

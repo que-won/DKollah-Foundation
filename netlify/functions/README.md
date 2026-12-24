@@ -14,12 +14,14 @@ This folder contains serverless handlers for the DKollah Foundation site.
 - CONTACT_EMAIL
 - ADMIN_EMAIL
 
-The newsletter function can also use `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_PUBLISHABLE_KEY` when the server-side Supabase variables are
-not configured. The newsletter table must allow public inserts through RLS.
-Never use a `VITE_` variable for a service-role key.
+Website form records are inserted through the browser's Supabase publishable
+client under Row Level Security. The latest form and newsletter INSERT policies
+must be applied for public submissions to save. Netlify Functions send optional
+Brevo notifications after the database write; an email delivery failure does
+not undo the saved submission. Never use a `VITE_` variable for a service-role
+key.
 
 ## Security notes
 - Never expose secrets in the browser.
-- All form submissions are validated and sanitised server-side.
-- CORS and rate limiting are handled in the middleware layer.
+- Public form rows are limited by Supabase INSERT policies; administrators alone can read them.
+- Netlify notification endpoints validate requests and apply CORS and rate limiting.

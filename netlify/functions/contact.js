@@ -7,7 +7,7 @@
 import { handleCors } from './middleware/cors.js';
 import { checkRateLimit, getClientIp, rateLimitResponse } from './middleware/rateLimiter.js';
 import { validateContactForm, sanitizeInput, buildSubmissionMetadata } from './utils/validation.js';
-import { saveContactMessage } from './utils/supabase.js';
+import { saveFormSubmission } from './utils/supabase.js';
 import { sendContactConfirmationEmail, sendContactNotificationEmail } from './utils/email.js';
 import { success, validationError, serverError } from './utils/response.js';
 
@@ -53,6 +53,7 @@ export const handler = async (event) => {
     const metadata = buildSubmissionMetadata(event);
 
     const messageData = {
+      type: 'contact',
       name: sanitizeInput(body.name),
       email: sanitizeInput(body.email),
       phone: sanitizeInput(body.phone),
@@ -63,21 +64,32 @@ export const handler = async (event) => {
       user_agent: metadata.userAgent,
       ip_address: metadata.ipAddress,
       submitted_at: new Date().toISOString(),
+      metadata: {},
     };
 
-    const savedMessage = await saveContactMessage(messageData);
+    if (!body.emailOnly) {
+      await saveFormSubmission(messageData);
+    }
 
-    await sendContactConfirmationEmail(messageData.email, messageData.name);
-    await sendContactNotificationEmail({
-      ...messageData,
-      submittedAt: messageData.submitted_at,
-      sourcePage: messageData.source_page,
-    });
+    let emailNotificationSent = true;
+    try {
+      await sendContactConfirmationEmail(messageData.email, messageData.name);
+      await sendContactNotificationEmail({
+        ...messageData,
+        submittedAt: messageData.submitted_at,
+        sourcePage: messageData.source_page,
+      });
+    } catch (emailError) {
+      emailNotificationSent = false;
+      console.error('[CONTACT_EMAIL_ERROR]', emailError);
+    }
 
     return success(
-      { id: savedMessage.id },
-      'Thank you for your message. We will be in touch shortly.',
-      201
+      { emailNotificationSent },
+      emailNotificationSent
+        ? 'Thank you for your message. We will be in touch shortly.'
+        : 'Your message was received, but we could not send the notification email.',
+      201,
     );
   } catch (error) {
     console.error('[CONTACT_HANDLER_ERROR]', error);

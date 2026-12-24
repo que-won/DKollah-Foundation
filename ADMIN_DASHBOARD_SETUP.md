@@ -18,6 +18,8 @@ migration workflow):
 5. `supabase/migrations/202612230001_expand_site_content_collections.sql`
 6. `supabase/migrations/202612230002_create_website_impact_metrics.sql`
 7. `supabase/migrations/202612230003_admin_analytics_policies.sql`
+8. `supabase/migrations/202612230004_fix_newsletter_public_insert.sql`
+9. `supabase/migrations/202612240001_allow_public_form_submissions.sql`
 
 The website CMS migration creates and seeds the current main and header
 navigation, route records for existing pages, page sections, media attachments,
@@ -41,6 +43,12 @@ metrics migration to grant read access to these metrics only for administrator
 accounts. Analytics refresh every 30 seconds; impact figures also refresh on
 the homepage. The dashboard uses the signed-in Supabase client and does not
 require additional Netlify environment variables.
+
+Website contact, volunteer, and partnership forms are stored in
+`public.form_submissions`; newsletter signups are stored in
+`public.newsletter_subscribers`. The two latest migrations grant public INSERT
+access for these forms while keeping SELECT access restricted to administrators.
+Brevo confirmation/welcome email delivery is separate from saving the records.
 
 Create an administrator in Supabase Authentication and set the user's **app
 metadata** (not user metadata) to `{"role":"admin"}`. From the SQL Editor:
