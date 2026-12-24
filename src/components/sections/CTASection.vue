@@ -1,4 +1,11 @@
 <script setup>
+import { computed, onMounted } from 'vue'
+import {
+  getSiteBannerDefaultImage,
+  getSiteBannerImage,
+  loadSiteBannerOverrides,
+} from '@/services/siteBanners'
+
 const props = defineProps({
   title: {
     type: String,
@@ -20,6 +27,23 @@ const props = defineProps({
     type: String,
     default: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=2400&q=85',
   },
+  bannerKey: {
+    type: String,
+    default: '',
+  },
+})
+
+const resolvedBackgroundImage = computed(() =>
+  getSiteBannerImage(
+    props.bannerKey,
+    getSiteBannerDefaultImage(props.bannerKey) || props.backgroundImage
+  )
+)
+
+onMounted(() => {
+  loadSiteBannerOverrides().catch((error) => {
+    console.error('Unable to load public banner images:', error)
+  })
 })
 </script>
 
@@ -27,7 +51,7 @@ const props = defineProps({
   <section
     class="difference-cta"
     aria-labelledby="difference-cta-title"
-    :style="{ '--cta-background-image': `url(${props.backgroundImage})` }"
+    :style="{ '--cta-background-image': `url(${resolvedBackgroundImage})` }"
   >
     <div class="difference-cta__overlay"></div>
     <div class="difference-cta__angle" aria-hidden="true"></div>

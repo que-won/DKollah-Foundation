@@ -3,7 +3,7 @@
     <Hero
       title="Hope Today, Development Tomorrow"
       subtitle="Explore our community empowerment through education, health, youth development and other opportunities"
-      backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/adorable-african-black-kids.jpg_avmj9i"
+      bannerKey="donate-hero"
       primaryCTA="Read More"
       :showDonationBox="true"
       :onDonateNow="handleHeroDonateNow"

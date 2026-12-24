@@ -514,6 +514,11 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from '@/components/ui/Button.vue'
+import {
+  getSiteBannerDefaultImage,
+  getSiteBannerImage,
+  loadSiteBannerOverrides,
+} from '@/services/siteBanners'
 
 const router = useRouter()
 
@@ -529,6 +534,10 @@ const props = defineProps({
   backgroundImage: {
     type: String,
     default: 'https://res.cloudinary.com/enlxs7ct/image/upload/ar_1:1,b_gen_fill,c_pad/e_enhance/r_20/f_auto/q_auto/main-sample.png',
+  },
+  bannerKey: {
+    type: String,
+    default: '',
   },
   primaryCTA: {
     type: String,
@@ -570,15 +579,20 @@ const props = defineProps({
 
 const currentSlideIndex = ref(0)
 const currentSlide = computed(() => {
-  if (props.slides && props.slides.length > 0) {
-    return props.slides[currentSlideIndex.value]
-  }
+  const slide = props.slides && props.slides.length > 0
+    ? props.slides[currentSlideIndex.value]
+    : {
+        title: props.title,
+        subtitle: props.subtitle,
+        backgroundImage: props.backgroundImage,
+        ctaLabel: props.primaryCTA,
+        to: null,
+      }
+  const bannerKey = slide.bannerKey || props.bannerKey
+  const fallbackImage = getSiteBannerDefaultImage(bannerKey) || slide.backgroundImage
   return {
-    title: props.title,
-    subtitle: props.subtitle,
-    backgroundImage: props.backgroundImage,
-    ctaLabel: props.primaryCTA,
-    to: null,
+    ...slide,
+    backgroundImage: getSiteBannerImage(bannerKey, fallbackImage),
   }
 })
 
@@ -651,6 +665,9 @@ const handleBannerCTA = () => {
 
 onMounted(() => {
   restartSlideRotation()
+  loadSiteBannerOverrides().catch((error) => {
+    console.error('Unable to load public banner images:', error)
+  })
 })
 
 watch(

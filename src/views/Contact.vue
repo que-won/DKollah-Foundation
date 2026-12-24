@@ -101,6 +101,7 @@
   <CTASection
     title="Have More Questions?"
     subtitle="Our team is here to help. Don't hesitate to reach out!"
+    bannerKey="contact-cta"
   />
 </template>
 

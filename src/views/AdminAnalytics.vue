@@ -825,10 +825,8 @@
         @click.self="closeEmailComposer"
         @keydown.esc.stop.prevent="closeEmailComposer"
       >
-        <form
-          data-no-enhance="true"
+        <section
           class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
-          @submit.prevent="openDraftInMailApp"
         >
           <div class="mb-5 flex items-start justify-between gap-4">
             <div>
@@ -839,7 +837,7 @@
                 Compose email
               </h2>
               <p class="mt-1 text-sm text-slate-500">
-                Review your message in your mail app before sending.
+                Open a draft in Gmail or your default mail app, then review and send it.
               </p>
             </div>
             <button
@@ -877,7 +875,6 @@
               class="mt-1 min-h-48 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case leading-6 text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               maxlength="10000"
               placeholder="Write your message..."
-              required
             />
           </label>
 
@@ -889,15 +886,24 @@
             >
               Cancel
             </button>
-            <button
-              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
-              type="submit"
-              :disabled="!emailDraft.recipients.length || !emailDraft.body.trim()"
+            <a
+              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              :class="emailDraft.body.trim() ? '' : 'pointer-events-none opacity-50'"
+              :href="emailDraft.body.trim() ? emailDraftUrls.gmail : undefined"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Open in email app
-            </button>
+              Open Gmail
+            </a>
+            <a
+              class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              :class="emailDraft.body.trim() ? '' : 'pointer-events-none opacity-50'"
+              :href="emailDraft.body.trim() ? emailDraftUrls.defaultMailApp : undefined"
+            >
+              Default mail app
+            </a>
           </div>
-        </form>
+        </section>
       </div>
     </Teleport>
   </main>
@@ -983,6 +989,30 @@ const selectedRecipients = computed(() => {
     seenEmails.add(normalizedEmail)
     return true
   })
+})
+const emailDraftUrls = computed(() => {
+  if (!emailDraft.value) return { gmail: '', defaultMailApp: '' }
+
+  const draft = emailDraft.value
+  const recipientQuery = draft.mode === 'bulk'
+    ? `bcc=${encodeURIComponent(draft.recipients.join(','))}`
+    : `to=${encodeURIComponent(draft.recipients[0])}`
+  const subjectQuery = `su=${encodeURIComponent(draft.subject)}`
+  const bodyQuery = `body=${encodeURIComponent(draft.body)}`
+  const gmailQuery = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    [draft.mode === 'bulk' ? 'bcc' : 'to']: draft.mode === 'bulk'
+      ? draft.recipients.join(',')
+      : draft.recipients[0],
+    su: draft.subject,
+    body: draft.body,
+  })
+
+  return {
+    gmail: `https://mail.google.com/mail/?${gmailQuery.toString()}`,
+    defaultMailApp: `mailto:${draft.mode === 'single' ? encodeURIComponent(draft.recipients[0]) : ''}?${recipientQuery.startsWith('bcc=') ? `${recipientQuery}&` : ''}${subjectQuery}&${bodyQuery}`,
+  }
 })
 
 onMounted(async () => {
@@ -1162,20 +1192,6 @@ async function openBulkEmailComposer(event) {
 function closeEmailComposer() {
   emailDraft.value = null
   nextTick(() => emailComposerOpener.value?.focus())
-}
-
-function openDraftInMailApp() {
-  if (!emailDraft.value?.recipients.length || !emailDraft.value.body.trim()) return
-
-  const draft = emailDraft.value
-  const query = [
-    draft.mode === 'bulk' ? `bcc=${encodeURIComponent(draft.recipients.join(','))}` : '',
-    `subject=${encodeURIComponent(draft.subject)}`,
-    `body=${encodeURIComponent(draft.body)}`,
-  ].filter(Boolean).join('&')
-  const to = draft.mode === 'single' ? encodeURIComponent(draft.recipients[0]) : ''
-  window.location.href = `mailto:${to}?${query}`
-  emailDraft.value = null
 }
 
 function formatDate(value) {

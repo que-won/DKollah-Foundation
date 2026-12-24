@@ -493,7 +493,7 @@
     <CTASection title="Make a Difference Today"
       subtitle="Your support helps us continue our mission to build hope and development in communities that need it most."
       primaryCTA="Donate Now" secondaryCTA="Learn More"
-      backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg" />
+      bannerKey="home-cta" />
       </div>
 </template>
 
@@ -511,49 +511,42 @@ const heroSlides = [
   {
     title: 'Hope Today, Development Tomorrow',
     subtitle: 'Explore our community empowerment through education, health, youth development and other opportunities',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/banner6_ddla2l.jpg',
     ctaLabel: 'Learn More',
     to: '/about',
   },
   {
     title: 'The Faces Behind the Impact',
     subtitle: 'Meet the passionate people turning hope into action every day',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Team_nltoi7.jpg',
     ctaLabel: 'View Team',
     to: '/team',
   },
   {
     title: 'Education & Capacity Building',
     subtitle: 'Opening doors through scholarships, literacy, and vocational training.',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg',
     ctaLabel: 'View Programs',
     to: '/programs',
   },
   {
     title: 'Community Development',
     subtitle: 'Building sustainable futures through housing, sanitation, and empowerment projects.',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_37_eyxfot.jpg',
     ctaLabel: 'See Projects',
     to: '/projects',
   },
   {
     title: 'Impact Stories',
     subtitle: 'Read real stories of change brought by our programs',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_25_kutxb5.jpg',
     ctaLabel: 'Read Stories',
     to: '/impact-stories',
   },
   {
     title: 'Don\'t Miss What\'s Happening',
     subtitle: 'Stay connected with our latest events, achievements, and announcements.',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_8_c116ey.jpg',
     ctaLabel: 'Read News',
     to: '/news',
   },
   {
     title: 'Knowledge That Creates Change',
     subtitle: 'Browse our latest reports and research insights',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/community-development_18_mbnyox.jpg',
     ctaLabel: 'View Reports',
     to: '/reports',
   },
@@ -561,25 +554,25 @@ const heroSlides = [
   {
     title: 'Donate Today',
     subtitle: 'Support our mission and help vulnerable children and families',
-    backgroundImage: 'https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/banner5_pk3nxc.jpg',
     ctaLabel: 'Donate Now',
     to: '/donate',
   },
   {
     title: 'Volunteer With Us',
     subtitle: 'Join a growing network of volunteers making a meaningful difference',
-    backgroundImage: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80',
     ctaLabel: 'Volunteer Now',
     to: '/volunteer',
   },
   {
     title: 'Partner With Us',
     subtitle: 'Work together to scale our impact across communities',
-    backgroundImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
     ctaLabel: 'Partner With Us',
     to: '/partner',
   },
-]
+].map((slide, index) => ({
+  ...slide,
+  bannerKey: `home-hero-slide-${index + 1}`,
+}))
 
 const flipped = ref([false, false, false, false])
 const tabs = [

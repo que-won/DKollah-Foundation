@@ -196,6 +196,7 @@
     <CTASection
       title="Become Part of Our Programs"
       subtitle="Whether as a volunteer, donor, or partner, your involvement can make a real difference."
+      bannerKey="programs-cta"
     />
 </template>
 

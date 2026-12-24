@@ -20,12 +20,20 @@ migration workflow):
 7. `supabase/migrations/202612230003_admin_analytics_policies.sql`
 8. `supabase/migrations/202612230004_fix_newsletter_public_insert.sql`
 9. `supabase/migrations/202612240001_allow_public_form_submissions.sql`
+10. `supabase/migrations/202612240002_create_website_banners.sql`
 
 The website CMS migration creates and seeds the current main and header
 navigation, route records for existing pages, page sections, media attachments,
 publication policies, and audit history. Existing specialized page components
 are preserved by default. It also enables Supabase Realtime for navigation and
 page updates when the `supabase_realtime` publication is available.
+
+The website banners migration enables public reads and administrator-only
+updates for labeled banner image overrides. The **Banner Management** module
+identifies each placement by page and section, including the home hero carousel
+and page call-to-action banners. CMS-created page hero images remain editable
+from their named page in **Pages Management**. The site keeps its current
+bundled images until an administrator saves a replacement.
 
 The collection expansion migration enables database-backed Gallery, Our Team,
 Reports, Volunteer, and Partner entries. After applying it, sign in to Content

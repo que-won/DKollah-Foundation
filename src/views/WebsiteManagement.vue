@@ -79,6 +79,7 @@
         <main class="min-w-0 p-4 sm:p-6 lg:p-8">
           <NavigationManager v-if="activeModule === 'navigation'" />
           <PagesManager v-else-if="activeModule === 'pages'" :admin-user-id="user.id" />
+          <BannerManager v-else-if="activeModule === 'banners'" />
           <MediaLibrary v-else-if="activeModule === 'media'" />
           <WebsitePreview v-else />
         </main>
@@ -93,6 +94,7 @@ import { onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import NavigationManager from '@/components/admin/NavigationManager.vue'
 import PagesManager from '@/components/admin/PagesManager.vue'
+import BannerManager from '@/components/admin/BannerManager.vue'
 import MediaLibrary from '@/components/admin/MediaLibrary.vue'
 import WebsitePreview from '@/components/admin/WebsitePreview.vue'
 import { cmsClient } from '@/lib/cms'
@@ -104,11 +106,15 @@ const activeModule = ref('navigation')
 const modules = [
   { key: 'navigation', label: 'Navigation Management' },
   { key: 'pages', label: 'Pages Management' },
+  { key: 'banners', label: 'Banner Management' },
   { key: 'media', label: 'Media Library' },
   { key: 'preview', label: 'Website Preview' },
 ]
 
 onMounted(async () => {
+  if (router.currentRoute.value.query.module === 'banners') {
+    activeModule.value = 'banners'
+  }
   if (!cmsClient) {
     authChecked.value = true
     return
