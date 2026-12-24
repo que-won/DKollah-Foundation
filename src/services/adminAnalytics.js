@@ -23,7 +23,18 @@ async function loadRows(table, columns, orderColumn, stableColumn) {
 export async function loadAdminAnalytics() {
   if (!cmsClient) throw new Error('Supabase is not configured.')
 
-  const [impactMetrics, metricHistoryResult, contentRows, donations, submissions, contacts, subscribers] =
+  const [
+    impactMetrics,
+    metricHistoryResult,
+    contentRows,
+    donations,
+    submissions,
+    contacts,
+    subscribers,
+    recentFormRows,
+    recentContactRows,
+    recentSubscriberRows,
+  ] =
     await Promise.all([
       cmsClient
         .from('website_impact_metrics')
@@ -37,11 +48,32 @@ export async function loadAdminAnalytics() {
       loadRows('site_content', 'collection, slug, title, is_published, updated_at', 'updated_at', 'slug'),
       loadRows('donations', 'id, amount, currency, payment_status, created_at', 'created_at', 'id'),
       loadRows('form_submissions', 'id, type, created_at', 'created_at', 'id'),
-      loadRows('contact_messages', 'id, created_at', 'created_at', 'id'),
+      loadRows('contact_messages', 'id, subject, created_at', 'created_at', 'id'),
       loadRows('newsletter_subscribers', 'id, status, subscribed_at', 'subscribed_at', 'id'),
+      cmsClient
+        .from('form_submissions')
+        .select('id, type, full_name, email, phone, subject, message, metadata, created_at')
+        .order('created_at', { ascending: false })
+        .limit(50),
+      cmsClient
+        .from('contact_messages')
+        .select('id, name, email, phone, subject, message, status, created_at')
+        .order('created_at', { ascending: false })
+        .limit(50),
+      cmsClient
+        .from('newsletter_subscribers')
+        .select('id, email, status, subscribed_at')
+        .order('subscribed_at', { ascending: false })
+        .limit(50),
     ])
 
-  for (const result of [impactMetrics, metricHistoryResult]) {
+  for (const result of [
+    impactMetrics,
+    metricHistoryResult,
+    recentFormRows,
+    recentContactRows,
+    recentSubscriberRows,
+  ]) {
     if (result.error) throw result.error
   }
 
@@ -128,11 +160,43 @@ export async function loadAdminAnalytics() {
       if (month) month.submissions += 1
     }
   }
-  if (contacts.length) {
-    submissionCounts.set('contact messages', contacts.length)
-    submissionsLast30Days += contactCounts.last30Days
-    submissionsPrevious30Days += contactCounts.previous30Days
+  for (const row of contacts) {
+    const subject = String(row.subject || '').toLowerCase()
+    const type = subject.includes('volunteer')
+      ? 'volunteer'
+      : (subject.includes('partnership') ? 'partnership' : 'contact')
+    submissionCounts.set(type, (submissionCounts.get(type) || 0) + 1)
   }
+
+  const recentSubmissions = [
+    ...(recentFormRows.data || []).map((row) => ({
+      ...row,
+      key: `form-${row.id}`,
+      name: row.full_name,
+      receivedAt: row.created_at,
+    })),
+    ...(recentContactRows.data || []).map((row) => {
+      const subject = String(row.subject || '').toLowerCase()
+      return {
+        ...row,
+        key: `contact-${row.id}`,
+        type: subject.includes('volunteer')
+          ? 'volunteer'
+          : (subject.includes('partnership') ? 'partnership' : 'contact'),
+        receivedAt: row.created_at,
+      }
+    }),
+    ...(recentSubscriberRows.data || []).map((row) => ({
+      ...row,
+      key: `newsletter-${row.id}`,
+      type: 'newsletter',
+      name: '',
+      receivedAt: row.subscribed_at,
+      message: `Subscriber status: ${row.status || 'active'}`,
+    })),
+  ]
+    .sort((left, right) => new Date(right.receivedAt) - new Date(left.receivedAt))
+    .slice(0, 50)
 
   const recentContent = [...contentRows]
     .sort((left, right) => new Date(right.updated_at) - new Date(left.updated_at))
@@ -161,6 +225,7 @@ export async function loadAdminAnalytics() {
       last30Days: submissionsLast30Days,
       previous30Days: submissionsPrevious30Days,
       byType: [...submissionCounts.entries()].map(([type, count]) => ({ type, count })),
+      recent: recentSubmissions,
     },
     subscribers: {
       total: subscribers.length,

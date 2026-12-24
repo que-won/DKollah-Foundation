@@ -37,7 +37,9 @@ The impact metrics migration stores the four homepage figures in Supabase,
 creates a value-change history for comparisons, and seeds the current displayed
 values. The `/admin/analytics` dashboard lets administrators update those
 figures and compares database-backed content, donations, form submissions, and
-newsletter subscriber totals. Apply
+newsletter subscriber totals. The **Submission inbox** on the analytics page
+shows the latest contact, volunteer, partnership, and newsletter records with
+a filter for each submission type. Apply
 `supabase/migrations/202612230003_admin_analytics_policies.sql` after the impact
 metrics migration to grant read access to these metrics only for administrator
 accounts. Analytics refresh every 30 seconds; impact figures also refresh on

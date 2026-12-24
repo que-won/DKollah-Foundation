@@ -249,7 +249,7 @@
           Tell us what you want to make possible, and we will help shape a
           partnership around shared goals and real community needs.
         </p>
-        <form class="mt-8 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" @submit.prevent="handleSubmit">
+        <form class="mt-8 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-no-enhance="true" @submit.prevent="handleSubmit">
           <div class="grid gap-4 md:grid-cols-2">
             <label class="text-sm font-semibold text-slate-800">
               Full name
@@ -276,7 +276,7 @@
           <button class="mt-6 rounded-lg bg-[#0f4c81] px-5 py-3 font-semibold text-white" type="submit" :disabled="isSubmitting">
             {{ isSubmitting ? 'Submitting...' : 'Send partnership request' }}
           </button>
-          <p v-if="statusMessage" class="mt-3 text-sm" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'">
+          <p v-if="statusMessage && statusType === 'error'" class="mt-3 text-sm text-red-600" role="alert">
             {{ statusMessage }}
           </p>
         </form>
@@ -296,21 +296,32 @@
       </p>
 
       <div class="mt-8">
-        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row">
+        <form class="mx-auto flex max-w-[520px] flex-col gap-3 sm:flex-row" data-no-enhance="true" @submit.prevent="handleNewsletterSubmit">
           <label class="sr-only" for="team-newsletter-email">Email address</label>
           <input
             id="team-newsletter-email"
+            v-model="newsletterEmail"
+            name="email"
             type="email"
             placeholder="Enter your email"
             class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/20"
+            required
           />
           <button
             type="submit"
             class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4c81]"
+            :disabled="newsletterSubmitting"
           >
-            Subscribe
+            {{ newsletterSubmitting ? 'Subscribing...' : 'Subscribe' }}
           </button>
         </form>
+        <p
+          v-if="newsletterStatus && newsletterStatusType === 'error'"
+          class="mt-3 text-sm text-red-600"
+          role="alert"
+        >
+          {{ newsletterStatus }}
+        </p>
       </div>
     </div>
   </section>
@@ -322,18 +333,30 @@
     secondaryCTA="Learn More"
     backgroundImage="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
   />
+  <SubmissionSuccessModal
+    :show="showSuccessModal"
+    :message="successMessage"
+    @close="showSuccessModal = false"
+  />
  
   </main>
 </template>
 <script setup>
 import { reactive, ref } from 'vue'
 import CTASection from '@/components/sections/CTASection.vue'
-import { formsService } from '@/services/api/index'
+import SubmissionSuccessModal from '@/components/forms/SubmissionSuccessModal.vue'
+import { formsService, newsletterService } from '@/services/api/index'
 import { partnerTypes } from '@/data/content'
 
 const isSubmitting = ref(false)
 const statusMessage = ref('')
 const statusType = ref('success')
+const showSuccessModal = ref(false)
+const successMessage = ref('')
+const newsletterEmail = ref('')
+const newsletterSubmitting = ref(false)
+const newsletterStatus = ref('')
+const newsletterStatusType = ref('success')
 
 const form = reactive({
   name: '',
@@ -367,7 +390,9 @@ const handleSubmit = async () => {
   })
 
   if (response.success) {
-    statusMessage.value = response.message || 'Thank you for your partnership request.'
+    statusMessage.value = ''
+    successMessage.value = response.message || 'Thank you for your partnership request.'
+    showSuccessModal.value = true
     statusType.value = 'success'
     Object.assign(form, { name: '', email: '', organization: '', phone: '', message: '', honeypot: '' })
   } else {
@@ -376,6 +401,29 @@ const handleSubmit = async () => {
   }
 
   isSubmitting.value = false
+}
+
+const handleNewsletterSubmit = async () => {
+  newsletterSubmitting.value = true
+  newsletterStatus.value = ''
+  try {
+    const response = await newsletterService.subscribe(newsletterEmail.value)
+    if (response.success) {
+      newsletterEmail.value = ''
+      newsletterStatus.value = ''
+      successMessage.value = response.message
+      showSuccessModal.value = true
+      newsletterStatusType.value = 'success'
+    } else {
+      newsletterStatus.value = response.message
+      newsletterStatusType.value = 'error'
+    }
+  } catch (error) {
+    newsletterStatus.value = error instanceof Error ? error.message : 'Subscription failed. Please try again.'
+    newsletterStatusType.value = 'error'
+  } finally {
+    newsletterSubmitting.value = false
+  }
 }
 </script>
 <style scoped>

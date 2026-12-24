@@ -532,6 +532,100 @@
               <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <h3 class="font-extrabold text-slate-950">
+                    Submission inbox
+                  </h3>
+                  <p class="mt-1 text-xs text-slate-500">
+                    Latest contact, volunteer, partnership, and newsletter records from Supabase
+                  </p>
+                </div>
+                <select
+                  v-model="submissionFilter"
+                  class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
+                  aria-label="Filter submissions by type"
+                >
+                  <option value="all">
+                    All submission types
+                  </option>
+                  <option value="contact">
+                    Contact
+                  </option>
+                  <option value="volunteer">
+                    Volunteer
+                  </option>
+                  <option value="partnership">
+                    Partnership
+                  </option>
+                  <option value="newsletter">
+                    Newsletter
+                  </option>
+                </select>
+              </div>
+              <div
+                v-if="visibleSubmissions.length"
+                class="overflow-x-auto"
+              >
+                <table class="w-full min-w-[760px] text-left text-sm">
+                  <thead class="text-[10px] uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th class="pb-2 pr-4 font-bold">
+                        Type
+                      </th>
+                      <th class="pb-2 pr-4 font-bold">
+                        Name / email
+                      </th>
+                      <th class="pb-2 pr-4 font-bold">
+                        Details
+                      </th>
+                      <th class="pb-2 text-right font-bold">
+                        Received
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr
+                      v-for="record in visibleSubmissions"
+                      :key="record.key"
+                      class="align-top"
+                    >
+                      <td class="py-3 pr-4">
+                        <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold capitalize text-blue-800">
+                          {{ record.type }}
+                        </span>
+                      </td>
+                      <td class="max-w-56 py-3 pr-4">
+                        <span class="block truncate font-semibold text-slate-800">
+                          {{ record.name || '—' }}
+                        </span>
+                        <span class="block break-all text-xs text-slate-500">
+                          {{ record.email || '—' }}
+                        </span>
+                        <span
+                          v-if="record.phone"
+                          class="block text-xs text-slate-500"
+                        >{{ record.phone }}</span>
+                      </td>
+                      <td class="max-w-lg whitespace-pre-wrap py-3 pr-4 text-xs leading-5 text-slate-600">
+                        {{ submissionDetails(record) }}
+                      </td>
+                      <td class="whitespace-nowrap py-3 text-right text-xs text-slate-500">
+                        {{ formatDateTime(record.receivedAt) }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p
+                v-else
+                class="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500"
+              >
+                No submissions match this filter yet.
+              </p>
+            </section>
+
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3 class="font-extrabold text-slate-950">
                     Recently updated content
                   </h3>
                   <p class="mt-1 text-xs text-slate-500">
@@ -630,13 +724,14 @@ const analytics = ref({
   metricHistory: [],
   content: { total: 0, published: 0, drafts: 0, updatedLast30Days: 0, byCollection: [], recent: [] },
   donations: { completed: 0, completedLast30Days: 0, completedPrevious30Days: 0, totalsByCurrency: [] },
-  submissions: { total: 0, last30Days: 0, previous30Days: 0, byType: [] },
+  submissions: { total: 0, last30Days: 0, previous30Days: 0, byType: [], recent: [] },
   subscribers: { total: 0, active: 0 },
   monthly: [],
 })
 const metricDrafts = ref({})
 const savingMetric = ref('')
 const selectedMetric = ref('families_reached')
+const submissionFilter = ref('all')
 const chartGrid = [{ y: 30 }, { y: 85 }, { y: 140 }, { y: 195 }]
 const impactGrid = [{ y: 25 }, { y: 75 }, { y: 125 }, { y: 175 }]
 let refreshTimer = null
@@ -662,6 +757,12 @@ const impactTicks = computed(() => selectedMetricHistory.value
 const impactLine = computed(() => selectedMetricHistory.value
   .map((item, index) => `${impactX(index)},${impactY(item.value)}`)
   .join(' '))
+const visibleSubmissions = computed(() => {
+  const rows = analytics.value.submissions.recent || []
+  return submissionFilter.value === 'all'
+    ? rows
+    : rows.filter((row) => row.type === submissionFilter.value)
+})
 
 onMounted(async () => {
   if (!cmsClient) {
@@ -758,6 +859,15 @@ function formatDateTime(value) {
   return Number.isNaN(date.getTime())
     ? '—'
     : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
+}
+
+function submissionDetails(record) {
+  const metadata = record.metadata && typeof record.metadata === 'object'
+    ? Object.entries(record.metadata)
+      .filter(([, value]) => typeof value === 'string' && value.trim())
+      .map(([key, value]) => `${key.replace(/_/g, ' ')}: ${value}`)
+    : []
+  return [record.subject, record.message, ...metadata].filter(Boolean).join('\n') || '—'
 }
 
 function formatDate(value) {

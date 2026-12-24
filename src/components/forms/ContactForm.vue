@@ -1,5 +1,10 @@
 <template>
-  <form class="space-y-6" @submit.prevent="handleSubmit">
+  <SubmissionSuccessModal
+    :show="showSuccessModal"
+    :message="successMessage"
+    @close="showSuccessModal = false"
+  />
+  <form class="space-y-6" data-no-enhance="true" @submit.prevent="handleSubmit">
     <div>
       <label class="mb-2 block text-sm font-medium text-text" for="contact-name">Name *</label>
       <input
@@ -73,9 +78,8 @@
     </Button>
 
     <div
-      v-if="statusMessage"
-      :class="statusType === 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800'"
-      class="rounded-lg border p-4"
+      v-if="statusMessage && statusType === 'error'"
+      class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800"
     >
       {{ statusMessage }}
     </div>
@@ -85,6 +89,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import Button from '@/components/ui/Button.vue'
+import SubmissionSuccessModal from '@/components/forms/SubmissionSuccessModal.vue'
 import { contactService } from '@/services/api/index'
 
 const form = reactive({
@@ -106,6 +111,8 @@ const errors = reactive({
 const isSubmitting = ref(false)
 const statusMessage = ref('')
 const statusType = ref('success')
+const showSuccessModal = ref(false)
+const successMessage = ref('')
 
 const validateForm = () => {
   errors.name = form.name.trim().length < 2 ? 'Name must be at least 2 characters' : ''
@@ -145,7 +152,9 @@ const handleSubmit = async () => {
 
     if (response.success) {
       Object.assign(form, { name: '', email: '', phone: '', subject: '', message: '', honeypot: '' })
-      statusMessage.value = response.message || 'Your message was sent successfully.'
+      statusMessage.value = ''
+      successMessage.value = response.message || 'Your message was sent successfully.'
+      showSuccessModal.value = true
       statusType.value = 'success'
     } else {
       statusMessage.value = response.message || 'Unable to send your message right now.'

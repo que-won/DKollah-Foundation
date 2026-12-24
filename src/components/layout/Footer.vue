@@ -53,14 +53,18 @@
             </button>
           </form>
           <p
-            v-if="statusMessage"
-            class="mt-2 text-sm"
-            :class="statusType === 'error' ? 'text-red-300' : 'text-green-300'"
-            role="status"
+            v-if="statusMessage && statusType === 'error'"
+            class="mt-2 text-sm text-red-300"
+            role="alert"
             aria-live="polite"
           >
             {{ statusMessage }}
           </p>
+          <SubmissionSuccessModal
+            :show="showSuccessModal"
+            :message="successMessage"
+            @close="showSuccessModal = false"
+          />
         </div>
       </div>
 
@@ -98,12 +102,15 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import SubmissionSuccessModal from '@/components/forms/SubmissionSuccessModal.vue'
 import { newsletterService } from '@/services/api/index'
 
 const email = ref('')
 const isSubmitting = ref(false)
 const statusMessage = ref('')
 const statusType = ref('success')
+const showSuccessModal = ref(false)
+const successMessage = ref('')
 
 const handleNewsletterSubmit = async () => {
   if (!/^\S+@\S+\.\S+$/.test(email.value)) {
@@ -119,7 +126,9 @@ const handleNewsletterSubmit = async () => {
     const response = await newsletterService.subscribe(email.value)
     if (response.success) {
       email.value = ''
-      statusMessage.value = response.message || 'Thank you for subscribing.'
+      statusMessage.value = ''
+      successMessage.value = response.message || 'Thank you for subscribing.'
+      showSuccessModal.value = true
       statusType.value = 'success'
     } else {
       statusMessage.value = response.message || 'Subscription failed. Please try again.'

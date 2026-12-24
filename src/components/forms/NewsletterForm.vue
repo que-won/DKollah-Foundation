@@ -12,20 +12,28 @@
       {{ isSubmitting ? 'Subscribing...' : 'Subscribe' }}
     </Button>
   </form>
-  <p v-if="statusMessage" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'" class="mt-2 text-sm">
+  <p v-if="statusMessage && statusType === 'error'" class="mt-2 text-sm text-red-600">
     {{ statusMessage }}
   </p>
+  <SubmissionSuccessModal
+    :show="showSuccessModal"
+    :message="successMessage"
+    @close="showSuccessModal = false"
+  />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import Button from '@/components/ui/Button.vue'
+import SubmissionSuccessModal from '@/components/forms/SubmissionSuccessModal.vue'
 import { newsletterService } from '@/services/api/index'
 
 const email = ref('')
 const isSubmitting = ref(false)
 const statusMessage = ref('')
 const statusType = ref('success')
+const showSuccessModal = ref(false)
+const successMessage = ref('')
 
 const handleSubmit = async () => {
   if (!/^\S+@\S+\.\S+$/.test(email.value)) {
@@ -42,7 +50,9 @@ const handleSubmit = async () => {
 
     if (response.success) {
       email.value = ''
-      statusMessage.value = response.message || 'Thank you for subscribing.'
+      statusMessage.value = ''
+      successMessage.value = response.message || 'Thank you for subscribing.'
+      showSuccessModal.value = true
       statusType.value = 'success'
     } else {
       statusMessage.value = response.message || 'Subscription failed. Please try again.'
