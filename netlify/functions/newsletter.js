@@ -91,6 +91,12 @@ export const handler = async (event) => {
     if (error.code === 'PGRST205' || error.code === '42P01') {
       return serverError('Newsletter storage is missing. Apply the Supabase schema migration that creates newsletter_subscribers.', error);
     }
+    if (error.code === '42501') {
+      return serverError('Newsletter database insert permission is missing. Apply the newsletter public-insert migration.', error);
+    }
+    if (error.code === '23514') {
+      return serverError('Newsletter database rejected the subscription data. Check the newsletter_subscribers constraints.', error);
+    }
     return serverError('Failed to process newsletter subscription. Please try again later.', error);
   }
 };
