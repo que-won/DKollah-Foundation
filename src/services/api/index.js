@@ -93,7 +93,7 @@ export const contactService = {
         success: true,
         message: emailNotificationSent
           ? 'Thank you for your message. We will be in touch shortly.'
-          : 'Your message was saved. We could not send the notification email.',
+          : 'Your message was saved. We will be in touch shortly.',
         status: 201,
       }
     } catch (error) {
@@ -112,7 +112,7 @@ export const formsService = {
           success: true,
           message: emailNotificationSent
             ? 'Your submission was received successfully.'
-            : 'Your submission was saved. We could not send the notification email.',
+            : 'Your submission was saved. We will be in touch shortly.',
           status: 201,
         }
       }

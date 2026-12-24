@@ -535,49 +535,71 @@
                     Submission inbox
                   </h3>
                   <p class="mt-1 text-xs text-slate-500">
-                    Latest contact, volunteer, partnership, and newsletter records from Supabase
+                    Review recent contact, volunteer, partnership, and newsletter submissions
                   </p>
                 </div>
-                <select
-                  v-model="submissionFilter"
-                  class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
-                  aria-label="Filter submissions by type"
-                >
-                  <option value="all">
-                    All submission types
-                  </option>
-                  <option value="contact">
-                    Contact
-                  </option>
-                  <option value="volunteer">
-                    Volunteer
-                  </option>
-                  <option value="partnership">
-                    Partnership
-                  </option>
-                  <option value="newsletter">
-                    Newsletter
-                  </option>
-                </select>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select
+                    v-model="submissionFilter"
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
+                    aria-label="Filter submissions by type"
+                  >
+                    <option value="all">
+                      All submission types
+                    </option>
+                    <option value="contact">
+                      Contact
+                    </option>
+                    <option value="volunteer">
+                      Volunteer
+                    </option>
+                    <option value="partnership">
+                      Partnership
+                    </option>
+                    <option value="newsletter">
+                      Newsletter
+                    </option>
+                  </select>
+                  <button
+                    class="rounded-lg bg-[#1558B0] px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    type="button"
+                    :disabled="!selectedRecipients.length"
+                    @click="openBulkEmailComposer($event)"
+                  >
+                    Compose email<span v-if="selectedRecipients.length"> ({{ selectedRecipients.length }})</span>
+                  </button>
+                </div>
               </div>
+              <p class="mb-3 text-xs text-slate-500">
+                Select recipients to compose a bulk email. Recipients are added as BCC; review and send from your mail app.
+              </p>
               <div
                 v-if="visibleSubmissions.length"
                 class="overflow-x-auto"
               >
-                <table class="w-full min-w-[760px] text-left text-sm">
+                <table class="w-full min-w-[680px] text-left text-sm">
                   <thead class="text-[10px] uppercase tracking-wider text-slate-500">
                     <tr>
+                      <th class="pb-2 pr-3 font-bold">
+                        <input
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                          :checked="allVisibleSubmissionsSelected"
+                          aria-label="Select all submissions currently shown"
+                          @change="toggleAllVisibleSubmissions"
+                        >
+                      </th>
                       <th class="pb-2 pr-4 font-bold">
                         Type
                       </th>
                       <th class="pb-2 pr-4 font-bold">
                         Name / email
                       </th>
-                      <th class="pb-2 pr-4 font-bold">
-                        Details
+                      <th class="pb-2 pr-4 text-right font-bold">
+                        Received
                       </th>
                       <th class="pb-2 text-right font-bold">
-                        Received
+                        &nbsp;
                       </th>
                     </tr>
                   </thead>
@@ -585,30 +607,42 @@
                     <tr
                       v-for="record in visibleSubmissions"
                       :key="record.key"
-                      class="align-top"
+                      class="transition hover:bg-slate-50"
                     >
-                      <td class="py-3 pr-4">
+                      <td class="py-2.5 pr-3">
+                        <input
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                          :checked="selectedSubmissionKeys.includes(record.key)"
+                          :disabled="!isValidEmail(record.email)"
+                          :aria-label="`Select ${record.name || record.email || 'submission'} for email`"
+                          @change="toggleSubmissionSelection(record.key)"
+                        >
+                      </td>
+                      <td class="py-2.5 pr-4">
                         <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold capitalize text-blue-800">
                           {{ record.type }}
                         </span>
                       </td>
-                      <td class="max-w-56 py-3 pr-4">
-                        <span class="block truncate font-semibold text-slate-800">
+                      <td class="max-w-56 py-2.5 pr-4">
+                        <span class="block truncate text-sm font-semibold text-slate-800">
                           {{ record.name || '—' }}
                         </span>
                         <span class="block break-all text-xs text-slate-500">
                           {{ record.email || '—' }}
                         </span>
-                        <span
-                          v-if="record.phone"
-                          class="block text-xs text-slate-500"
-                        >{{ record.phone }}</span>
                       </td>
-                      <td class="max-w-lg whitespace-pre-wrap py-3 pr-4 text-xs leading-5 text-slate-600">
-                        {{ submissionDetails(record) }}
-                      </td>
-                      <td class="whitespace-nowrap py-3 text-right text-xs text-slate-500">
+                      <td class="whitespace-nowrap py-2.5 pr-4 text-right text-xs text-slate-500">
                         {{ formatDateTime(record.receivedAt) }}
+                      </td>
+                      <td class="py-2.5 text-right">
+                        <button
+                          class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
+                          type="button"
+                          @click="openSubmission(record, $event)"
+                        >
+                          View
+                        </button>
                       </td>
                     </tr>
                   </tbody>
@@ -703,11 +737,174 @@
     >
       Checking administrator access…
     </p>
+    <Teleport to="body">
+      <div
+        v-if="selectedSubmission"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="submission-dialog-title"
+        tabindex="-1"
+        @click.self="closeSubmission"
+        @keydown.esc.stop.prevent="closeSubmission"
+      >
+        <section class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold capitalize text-blue-800">
+                {{ selectedSubmission.type }}
+              </span>
+              <h2
+                id="submission-dialog-title"
+                class="mt-3 truncate text-xl font-black text-slate-950"
+              >
+                {{ selectedSubmission.name || selectedSubmission.email || 'Submission details' }}
+              </h2>
+              <p class="mt-1 break-all text-sm text-slate-600">
+                {{ selectedSubmission.email || 'No email address provided' }}
+              </p>
+            </div>
+            <button
+              ref="closeSubmissionButton"
+              class="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              type="button"
+              aria-label="Close submission details"
+              @click="closeSubmission"
+            >
+              Close
+            </button>
+          </div>
+
+          <dl class="mt-5 grid gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-2">
+            <div v-if="selectedSubmission.phone">
+              <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">
+                Phone
+              </dt>
+              <dd class="mt-1 text-slate-800">
+                {{ selectedSubmission.phone }}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">
+                Received
+              </dt>
+              <dd class="mt-1 text-slate-800">
+                {{ formatDateTime(selectedSubmission.receivedAt) }}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-5">
+            <h3 class="text-sm font-bold text-slate-900">
+              Submission details
+            </h3>
+            <p class="mt-2 whitespace-pre-wrap break-words rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-700">
+              {{ submissionDetails(selectedSubmission) }}
+            </p>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button
+              v-if="isValidEmail(selectedSubmission.email)"
+              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              type="button"
+              @click="openSingleEmailComposer(selectedSubmission, $event)"
+            >
+              Email user
+            </button>
+          </div>
+        </section>
+      </div>
+      <div
+        v-if="emailDraft"
+        class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="email-composer-title"
+        tabindex="-1"
+        @click.self="closeEmailComposer"
+        @keydown.esc.stop.prevent="closeEmailComposer"
+      >
+        <form
+          data-no-enhance="true"
+          class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
+          @submit.prevent="openDraftInMailApp"
+        >
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div>
+              <h2
+                id="email-composer-title"
+                class="text-xl font-black text-slate-950"
+              >
+                Compose email
+              </h2>
+              <p class="mt-1 text-sm text-slate-500">
+                Review your message in your mail app before sending.
+              </p>
+            </div>
+            <button
+              class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              type="button"
+              @click="closeEmailComposer"
+            >
+              Close
+            </button>
+          </div>
+
+          <div class="block text-xs font-bold uppercase tracking-wide text-slate-600">
+            {{ emailDraft.mode === 'bulk' ? `BCC (${emailDraft.recipients.length})` : 'To' }}
+            <div class="mt-1 max-h-20 overflow-y-auto break-all rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-normal normal-case text-slate-700">
+              {{ emailDraft.recipients.join(', ') }}
+            </div>
+          </div>
+
+          <label class="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-600">
+            Subject
+            <input
+              ref="emailSubjectInput"
+              v-model="emailDraft.subject"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              type="text"
+              maxlength="200"
+              placeholder="Add an email subject"
+            >
+          </label>
+
+          <label class="mt-4 block text-xs font-bold uppercase tracking-wide text-slate-600">
+            Message
+            <textarea
+              v-model="emailDraft.body"
+              class="mt-1 min-h-48 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal normal-case leading-6 text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              maxlength="10000"
+              placeholder="Write your message..."
+              required
+            />
+          </label>
+
+          <div class="mt-5 flex flex-wrap justify-end gap-2">
+            <button
+              class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              type="button"
+              @click="closeEmailComposer"
+            >
+              Cancel
+            </button>
+            <button
+              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+              type="submit"
+              :disabled="!emailDraft.recipients.length || !emailDraft.body.trim()"
+            >
+              Open in email app
+            </button>
+          </div>
+        </form>
+      </div>
+    </Teleport>
   </main>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { cmsClient, contentCollections } from '@/lib/cms'
 import { loadAdminAnalytics, updateAdminImpactMetric } from '@/services/adminAnalytics'
@@ -732,6 +929,13 @@ const metricDrafts = ref({})
 const savingMetric = ref('')
 const selectedMetric = ref('families_reached')
 const submissionFilter = ref('all')
+const selectedSubmissionKeys = ref([])
+const selectedSubmission = ref(null)
+const closeSubmissionButton = ref(null)
+const submissionModalOpener = ref(null)
+const emailDraft = ref(null)
+const emailSubjectInput = ref(null)
+const emailComposerOpener = ref(null)
 const chartGrid = [{ y: 30 }, { y: 85 }, { y: 140 }, { y: 195 }]
 const impactGrid = [{ y: 25 }, { y: 75 }, { y: 125 }, { y: 175 }]
 let refreshTimer = null
@@ -762,6 +966,23 @@ const visibleSubmissions = computed(() => {
   return submissionFilter.value === 'all'
     ? rows
     : rows.filter((row) => row.type === submissionFilter.value)
+})
+const allVisibleSubmissionsSelected = computed(() =>
+  visibleSubmissions.value.some((row) => isValidEmail(row.email))
+  && visibleSubmissions.value
+    .filter((row) => isValidEmail(row.email))
+    .every((row) => selectedSubmissionKeys.value.includes(row.key))
+)
+const selectedRecipients = computed(() => {
+  const selectedKeys = new Set(selectedSubmissionKeys.value)
+  const seenEmails = new Set()
+  return (analytics.value.submissions.recent || []).filter((row) => {
+    if (!selectedKeys.has(row.key) || !isValidEmail(row.email)) return false
+    const normalizedEmail = row.email.trim().toLowerCase()
+    if (seenEmails.has(normalizedEmail)) return false
+    seenEmails.add(normalizedEmail)
+    return true
+  })
 })
 
 onMounted(async () => {
@@ -864,10 +1085,97 @@ function formatDateTime(value) {
 function submissionDetails(record) {
   const metadata = record.metadata && typeof record.metadata === 'object'
     ? Object.entries(record.metadata)
-      .filter(([, value]) => typeof value === 'string' && value.trim())
+      .filter(([key, value]) => typeof value === 'string'
+        && value.trim()
+        && !/(password|passcode|secret|token|api[_ -]?key|credential|authorization)/i.test(key))
       .map(([key, value]) => `${key.replace(/_/g, ' ')}: ${value}`)
     : []
-  return [record.subject, record.message, ...metadata].filter(Boolean).join('\n') || '—'
+  const details = [record.subject, record.message, ...metadata]
+    .filter(Boolean)
+    .join('\n')
+    .replace(/\b(password|passcode|secret|access[_ -]?token|api[_ -]?key|credential|authorization)\b(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi, '$1$2[redacted]')
+  return details || 'No additional details provided.'
+}
+
+function isValidEmail(email) {
+  return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+}
+
+function toggleSubmissionSelection(key) {
+  selectedSubmissionKeys.value = selectedSubmissionKeys.value.includes(key)
+    ? selectedSubmissionKeys.value.filter((selectedKey) => selectedKey !== key)
+    : [...selectedSubmissionKeys.value, key]
+}
+
+function toggleAllVisibleSubmissions(event) {
+  const visibleKeys = visibleSubmissions.value
+    .filter((row) => isValidEmail(row.email))
+    .map((row) => row.key)
+  const selectedKeys = new Set(selectedSubmissionKeys.value)
+
+  if (event.target.checked) {
+    visibleKeys.forEach((key) => selectedKeys.add(key))
+  } else {
+    visibleKeys.forEach((key) => selectedKeys.delete(key))
+  }
+  selectedSubmissionKeys.value = [...selectedKeys]
+}
+
+async function openSubmission(record, event) {
+  submissionModalOpener.value = event.currentTarget
+  selectedSubmission.value = record
+  await nextTick()
+  closeSubmissionButton.value?.focus()
+}
+
+function closeSubmission() {
+  selectedSubmission.value = null
+  nextTick(() => submissionModalOpener.value?.focus())
+}
+
+async function openSingleEmailComposer(record, event) {
+  if (!isValidEmail(record?.email)) return
+  emailComposerOpener.value = event.currentTarget
+  emailDraft.value = {
+    mode: 'single',
+    recipients: [record.email.trim()],
+    subject: `Following up on your ${record.type} submission`,
+    body: '',
+  }
+  await nextTick()
+  emailSubjectInput.value?.focus()
+}
+
+async function openBulkEmailComposer(event) {
+  if (!selectedRecipients.value.length) return
+  emailComposerOpener.value = event.currentTarget
+  emailDraft.value = {
+    mode: 'bulk',
+    recipients: selectedRecipients.value.map((row) => row.email.trim()),
+    subject: '',
+    body: '',
+  }
+  await nextTick()
+  emailSubjectInput.value?.focus()
+}
+
+function closeEmailComposer() {
+  emailDraft.value = null
+  nextTick(() => emailComposerOpener.value?.focus())
+}
+
+function openDraftInMailApp() {
+  if (!emailDraft.value?.recipients.length || !emailDraft.value.body.trim()) return
+
+  const draft = emailDraft.value
+  const query = [
+    draft.mode === 'bulk' ? `bcc=${encodeURIComponent(draft.recipients.join(','))}` : '',
+    `subject=${encodeURIComponent(draft.subject)}`,
+    `body=${encodeURIComponent(draft.body)}`,
+  ].filter(Boolean).join('&')
+  const to = draft.mode === 'single' ? encodeURIComponent(draft.recipients[0]) : ''
+  window.location.href = `mailto:${to}?${query}`
+  emailDraft.value = null
 }
 
 function formatDate(value) {
