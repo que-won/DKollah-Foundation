@@ -25,7 +25,6 @@ export async function loadAdminAnalytics() {
 
   const [
     impactMetrics,
-    metricHistoryResult,
     contentRows,
     donations,
     submissions,
@@ -40,11 +39,6 @@ export async function loadAdminAnalytics() {
         .from('website_impact_metrics')
         .select('metric_key, label, value, display_suffix, description, sort_order, updated_at')
         .order('sort_order'),
-      cmsClient
-        .from('website_impact_metric_history')
-        .select('metric_key, value, recorded_at')
-        .order('recorded_at', { ascending: false })
-        .limit(240),
       loadRows('site_content', 'collection, slug, title, is_published, updated_at', 'updated_at', 'slug'),
       loadRows('donations', 'id, amount, currency, payment_status, created_at', 'created_at', 'id'),
       loadRows('form_submissions', 'id, type, created_at', 'created_at', 'id'),
@@ -69,7 +63,6 @@ export async function loadAdminAnalytics() {
 
   for (const result of [
     impactMetrics,
-    metricHistoryResult,
     recentFormRows,
     recentContactRows,
     recentSubscriberRows,
@@ -205,7 +198,6 @@ export async function loadAdminAnalytics() {
   return {
     generatedAt: now.toISOString(),
     impactMetrics: impactMetrics.data || [],
-    metricHistory: (metricHistoryResult.data || []).reverse(),
     content: {
       total: contentRows.length,
       published: publishedContent,

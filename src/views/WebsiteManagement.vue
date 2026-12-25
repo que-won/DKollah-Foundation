@@ -56,20 +56,32 @@
       </aside>
 
       <div class="min-w-0 lg:min-h-0 lg:overflow-y-auto">
-        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
-          <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">DKollah Foundation</p>
-            <h1 class="mt-0.5 text-lg font-black tracking-tight text-slate-950 sm:text-xl">{{ activeLabel }}</h1>
+        <header class="sticky top-0 z-40 flex min-h-[76px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200/90 bg-white/95 px-4 py-3 shadow-[0_4px_16px_rgba(10,59,95,0.07)] backdrop-blur-md sm:px-6 lg:px-8">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <img
+                class="h-full w-full object-contain p-1"
+                src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg"
+                alt="DKollah Foundation logo"
+              >
+            </span>
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#168EAD]">DKollah Foundation</p>
+              <h1 class="mt-0.5 truncate text-lg font-black tracking-tight text-slate-950 sm:text-xl">{{ activeLabel }}</h1>
+            </div>
           </div>
           <div class="ml-auto flex items-center gap-2 sm:gap-3">
             <div class="hidden text-right sm:block">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Administrator</p>
               <p class="max-w-48 truncate text-xs font-semibold text-slate-800">{{ user.email }}</p>
             </div>
-            <span class="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-black text-[#0A3B5F]">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#D8F0FA] text-sm font-black text-[#0A3B5F] ring-1 ring-[#B2E2F5]" :aria-label="`Administrator ${user.email}`">
               {{ user.email?.charAt(0).toUpperCase() || 'A' }}
             </span>
-            <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" type="button" @click="signOut">
+            <button class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#32B9E8] hover:bg-[#EAF8FD] hover:text-[#0A3B5F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32B9E8]" type="button" @click="signOut">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 4.75A1.75 1.75 0 0 1 4.75 3h5.5A1.75 1.75 0 0 1 12 4.75V6a.75.75 0 0 1-1.5 0V4.75a.25.25 0 0 0-.25-.25h-5.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h5.5a.25.25 0 0 0 .25-.25V14a.75.75 0 0 1 1.5 0v1.25A1.75 1.75 0 0 1 10.25 17h-5.5A1.75 1.75 0 0 1 3 15.25V4.75Zm9.47 1.72a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3 3a.75.75 0 1 1-1.06-1.06l1.72-1.72H8a.75.75 0 0 1 0-1.5h6.19l-1.72-1.72a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+              </svg>
               Sign out
             </button>
           </div>

@@ -240,7 +240,7 @@
               <div>
                 <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">Content workspace</p>
                 <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{{ selectedLabel }}</h2>
-                <p class="mt-1 text-sm text-slate-600">Manage entries and publishing across your public website.</p>
+                <p class="mt-1 text-sm text-slate-600">Manage entries, or export all programs, projects, and news as an image-free PDF reference.</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button
@@ -250,6 +250,15 @@
                   @click="importAllDefaults"
                 >
                   {{ busy ? 'Importing…' : 'Import all site content' }}
+                </button>
+                <button
+                  class="rounded-xl border border-[#0A3B5F] bg-white px-4 py-2.5 text-sm font-bold text-[#0A3B5F] transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  :disabled="busy || exportingPdf"
+                  type="button"
+                  title="Opens the print dialog; choose Save as PDF to download."
+                  @click="exportContentPdf"
+                >
+                  {{ exportingPdf ? 'Preparing PDF…' : 'Download content PDF' }}
                 </button>
                 <button
                   class="rounded-xl bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#062B43] disabled:opacity-60"
@@ -405,6 +414,16 @@
                           <option v-for="status in workflowStatuses" :key="status" :value="status">{{ status }}</option>
                         </select>
                         <button
+                          v-if="pdfExportCollections.has(selectedCollection)"
+                          class="rounded-lg border border-[#0A3B5F] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0A3B5F] transition hover:bg-blue-50"
+                          type="button"
+                          :aria-label="`Download PDF for ${record.title}`"
+                          :title="`Export ${record.title} without images`"
+                          @click="exportRecordPdf(record)"
+                        >
+                          PDF
+                        </button>
+                        <button
                           class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
                           type="button"
                           :disabled="busy"
@@ -551,6 +570,10 @@ import { RouterLink, useRouter } from 'vue-router'
 import StructuredContentFields from '@/components/admin/StructuredContentFields.vue'
 import { cmsClient, contentCollections, contentService } from '@/lib/cms'
 import {
+  openContentPdfWindow,
+  printContentPdf,
+} from '@/services/contentPdfExport'
+import {
   impactStories,
   newsItems,
   galleryItems,
@@ -564,7 +587,7 @@ import {
   refreshContentCollection,
 } from '@/data/content'
 
-defineProps({
+const { embedded } = defineProps({
   embedded: {
     type: Boolean,
     default: false,
@@ -598,12 +621,14 @@ const editing = ref(false)
 const isNewItem = ref(false)
 const slugAuto = ref(true)
 const busy = ref(false)
+const exportingPdf = ref(false)
 const notice = ref('')
 const errorMessage = ref('')
 const search = ref('')
 const publicationFilter = ref('all')
 const workflowFilter = ref('all')
 const workflowStatuses = ['Active', 'Completed', 'Closed', 'Archived', 'Inactive']
+const pdfExportCollections = new Set(['programs', 'projects', 'news'])
 const hasWorkflowStatus = computed(() => ['programs', 'projects'].includes(selectedCollection.value))
 const workflowStatusLabel = computed(() =>
   selectedCollection.value === 'projects' ? 'Project status' : 'Program status'
@@ -993,6 +1018,55 @@ async function importSelectedDefaults() {
   }
 }
 
+async function exportContentPdf() {
+  clearMessages()
+  exportingPdf.value = true
+  const printWindow = openContentPdfWindow()
+  if (!printWindow) {
+    errorMessage.value = 'Allow pop-ups for this site to create the PDF.'
+    exportingPdf.value = false
+    return
+  }
+
+  try {
+    const groups = await Promise.all([
+      { key: 'programs', label: 'Programs' },
+      { key: 'projects', label: 'Projects' },
+      { key: 'news', label: 'News' },
+    ].map(async (collection) => ({
+      label: collection.label,
+      records: await contentService.list(collection.key),
+    })))
+    await printContentPdf(printWindow, groups)
+    notice.value = 'PDF is ready. Choose “Save as PDF” in the print dialog to download it.'
+  } catch (error) {
+    printWindow.close()
+    setError(error)
+  } finally {
+    exportingPdf.value = false
+  }
+}
+
+async function exportRecordPdf(record) {
+  clearMessages()
+  const printWindow = openContentPdfWindow()
+  if (!printWindow) {
+    errorMessage.value = 'Allow pop-ups for this site to create the PDF.'
+    return
+  }
+
+  try {
+    await printContentPdf(printWindow, [{
+      label: selectedLabel.value,
+      records: [record],
+    }])
+    notice.value = `PDF for “${record.title}” is ready. Choose “Save as PDF” in the print dialog to download it.`
+  } catch (error) {
+    printWindow.close()
+    setError(error)
+  }
+}
+
 onMounted(async () => {
   if (!cmsClient) return
   const { data, error } = await cmsClient.auth.getSession()
@@ -1002,7 +1076,8 @@ onMounted(async () => {
   }
   if (isAdmin(data.session?.user)) {
     user.value = data.session.user
-    await router.replace('/admin/analytics')
+    await loadRecords(true)
+    if (!embedded) await router.replace('/admin/analytics')
   }
 })
 </script>

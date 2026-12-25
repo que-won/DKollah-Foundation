@@ -352,81 +352,42 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 class="font-extrabold text-slate-950">
-                      Impact figure history
+                      Impact figures comparison
                     </h3>
                     <p class="mt-1 text-xs text-slate-500">
-                      Values are recorded whenever an administrator changes a figure
+                      Compare the current value across every impact area
                     </p>
                   </div>
-                  <select
-                    v-model="selectedMetric"
-                    class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700"
-                    aria-label="Choose impact figure chart"
-                  >
-                    <option
-                      v-for="metric in analytics.impactMetrics"
-                      :key="metric.metric_key"
-                      :value="metric.metric_key"
-                    >
-                      {{ metric.label }}
-                    </option>
-                  </select>
                 </div>
-                <div
-                  v-if="selectedMetricHistory.length"
-                  class="mt-5 overflow-hidden"
-                >
-                  <svg
-                    class="h-56 w-full"
-                    viewBox="0 0 720 220"
-                    preserveAspectRatio="none"
-                    role="img"
-                    :aria-label="`${selectedMetricLabel} historical value chart`"
+                <div v-if="analytics.impactMetrics.length" class="mt-6 space-y-5" role="list" aria-label="Comparative impact figures">
+                  <div
+                    v-for="metric in analytics.impactMetrics"
+                    :key="metric.metric_key"
+                    role="listitem"
                   >
-                    <line
-                      v-for="grid in impactGrid"
-                      :key="grid.y"
-                      x1="42"
-                      :y1="grid.y"
-                      x2="710"
-                      :y2="grid.y"
-                      stroke="#e2e8f0"
-                      stroke-dasharray="4 5"
-                    />
-                    <polyline
-                      :points="impactLine"
-                      fill="none"
-                      stroke="#0A3B5F"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <circle
-                      v-for="(point, index) in selectedMetricHistory"
-                      :key="`${point.recorded_at}-${index}`"
-                      :cx="impactX(index)"
-                      :cy="impactY(point.value)"
-                      r="4"
-                      fill="#0A3B5F"
-                    />
-                    <text
-                      v-for="tick in impactTicks"
-                      :key="tick.index"
-                      :x="impactX(tick.index)"
-                      y="210"
-                      text-anchor="middle"
-                      fill="#64748b"
-                      font-size="10"
+                    <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+                      <span class="font-semibold text-slate-700">{{ metric.label }}</span>
+                      <span class="shrink-0 font-bold tabular-nums text-slate-900">
+                        {{ formatNumber(metric.value) }}{{ metric.display_suffix || '' }}
+                      </span>
+                    </div>
+                    <div
+                      class="h-3 overflow-hidden rounded-full bg-slate-100"
+                      role="img"
+                      :aria-label="`${metric.label}: ${formatNumber(metric.value)}${metric.display_suffix || ''}`"
                     >
-                      {{ formatDate(tick.recorded_at) }}
-                    </text>
-                  </svg>
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-[#0A3B5F] to-[#32B9E8] transition-[width] duration-500"
+                        :style="{ width: `${impactBarWidth(metric.value)}%` }"
+                      />
+                    </div>
+                  </div>
                 </div>
                 <p
                   v-else
                   class="mt-5 rounded-xl border border-dashed border-slate-300 p-5 text-sm leading-6 text-slate-500"
                 >
-                  No change history yet. The initial database value will appear after the dashboard migration is applied.
+                  No impact figures are available to compare.
                 </p>
               </article>
 
@@ -943,7 +904,6 @@ const notice = ref('')
 const analytics = ref({
   generatedAt: '',
   impactMetrics: [],
-  metricHistory: [],
   content: { total: 0, published: 0, drafts: 0, updatedLast30Days: 0, byCollection: [], recent: [] },
   donations: { completed: 0, completedLast30Days: 0, completedPrevious30Days: 0, totalsByCurrency: [] },
   submissions: { total: 0, last30Days: 0, previous30Days: 0, byType: [], recent: [] },
@@ -952,7 +912,6 @@ const analytics = ref({
 })
 const metricDrafts = ref({})
 const savingMetric = ref('')
-const selectedMetric = ref('families_reached')
 const submissionFilter = ref('all')
 const selectedSubmissionKeys = ref([])
 const selectedSubmission = ref(null)
@@ -962,7 +921,6 @@ const emailDraft = ref(null)
 const emailSubjectInput = ref(null)
 const emailComposerOpener = ref(null)
 const chartGrid = [{ y: 30 }, { y: 85 }, { y: 140 }, { y: 195 }]
-const impactGrid = [{ y: 25 }, { y: 75 }, { y: 125 }, { y: 175 }]
 let refreshTimer = null
 
 const monthlyMaximum = computed(() => Math.max(
@@ -972,20 +930,13 @@ const monthlyMaximum = computed(() => Math.max(
 const monthTicks = computed(() => analytics.value.monthly
   .map((item, index) => ({ month: item.month, index }))
   .filter((item, index) => index % 2 === 0 || index === analytics.value.monthly.length - 1))
-const selectedMetricHistory = computed(() => {
-  const rows = analytics.value.metricHistory.filter((item) => item.metric_key === selectedMetric.value)
-  return rows.slice(-24)
-})
-const selectedMetricLabel = computed(() =>
-  analytics.value.impactMetrics.find((metric) => metric.metric_key === selectedMetric.value)?.label || 'Impact figure'
-)
-const impactMaximum = computed(() => Math.max(1, ...selectedMetricHistory.value.map((item) => Number(item.value))))
-const impactTicks = computed(() => selectedMetricHistory.value
-  .map((item, index) => ({ ...item, index }))
-  .filter((item, index, rows) => index === 0 || index === rows.length - 1 || (rows.length > 8 && index % 4 === 0)))
-const impactLine = computed(() => selectedMetricHistory.value
-  .map((item, index) => `${impactX(index)},${impactY(item.value)}`)
-  .join(' '))
+const impactMaximum = computed(() => Math.max(
+  1,
+  ...analytics.value.impactMetrics.map((metric) => {
+    const value = Number(metric.value)
+    return Number.isFinite(value) ? value : 0
+  }),
+))
 const visibleSubmissions = computed(() => {
   const rows = analytics.value.submissions.recent || []
   return submissionFilter.value === 'all'
@@ -1070,9 +1021,6 @@ async function loadDashboard() {
     const result = await loadAdminAnalytics()
     analytics.value = result
     if (!metricDrafts.value || !Object.keys(metricDrafts.value).length) syncMetricDrafts(result.impactMetrics)
-    if (!result.impactMetrics.some((metric) => metric.metric_key === selectedMetric.value)) {
-      selectedMetric.value = result.impactMetrics[0]?.metric_key || ''
-    }
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : String(error)
   } finally {
@@ -1258,12 +1206,10 @@ function monthlyLine(key) {
     .join(' ')
 }
 
-function impactX(index) {
-  const last = Math.max(1, selectedMetricHistory.value.length - 1)
-  return 44 + (index / last) * 660
-}
-
-function impactY(value) {
-  return 175 - (Number(value) / impactMaximum.value) * 150
+function impactBarWidth(value) {
+  const numericValue = Number(value)
+  return Number.isFinite(numericValue)
+    ? Math.max(0, Math.min(100, (numericValue / impactMaximum.value) * 100))
+    : 0
 }
 </script>
