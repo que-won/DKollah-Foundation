@@ -5,7 +5,7 @@ const routes = [
   {
     path: '/admin/analytics',
     name: 'AdminAnalytics',
-    component: () => import('../views/AdminAnalytics.vue'),
+    component: () => import('../views/WebsiteManagement.vue'),
     meta: {
       title: 'Analytics Dashboard - DKollah Foundation',
     },

@@ -12,13 +12,13 @@
       <div class="container-custom">
         <div class="text-center mb-16">
           <h2 class="section-title"><span
-              class="text-[15px] bg-[#f3f4f6] border-[#34c0f7] rounded-full px-4 py-2">DKollah Foundation for Hope &
+              class="text-[15px] bg-[#f3f4f6] border-[#32B9E8] rounded-full px-4 py-2">DKollah Foundation for Hope &
               Development</span> <br> For Everyone</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <!-- Education Program Card -->
-          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Education Program" class="w-full h-48 object-cover" />
@@ -28,12 +28,12 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Many children in Liberia still lack access to quality education due to
                 poverty...</h3>
-              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Education & Capacity Building' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Education & Capacity Building' } }" class="text-[#32B9E8] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
           <!-- Community & Health Support Card -->
-          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
               alt="Community & Health Support" class="w-full h-48 object-cover" />
@@ -44,12 +44,12 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Communities face rising health challenges from poor sanitation, limited
                 medical...</h3>
-              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Health Promotion' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Health Promotion' } }" class="text-[#32B9E8] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
           <!-- Youth Empowerment Card -->
-          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
               alt="Youth Empowerment" class="w-full h-48 object-cover" />
@@ -59,12 +59,12 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Unemployment and lack of vocational opportunities leave many young
                 people without...</h3>
-              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Youth Empowerment and Skills Development' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Youth Empowerment and Skills Development' } }" class="text-[#32B9E8] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
 
           <!-- Women & Children Empowerment Card -->
-          <div class="border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
               alt="Women & Children Empowerment" class="w-full h-48 object-cover" />
@@ -74,7 +74,7 @@
               </p>
               <h3 class="text-xl font-simibold mb-3">Women and children remain vulnerable to inequality, limited economic
                 opportunities...</h3>
-              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Women & Girls Empowerment' } }" class="text-[#34c0f7] font-semibold underline hover:no-underline">Read More</RouterLink>
+              <RouterLink :to="{ name: 'ProgramDetail', params: { slug: 'Women & Girls Empowerment' } }" class="text-[#32B9E8] font-semibold underline hover:no-underline">Read More</RouterLink>
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@
     </section>
 
     <!-- Statistics - Full Width -->
-    <section class="relative bg-[#34c0f7] overflow-hidden mt-0 pt-0">
+    <section class="relative bg-[#32B9E8] overflow-hidden mt-0 pt-0">
       <!-- <div class="absolute inset-x-0 top-0 h-2 bg-blue-900"></div>
   <div class="absolute inset-x-0 bottom-0 h-2 bg-red-600"></div> -->
       <div class="grid grid-cols-2 lg:grid-cols-4">
@@ -271,7 +271,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Card 1: Home Provision -->
-          <div class="bg-white border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="bg-white border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/group-happy-african-volunteers-hold-blank-board-park-africa-volunteering-charity-people-ecology-concept_ig1zyt.jpg"
               alt="Home Provision" class="w-full h-48 object-cover" />
@@ -280,12 +280,12 @@
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 Mobile care and health education bring essential services closer to underserved families
               </p>
-              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'community-health-outreach' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'community-health-outreach' } }" class="text-[#32B9E8] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
           <!-- Card 2: Skill Training Program -->
-          <div class="bg-white border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="bg-white border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/woman-teaching-kids-class_aaifua.jpg"
               alt="Skill Training Program" class="w-full h-48 object-cover" />
@@ -295,12 +295,12 @@
                 Training and support help women build income-generating 
                 businesses with confidence.
               </p>
-              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'women-enterprise-initiative' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'women-enterprise-initiative' } }" class="text-[#32B9E8] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
           <!-- Card 3: Scholarship for Kids -->
-          <div class="bg-white border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="bg-white border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/Community_Health_Support_zp3xon.jpg"
               alt="Scholarship for Kids" class="w-full h-48 object-cover" />
@@ -309,12 +309,12 @@
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 A space for young people to build leadership skills, confidence, and community impact through training and mentoring
               </p>
-              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'youth-leadership-hub' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'youth-leadership-hub' } }" class="text-[#32B9E8] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
 
           <!-- Card 4: Health & Sanitation -->
-          <div class="bg-white border-2 border-[#34c0f7] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="bg-white border-2 border-[#32B9E8] rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
             <img
               src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/medium-shot-woman-recording-herself_hsenvr.jpg"
               alt="Health & Sanitation" class="w-full h-48 object-cover" />
@@ -323,7 +323,7 @@
               <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 Clean water and sanitation support for rural communities, reducing illness and improving daily life.
               </p>
-              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'safe-water-access' } }" class="text-[#34c0f7] font-semibold hover:underline">READ MORE</RouterLink>
+              <RouterLink :to="{ name: 'ProjectDetail', params: { slug: 'safe-water-access' } }" class="text-[#32B9E8] font-semibold hover:underline">READ MORE</RouterLink>
             </div>
           </div>
         </div>
@@ -737,7 +737,7 @@ onUnmounted(() => {
 
 .home-section-light {
   background:
-    linear-gradient(135deg, rgba(52, 192, 247, 0.13), transparent 34%),
+    linear-gradient(135deg, rgba(50, 185, 232, 0.13), transparent 34%),
     linear-gradient(315deg, rgba(10, 58, 94, 0.08), transparent 30%),
     #ffffff;
 }
@@ -747,7 +747,7 @@ onUnmounted(() => {
   left: 0;
   width: min(42vw, 520px);
   height: 8px;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .home-section-light::after {
@@ -755,13 +755,13 @@ onUnmounted(() => {
   bottom: -120px;
   width: 280px;
   height: 280px;
-  border: 28px solid rgba(215, 38, 56, 0.08);
+  border: 28px solid rgba(50, 185, 232, 0.08);
   border-radius: 50%;
 }
 
 .home-section-bluewash {
   background:
-    linear-gradient(165deg, rgba(10, 58, 94, 0.08), rgba(52, 192, 247, 0.08) 48%, #ffffff 49%),
+    linear-gradient(165deg, rgba(10, 58, 94, 0.08), rgba(50, 185, 232, 0.08) 48%, #ffffff 49%),
     #f7fcff;
 }
 
@@ -770,7 +770,7 @@ onUnmounted(() => {
   right: -120px;
   width: 420px;
   height: 220px;
-  background: rgba(52, 192, 247, 0.18);
+  background: rgba(50, 185, 232, 0.18);
   transform: rotate(-10deg);
 }
 
@@ -779,7 +779,7 @@ onUnmounted(() => {
   bottom: 0;
   width: 100%;
   height: 10px;
-  background: linear-gradient(90deg, #0a3a5e, #34c0f7, #d72638);
+  background: linear-gradient(90deg, #062B43, #32B9E8, #d72638);
 }
 
 .home-section-soft {
@@ -793,7 +793,7 @@ onUnmounted(() => {
   right: 6%;
   width: 92px;
   height: 92px;
-  border-top: 14px solid rgba(52, 192, 247, 0.22);
+  border-top: 14px solid rgba(50, 185, 232, 0.22);
   border-right: 14px solid rgba(10, 58, 94, 0.16);
 }
 
@@ -802,13 +802,13 @@ onUnmounted(() => {
   bottom: -120px;
   width: 44%;
   height: 190px;
-  background: rgba(52, 192, 247, 0.14);
+  background: rgba(50, 185, 232, 0.14);
   transform: skewY(-6deg);
 }
 
 .home-section-white {
   background:
-    linear-gradient(120deg, transparent 0 62%, rgba(52, 192, 247, 0.1) 62% 100%),
+    linear-gradient(120deg, transparent 0 62%, rgba(50, 185, 232, 0.1) 62% 100%),
     #ffffff;
 }
 
@@ -817,7 +817,7 @@ onUnmounted(() => {
   right: 0;
   width: min(34vw, 430px);
   height: 7px;
-  background: #0a3a5e;
+  background: #062B43;
 }
 
 .home-section-white::after {
@@ -825,13 +825,13 @@ onUnmounted(() => {
   bottom: 34px;
   width: 72px;
   height: 72px;
-  background: rgba(215, 38, 56, 0.09);
+  background: rgba(50, 185, 232, 0.09);
   transform: rotate(45deg);
 }
 
 .home-section-cyanwash {
   background:
-    linear-gradient(145deg, rgba(52, 192, 247, 0.18), rgba(255, 255, 255, 0.92) 54%),
+    linear-gradient(145deg, rgba(50, 185, 232, 0.18), rgba(255, 255, 255, 0.92) 54%),
     #f3fbff;
 }
 
@@ -840,7 +840,7 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   height: 10px;
-  background: linear-gradient(90deg, #34c0f7, #0a3a5e);
+  background: linear-gradient(90deg, #32B9E8, #062B43);
 }
 
 .home-section-cyanwash::after {

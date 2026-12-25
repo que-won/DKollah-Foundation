@@ -1,6 +1,6 @@
 <template>
   <div v-if="article" class="bg-slate-50 text-slate-900">
-    <section class="relative overflow-hidden bg-[#0f4b6c] text-white">
+    <section class="relative overflow-hidden bg-[#0A3B5F] text-white">
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.18),transparent_40%)]"></div>
       <div class="relative mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-4 py-20 sm:px-6 lg:px-8">
         <RouterLink
@@ -87,7 +87,7 @@
   <div v-else class="mx-auto max-w-4xl px-6 py-20 text-center sm:px-8 lg:px-16">
     <h1 class="text-3xl font-black text-slate-900">Article not found</h1>
     <p class="mt-4 text-lg text-slate-600">The article you requested is not available yet.</p>
-    <RouterLink to="/news" class="mt-8 inline-flex rounded-full bg-[#0f4b6c] px-6 py-3 text-sm font-semibold text-white">
+    <RouterLink to="/news" class="mt-8 inline-flex rounded-full bg-[#0A3B5F] px-6 py-3 text-sm font-semibold text-white">
       Return to news
     </RouterLink>
   </div>

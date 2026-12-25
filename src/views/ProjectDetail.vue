@@ -661,7 +661,7 @@ iframe {
 .highlight-copy h3 {
   margin: 0;
   font-size: clamp(1.8rem, 2.3vw, 2.4rem);
-  color: #073b5a;
+  color: #062B43;
 }
 
 .highlight-copy p {
@@ -694,7 +694,7 @@ iframe {
   padding: 14px 20px;
   border-radius: 999px;
   background: #ffffff;
-  color: #073b5a;
+  color: #062B43;
   font-weight: 700;
   text-decoration: none;
   border: 1px solid #d5e5f1;
@@ -708,7 +708,7 @@ iframe {
 }
 
 .project-quick-link--cta {
-  background: #073b5a;
+  background: #062B43;
   color: #fff;
   border-color: transparent;
 }

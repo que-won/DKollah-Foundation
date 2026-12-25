@@ -309,7 +309,7 @@
           />
           <button
             type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4c81]"
+            class="min-h-11 rounded-md bg-[#062B43] px-6 text-sm font-bold text-white transition hover:bg-[#0f4c81]"
             :disabled="newsletterSubmitting"
           >
             {{ newsletterSubmitting ? 'Subscribing...' : 'Subscribe' }}
@@ -649,7 +649,7 @@ const handleNewsletterSubmit = async () => {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 8% 18%, rgba(52, 192, 247, 0.16) 0 90px, transparent 92px),
+    radial-gradient(circle at 8% 18%, rgba(50, 185, 232, 0.16) 0 90px, transparent 92px),
     radial-gradient(circle at 88% 20%, rgba(15, 75, 108, 0.12) 0 115px, transparent 117px),
     radial-gradient(circle at 82% 88%, rgba(249, 168, 38, 0.12) 0 150px, transparent 152px),
     #eef6fb;
@@ -669,7 +669,7 @@ const handleNewsletterSubmit = async () => {
   left: max(-92px, -7vw);
   width: 220px;
   height: 220px;
-  border: 28px solid rgba(52, 192, 247, 0.14);
+  border: 28px solid rgba(50, 185, 232, 0.14);
 }
 
 .partner-steps-section::after {
@@ -739,7 +739,7 @@ const handleNewsletterSubmit = async () => {
   left: 18px;
   width: 18px;
   height: 18px;
-  box-shadow: 10px -12px 0 #34c0f7;
+  box-shadow: 10px -12px 0 #32B9E8;
 }
 
 .partner-steps-images::after {
@@ -827,7 +827,7 @@ const handleNewsletterSubmit = async () => {
 }
 
 .partner-newsletter button:hover {
-  background: #073b5a;
+  background: #062B43;
 }
 
 .partner-impact {

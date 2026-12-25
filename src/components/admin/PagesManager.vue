@@ -2,12 +2,12 @@
   <section class="space-y-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-black text-[#1558B0]">Pages management</h2>
+        <h2 class="text-2xl font-black text-[#0A3B5F]">Pages management</h2>
         <p class="mt-1 text-sm text-slate-600">Manage page details, SEO, publication, and ordered content sections.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <input v-model="search" class="rounded-lg border border-slate-300 px-3 py-2" type="search" placeholder="Search pages" aria-label="Search pages">
-        <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-[#10498f]" type="button" @click="createPage">
+        <button class="rounded-xl bg-[#0A3B5F] px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-[#062B43]" type="button" @click="createPage">
           Add page
         </button>
       </div>
@@ -156,7 +156,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button class="rounded-xl bg-[#1558B0] px-5 py-2.5 font-bold text-white transition hover:bg-[#10498f]" :disabled="loading" type="submit">
+            <button class="rounded-xl bg-[#0A3B5F] px-5 py-2.5 font-bold text-white transition hover:bg-[#062B43]" :disabled="loading" type="submit">
               {{ loading ? 'Saving…' : 'Save page' }}
             </button>
             <span class="text-xs text-slate-500">Only published pages and sections are visible publicly.</span>
@@ -267,7 +267,7 @@
               Publish this section when its page is published
             </label>
             <div class="flex flex-wrap gap-2">
-              <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white transition hover:bg-[#10498f]" :disabled="loading" type="submit">
+              <button class="rounded-xl bg-[#0A3B5F] px-4 py-2 font-semibold text-white transition hover:bg-[#062B43]" :disabled="loading" type="submit">
                 {{ loading ? 'Saving…' : 'Save section' }}
               </button>
               <button class="rounded-lg border border-slate-300 px-4 py-2 text-sm" type="button" @click="sectionEditing = false">
@@ -291,7 +291,7 @@
           </button>
         </header>
         <div class="max-h-[80vh] overflow-y-auto">
-          <section class="relative isolate overflow-hidden bg-[#1558B0] px-6 py-16 text-white sm:px-10">
+          <section class="relative isolate overflow-hidden bg-[#0A3B5F] px-6 py-16 text-white sm:px-10">
             <img
               v-if="draft.hero_media_id || draft.hero_image"
               class="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"

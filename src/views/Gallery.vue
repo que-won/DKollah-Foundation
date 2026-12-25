@@ -22,7 +22,7 @@
             type="button"
             class="rounded-full border px-5 py-2.5 text-sm font-semibold transition-all"
             :class="activeTab === tab.id
-              ? 'border-[#34c0f7] bg-[#34c0f7] text-[#06283f] shadow-lg'
+              ? 'border-[#32B9E8] bg-[#32B9E8] text-[#06283f] shadow-lg'
               : 'border-white/30 bg-white/10 text-white hover:bg-white/20'"
             @click="activeTab = tab.id"
           >

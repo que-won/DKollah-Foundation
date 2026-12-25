@@ -1035,11 +1035,31 @@ export const partnerTypes = reactive([
   { id: 4, slug: 'skilled-volunteers', title: 'Skilled volunteers', description: 'Contribute professional skills in mentoring, communications, operations, teaching, health, technology, or programme support.' },
 ])
 
+export const historyImageDefaults = [
+  {
+    slug: 'history-hero',
+    title: 'History page — Main hero image',
+    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=80',
+    altText: 'Children learning and growing together',
+    description: 'Background image behind the main Our History introduction.',
+  },
+  {
+    slug: 'history-promise',
+    title: 'History page — Our promise image',
+    image: 'https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1400&q=80',
+    altText: 'Children smiling together in their community',
+    description: 'Featured photo beside the Our Promise section.',
+  },
+]
+
+export const historyImages = reactive(historyImageDefaults.map((image) => ({ ...image })))
+
 const contentCollections = {
   programs,
   projects,
   impact_stories: impactStories,
   news: newsItems,
+  history_images: historyImages,
   gallery: galleryItems,
   team: teamMembers,
   reports,

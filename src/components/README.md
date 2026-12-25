@@ -77,7 +77,7 @@ defineEmits(['action'])
 ## Styling
 
 - Use **TailwindCSS** classes
-- Follow color palette: primary (#D72638), secondary (#0F4C81), accent (#F9A826)
+- Follow color palette: navy (#0A3B5F), cyan (#32B9E8), accent orange (#EA580C)
 - Add `<style scoped>` only for unique styling
 
 ## Accessibility

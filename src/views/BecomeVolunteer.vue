@@ -14,7 +14,7 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-6 w-full max-w-[480px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+    <div class="mx-6 w-full max-w-[480px] bg-[#0A3B5F]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
       <h1 id="about-banner-title" class="text-xl font-extrabold leading-none tracking-normal sm:text-2xl lg:text-4xl">
        Become a Volunteer
       </h1>
@@ -151,7 +151,7 @@
         </form>
       </div>
     </section>
-    <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+    <section class="relative overflow-hidden border-t-4 border-[#0A3B5F] bg-white px-6 py-20 sm:px-8 lg:px-16">
     <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
     <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
 
@@ -172,12 +172,12 @@
             name="email"
             type="email"
             placeholder="Enter your email"
-            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0A3B5F] focus:ring-2 focus:ring-[#0A3B5F]/20"
             required
           />
           <button
             type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+            class="min-h-11 rounded-md bg-[#062B43] px-6 text-sm font-bold text-white transition hover:bg-[#0A3B5F]"
             :disabled="newsletterSubmitting"
           >
             {{ newsletterSubmitting ? 'Subscribing...' : 'Subscribe' }}

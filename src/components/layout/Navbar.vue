@@ -37,12 +37,19 @@
             {{ item.label }}
           </a>
         </template>
-        <RouterLink
-          to="/admin"
+        <button
+          type="button"
           class="site-navbar__login"
+          aria-label="Administrator sign in"
+          title="Administrator sign in"
+          @click="loginDialogOpen = true"
         >
-          Login
-        </RouterLink>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="sr-only">Administrator sign in</span>
+        </button>
       </section>
     </div>
 
@@ -274,12 +281,18 @@
         </div>
       </div>
     </div>
+    <AdminLoginDialog
+      v-if="loginDialogOpen"
+      @close="loginDialogOpen = false"
+      @authenticated="openAdminDashboard"
+    />
   </header>
 </template>
 
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import AdminLoginDialog from '@/components/admin/AdminLoginDialog.vue'
 import { programs, projects, impactStories } from '@/data/content'
 import { cmsClient } from '@/lib/cms'
 import { fetchNavigation } from '@/services/websiteCms'
@@ -291,7 +304,13 @@ const mobileOpen = ref(false)
 const searchOpen = ref(false)
 const searchQuery = ref('')
 const searchInput = ref(null)
+const loginDialogOpen = ref(false)
 let navigationChannel
+
+async function openAdminDashboard() {
+  loginDialogOpen.value = false
+  await router.push('/admin/analytics')
+}
 
 const searchItems = computed(() => [
   ...routeSearchItems.value,
@@ -629,16 +648,28 @@ watch(() => route.fullPath, loadNavigation)
   text-decoration: none;
 }
 .site-navbar__donate-section .site-navbar__login {
+  display: grid;
+  width: 42px;
+  height: 42px;
   margin-left: 0.75rem;
-  padding: 0.45rem 0.8rem;
+  padding: 0;
+  place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 4px;
+  border-radius: 50%;
+  background: transparent;
   color: #ffffff;
-  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.site-navbar__donate-section .site-navbar__login svg {
+  width: 22px;
+  height: 22px;
 }
 .site-navbar__donate-section .site-navbar__login:hover,
 .site-navbar__donate-section .site-navbar__login:focus-visible {
   background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  outline: none;
 }
 .site-navbar__bar {
   display: flex;
@@ -740,8 +771,8 @@ watch(() => route.fullPath, loadNavigation)
 }
 
 .site-search-input:focus {
-  border-color: #0f4b6c;
-  box-shadow: 0 0 0 4px rgba(52, 192, 247, 0.18);
+  border-color: #0A3B5F;
+  box-shadow: 0 0 0 4px rgba(50, 185, 232, 0.18);
 }
 
 .site-search-suggestions {
@@ -992,8 +1023,8 @@ watch(() => route.fullPath, loadNavigation)
 
   .site-navbar__donate-section .site-navbar__login {
     margin-left: 0.45rem;
-    padding: 0.4rem 0.55rem;
-    font-size: 0.78rem;
+    width: 40px;
+    height: 40px;
   }
 }
 </style>

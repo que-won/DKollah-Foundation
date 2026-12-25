@@ -10,6 +10,7 @@ export const contentCollections = [
   { key: 'programs', label: 'Programs' },
   { key: 'projects', label: 'Projects' },
   { key: 'news', label: 'News' },
+  { key: 'history_images', label: 'History images' },
   { key: 'impact_stories', label: 'Impact stories' },
   { key: 'gallery', label: 'Gallery' },
   { key: 'team', label: 'Our team' },

@@ -1,7 +1,7 @@
 <template>
   <section class="space-y-6">
     <header>
-      <h2 class="text-2xl font-black text-[#1558B0]">Website preview</h2>
+      <h2 class="text-2xl font-black text-[#0A3B5F]">Website preview</h2>
       <p class="mt-1 text-sm text-slate-600">Open published pages and review recent administrator changes.</p>
     </header>
 
@@ -24,7 +24,7 @@
             </span>
             <a
               v-if="page.status === 'published'"
-              class="shrink-0 rounded-xl bg-[#1558B0] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#10498f]"
+              class="shrink-0 rounded-xl bg-[#0A3B5F] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#062B43]"
               :href="page.route_path"
               target="_blank"
               rel="noopener noreferrer"

@@ -2,7 +2,7 @@
   <section class="space-y-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-black text-[#1558B0]">Navigation management</h2>
+        <h2 class="text-2xl font-black text-[#0A3B5F]">Navigation management</h2>
         <p class="mt-1 text-sm text-slate-600">Organize the public menus and their links.</p>
       </div>
       <input
@@ -25,7 +25,7 @@
       <section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
         <div class="mb-3 flex items-center justify-between gap-2">
           <h3 class="font-bold">Main menus</h3>
-          <button class="rounded-xl bg-[#1558B0] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#10498f]" type="button" @click="newMenu">
+          <button class="rounded-xl bg-[#0A3B5F] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#062B43]" type="button" @click="newMenu">
             Add menu
           </button>
         </div>
@@ -42,7 +42,7 @@
             @drop="reorderMenu(menu.id)"
           >
             <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-blue-50 via-sky-50 to-white px-4 py-3">
-              <span class="inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1558B0] shadow-sm">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0A3B5F] shadow-sm">
                 {{ menu.placement === 'utility' ? 'Header links' : 'Main navigation' }}
               </span>
               <span class="cursor-grab rounded-lg px-2 py-1 text-lg leading-none text-slate-400 hover:bg-white hover:text-slate-700" aria-label="Drag to reorder">⠿</span>
@@ -60,7 +60,7 @@
               </div>
               <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
                 <span class="font-semibold text-slate-600">{{ menu.items?.length || 0 }} navigation links</span>
-                <span class="font-bold text-[#1558B0]">Manage links <span aria-hidden="true">→</span></span>
+                <span class="font-bold text-[#0A3B5F]">Manage links <span aria-hidden="true">→</span></span>
               </div>
             </button>
           </li>
@@ -88,7 +88,7 @@
             Visible in public navigation
           </label>
           <div class="flex flex-wrap gap-2">
-            <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white" :disabled="loading" type="submit">
+            <button class="rounded-xl bg-[#0A3B5F] px-4 py-2 font-semibold text-white" :disabled="loading" type="submit">
               {{ loading ? 'Saving…' : 'Save menu' }}
             </button>
             <button v-if="menuDraft.id" class="rounded-lg border border-rose-300 px-3 py-2 text-sm font-semibold text-rose-700" type="button" @click="removeMenu">
@@ -111,7 +111,7 @@
             <button v-if="activeMenu" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold" type="button" @click="editMenu(activeMenu)">
               Edit menu
             </button>
-            <button v-if="activeMenu" class="rounded-xl bg-[#1558B0] px-3 py-2 text-sm font-semibold text-white" type="button" @click="newItem">
+            <button v-if="activeMenu" class="rounded-xl bg-[#0A3B5F] px-3 py-2 text-sm font-semibold text-white" type="button" @click="newItem">
               Add dropdown item
             </button>
           </div>
@@ -221,7 +221,7 @@
             Highlight as a primary action
           </label>
           <div class="flex flex-wrap gap-2 md:col-span-2">
-            <button class="rounded-xl bg-[#1558B0] px-4 py-2 font-semibold text-white" :disabled="loading" type="submit">
+            <button class="rounded-xl bg-[#0A3B5F] px-4 py-2 font-semibold text-white" :disabled="loading" type="submit">
               {{ loading ? 'Saving…' : 'Save link' }}
             </button>
             <button v-if="itemDraft.id" class="rounded-lg border border-rose-300 px-3 py-2 text-sm font-semibold text-rose-700" type="button" @click="removeItem">

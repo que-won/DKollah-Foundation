@@ -6,8 +6,8 @@
 
 <style scoped>
 .spinner {
-  border: 4px solid rgba(215, 38, 56, 0.2);
-  border-top: 4px solid #D72638;
+  border: 4px solid rgba(50, 185, 232, 0.2);
+  border-top: 4px solid #32B9E8;
   border-radius: 50%;
   width: 40px;
   height: 40px;

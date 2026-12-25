@@ -1,7 +1,9 @@
 <template>
   <main class="history-page">
     <section class="history-hero" aria-labelledby="history-title">
-      <div class="history-hero__image" aria-hidden="true"></div>
+      <div v-if="heroImage?.image" class="history-hero__image">
+        <img :src="heroImage.image" :alt="heroImage.altText || ''">
+      </div>
       <div class="history-hero__content">
         <p class="history-eyebrow">Our history</p>
         <h1 id="history-title">Standing with communities, one generation at a time</h1>
@@ -46,8 +48,10 @@
       </div>
     </section>
 
-    <section class="history-promise" aria-labelledby="promise-title">
-      <div class="history-promise__media" aria-hidden="true"></div>
+    <section class="history-promise" :class="{ 'history-promise--no-image': !promiseImage?.image }" aria-labelledby="promise-title">
+      <div v-if="promiseImage?.image" class="history-promise__media">
+        <img :src="promiseImage.image" :alt="promiseImage.altText || ''" loading="lazy">
+      </div>
       <div class="history-promise__content">
         <p class="section-kicker">Our promise</p>
         <h2 id="promise-title">The future is part of our history</h2>
@@ -62,6 +66,12 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { historyImages } from '@/data/content'
+
+const heroImage = computed(() => historyImages.find((image) => image.slug === 'history-hero'))
+const promiseImage = computed(() => historyImages.find((image) => image.slug === 'history-promise'))
+
 const milestones = [
   {
     year: 'Origin',
@@ -102,14 +112,26 @@ const milestones = [
   display: grid;
   align-items: end;
   overflow: hidden;
+  background: #0A3B5F;
 }
 
 .history-hero__image {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(14, 37, 51, 0.86), rgba(14, 37, 51, 0.42) 52%, rgba(14, 37, 51, 0.12)),
-    url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=80') center/cover;
+  overflow: hidden;
+}
+
+.history-hero__image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 59, 95, 0.86), rgba(10, 59, 95, 0.42) 52%, rgba(10, 59, 95, 0.12));
+  content: '';
+}
+
+.history-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transform: scale(1.02);
 }
 
@@ -233,12 +255,30 @@ const milestones = [
   padding: 0 0 104px;
 }
 
+.history-promise--no-image {
+  grid-template-columns: 1fr;
+}
+
 .history-promise__media {
+  position: relative;
   min-height: 440px;
+  overflow: hidden;
   border-radius: 8px;
-  background:
-    linear-gradient(180deg, rgba(14, 37, 51, 0.06), rgba(14, 37, 51, 0.28)),
-    url('https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=1400&q=80') center/cover;
+}
+
+.history-promise__media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 59, 95, 0.06), rgba(10, 59, 95, 0.28));
+  content: '';
+}
+
+.history-promise__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .history-promise__content {
@@ -254,14 +294,14 @@ const milestones = [
   min-height: 48px;
   padding: 0 22px;
   border-radius: 6px;
-  background: #c2410c;
+  background: #EA580C;
   color: #ffffff;
   font-weight: 800;
   text-decoration: none;
 }
 
 .history-button:hover {
-  background: #9a3412;
+  background: #C2410C;
 }
 
 @media (max-width: 820px) {

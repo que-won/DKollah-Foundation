@@ -13,7 +13,7 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-4 w-full max-w-[480px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
+    <div class="mx-4 w-full max-w-[480px] bg-[#0A3B5F]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24">
       <h1 id="about-banner-title" class="text-2xl font-extrabold leading-none tracking-normal sm:text-3xl lg:text-5xl">
        Our Programs
       </h1>
@@ -28,7 +28,7 @@
 
   <section class="bg-white px-6 py-12 text-slate-950 sm:px-8 lg:px-16">
     <div class="mx-auto max-w-[1200px]">
-      <h2 class="relative max-w-5xl pt-5 text-3xl font-extrabold uppercase leading-tight tracking-normal text-slate-950 before:absolute before:left-0 before:top-0 before:h-1 before:w-14 before:bg-[#34c0f7] sm:text-4xl">
+      <h2 class="relative max-w-5xl pt-5 text-3xl font-extrabold uppercase leading-tight tracking-normal text-slate-950 before:absolute before:left-0 before:top-0 before:h-1 before:w-14 before:bg-[#32B9E8] sm:text-4xl">
         We work together with our partners, and children and their communities, to transform lives
       </h2>
 
@@ -82,7 +82,7 @@
         <p class="text-sm font-bold uppercase tracking-[0.18em] text-blue-900">
           How We Work
         </p>
-        <div class="mx-auto mt-3 h-1 w-16 bg-[#34c0f7]"></div>
+        <div class="mx-auto mt-3 h-1 w-16 bg-[#32B9E8]"></div>
       </div>
 
       <div class="relative space-y-16 md:space-y-20">
@@ -90,7 +90,7 @@
 
         <article class="relative grid items-center gap-8 md:grid-cols-[1fr_120px_1fr]">
           <div class="md:pr-8">
-            <h3 class="text-4xl font-extrabold text-[#34c0f7]">Assessment</h3>
+            <h3 class="text-4xl font-extrabold text-[#32B9E8]">Assessment</h3>
             <p class="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
               We carefully assess community needs and priorities before starting any initiative.
             </p>
@@ -101,7 +101,7 @@
             <span class="text-3xl font-black leading-none text-slate-700">01</span>
           </div>
 
-          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#34c0f7]">
+          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#32B9E8]">
             <div class="relative h-20 w-16 rounded bg-white shadow-lg">
               <div class="absolute left-3 right-3 top-4 h-1 rounded bg-slate-300"></div>
               <div class="absolute left-3 right-5 top-8 h-1 rounded bg-slate-300"></div>
@@ -111,7 +111,7 @@
         </article>
 
         <article class="relative grid items-center gap-8 md:grid-cols-[1fr_120px_1fr]">
-          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#34c0f7] md:order-1">
+          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#32B9E8] md:order-1">
             <div class="relative h-16 w-24">
               <div class="absolute bottom-0 left-2 h-12 w-20 rounded bg-amber-200 shadow-lg"></div>
               <div class="absolute left-0 top-1 h-8 w-24 -rotate-12 rounded bg-amber-100 shadow"></div>
@@ -126,7 +126,7 @@
           </div>
 
           <div class="md:order-3 md:pl-8">
-            <h3 class="text-4xl font-extrabold text-[#34c0f7]">Design</h3>
+            <h3 class="text-4xl font-extrabold text-[#32B9E8]">Design</h3>
             <p class="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
               Programs are designed with community 
               participation to ensure cultural relevance and 
@@ -137,7 +137,7 @@
 
         <article class="relative grid items-center gap-8 md:grid-cols-[1fr_120px_1fr]">
           <div class="md:pr-8">
-            <h3 class="text-4xl font-extrabold text-[#34c0f7]">Implementation</h3>
+            <h3 class="text-4xl font-extrabold text-[#32B9E8]">Implementation</h3>
             <p class="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
              We execute programs with dedicated teams 
               and strong community involvement.</p>
@@ -148,7 +148,7 @@
             <span class="text-3xl font-black leading-none text-slate-700">03</span>
           </div>
 
-          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#34c0f7]">
+          <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-[#32B9E8]">
             <div class="relative h-20 w-24">
               <div class="absolute bottom-3 left-0 h-5 w-16 rounded-full bg-white"></div>
               <div class="absolute bottom-4 left-12 h-4 w-8 rounded-full bg-amber-200"></div>
@@ -161,7 +161,7 @@
       </div>
     </div>
   </section>
- <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+ <section class="relative overflow-hidden border-t-4 border-[#0A3B5F] bg-white px-6 py-20 sm:px-8 lg:px-16">
     <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
     <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
 
@@ -180,11 +180,11 @@
             id="team-newsletter-email"
             type="email"
             placeholder="Enter your email"
-            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0A3B5F] focus:ring-2 focus:ring-[#0A3B5F]/20"
           />
           <button
             type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+            class="min-h-11 rounded-md bg-[#062B43] px-6 text-sm font-bold text-white transition hover:bg-[#0A3B5F]"
           >
             Subscribe
           </button>

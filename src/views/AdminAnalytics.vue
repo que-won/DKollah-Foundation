@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-screen bg-slate-50 text-slate-900">
+  <main :class="embedded ? 'min-h-0 bg-transparent text-slate-900' : 'min-h-screen bg-slate-50 text-slate-900'">
     <section
       v-if="!cmsClient"
       class="m-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 sm:m-6"
@@ -19,11 +19,11 @@
     </section>
     <section
       v-else-if="user"
-      class="grid min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]"
+      :class="embedded ? 'min-h-0' : 'grid min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]'"
     >
-      <aside class="flex flex-col bg-[#1558B0] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
+      <aside v-if="!embedded" class="flex flex-col bg-[#0A3B5F] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <div class="mb-6 flex items-center gap-3 px-2 py-2">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-[#1558B0] shadow-sm">DK</span>
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-[#0A3B5F] shadow-sm">DK</span>
           <div class="min-w-0">
             <p class="truncate text-sm font-extrabold">
               DKollah Foundation
@@ -37,7 +37,7 @@
           Dashboard
         </p>
         <RouterLink
-          class="mb-2 flex items-center gap-3 rounded-xl bg-white px-3 py-3 text-sm font-bold text-[#1558B0] shadow-md"
+          class="mb-2 flex items-center gap-3 rounded-xl bg-white px-3 py-3 text-sm font-bold text-[#0A3B5F] shadow-md"
           to="/admin/analytics"
           aria-current="page"
         >
@@ -68,7 +68,7 @@
       </aside>
 
       <div class="min-w-0">
-        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
+        <header v-if="!embedded" class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
           <div>
             <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
               DKollah Foundation
@@ -117,12 +117,23 @@
                 Impact figures are editable below. Content, donations, forms, and newsletter totals come from Supabase and refresh every 30 seconds.
               </p>
             </div>
-            <p
-              v-if="analytics.generatedAt"
-              class="text-xs text-slate-500"
-            >
-              Updated {{ formatDateTime(analytics.generatedAt) }}
-            </p>
+            <div class="flex items-center gap-3">
+              <p
+                v-if="analytics.generatedAt"
+                class="text-xs text-slate-500"
+              >
+                Updated {{ formatDateTime(analytics.generatedAt) }}
+              </p>
+              <button
+                v-if="embedded"
+                class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                type="button"
+                :disabled="loading"
+                @click="loadDashboard"
+              >
+                {{ loading ? 'Refreshing…' : 'Refresh data' }}
+              </button>
+            </div>
           </section>
 
           <p
@@ -246,7 +257,7 @@
                     <polyline
                       :points="monthlyLine('donations')"
                       fill="none"
-                      stroke="#1558B0"
+                      stroke="#0A3B5F"
                       stroke-width="3"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -281,7 +292,7 @@
                   </svg>
                 </div>
                 <div class="mt-3 flex flex-wrap gap-4 text-xs font-semibold text-slate-600">
-                  <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#1558B0]" /> Completed donations</span>
+                  <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#0A3B5F]" /> Completed donations</span>
                   <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Form and contact submissions</span>
                   <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-500" /> Content updates</span>
                 </div>
@@ -385,7 +396,7 @@
                     <polyline
                       :points="impactLine"
                       fill="none"
-                      stroke="#1558B0"
+                      stroke="#0A3B5F"
                       stroke-width="3"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -396,7 +407,7 @@
                       :cx="impactX(index)"
                       :cy="impactY(point.value)"
                       r="4"
-                      fill="#1558B0"
+                      fill="#0A3B5F"
                     />
                     <text
                       v-for="tick in impactTicks"
@@ -433,6 +444,7 @@
                     v-for="metric in analytics.impactMetrics"
                     :key="metric.metric_key"
                     class="rounded-xl border border-slate-200 p-3.5"
+                    data-no-enhance="true"
                     @submit.prevent="saveMetric(metric)"
                   >
                     <div class="mb-2 flex items-center justify-between gap-2">
@@ -461,7 +473,7 @@
                         placeholder="Suffix"
                       >
                       <button
-                        class="rounded-lg bg-[#1558B0] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#10498f] disabled:opacity-60"
+                        class="rounded-lg bg-[#0A3B5F] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#062B43] disabled:opacity-60"
                         type="submit"
                         :disabled="savingMetric === metric.metric_key"
                       >
@@ -561,7 +573,7 @@
                     </option>
                   </select>
                   <button
-                    class="rounded-lg bg-[#1558B0] px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="rounded-lg bg-[#0A3B5F] px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
                     type="button"
                     :disabled="!selectedRecipients.length"
                     @click="openBulkEmailComposer($event)"
@@ -668,7 +680,7 @@
                 </div>
                 <RouterLink
                   class="text-xs font-bold text-blue-700 hover:underline"
-                  to="/admin"
+                  to="/admin/analytics?tab=content"
                 >
                   Open content studio
                 </RouterLink>
@@ -806,7 +818,7 @@
           <div class="mt-6 flex justify-end">
             <button
               v-if="isValidEmail(selectedSubmission.email)"
-              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              class="rounded-lg bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
               type="button"
               @click="openSingleEmailComposer(selectedSubmission, $event)"
             >
@@ -887,7 +899,7 @@
               Cancel
             </button>
             <a
-              class="rounded-lg bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              class="rounded-lg bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
               :class="emailDraft.body.trim() ? '' : 'pointer-events-none opacity-50'"
               :href="emailDraft.body.trim() ? emailDraftUrls.gmail : undefined"
               target="_blank"
@@ -914,6 +926,13 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { cmsClient, contentCollections } from '@/lib/cms'
 import { loadAdminAnalytics, updateAdminImpactMetric } from '@/services/adminAnalytics'
+
+defineProps({
+  embedded: {
+    type: Boolean,
+    default: false,
+  },
+})
 
 const router = useRouter()
 const user = ref(null)

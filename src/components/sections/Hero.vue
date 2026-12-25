@@ -135,7 +135,7 @@
             <Button
               variant="primary"
               size="lg"
-              class="mx-auto mt-16 !bg-[#34c0f7] !px-10 !py-3 !text-1xl !font-bold hover:!bg-[#34c0f7]"
+              class="mx-auto mt-16 !bg-[#32B9E8] !px-10 !py-3 !text-1xl !font-bold hover:!bg-[#32B9E8]"
               @click="handleDonateClick"
             >
               Donate Now
@@ -191,8 +191,8 @@
                   :class="[
                     'border py-2 text-sm font-extrabold transition-colors',
                     selectedVisaAmount === amount
-                      ? 'border-[#34c0f7] bg-[#34c0f7] text-white'
-                      : 'border-gray-300 bg-white text-gray-700 hover:border-[#34c0f7]'
+                      ? 'border-[#32B9E8] bg-[#32B9E8] text-white'
+                      : 'border-gray-300 bg-white text-gray-700 hover:border-[#32B9E8]'
                   ]"
                 >
                   ${{ amount }}

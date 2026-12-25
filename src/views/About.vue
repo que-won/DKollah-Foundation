@@ -2396,8 +2396,8 @@ const closeWorkModal = () => {
 
 .about-eyebrow {
   margin: 0 0 0.8rem;
-  color: #34c0f7;
-  background: rgba(52, 192, 247, 0.1);
+  color: #32B9E8;
+  background: rgba(50, 185, 232, 0.1);
   padding: 0.25rem 0.75rem;
   border-radius: 4px;
   font-size: 0.85rem;
@@ -2427,7 +2427,7 @@ const closeWorkModal = () => {
   width: 48px;
   height: 4px;
   margin-bottom: 0.7rem;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .about-intro__grid,

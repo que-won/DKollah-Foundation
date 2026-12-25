@@ -43,7 +43,7 @@
       </div>
       <a
         v-else-if="section.section_type === 'download' && safeContentUrl(section.section_data.url)"
-        class="inline-flex rounded-lg bg-[#0f4b6c] px-5 py-3 font-semibold text-white hover:bg-sky-800"
+        class="inline-flex rounded-lg bg-[#0A3B5F] px-5 py-3 font-semibold text-white hover:bg-sky-800"
         :href="safeContentUrl(section.section_data.url)"
         target="_blank"
         rel="noopener noreferrer"
@@ -52,14 +52,14 @@
       </a>
       <RouterLink
         v-else-if="section.section_type === 'button' && isInternalUrl(section.section_data.url)"
-        class="inline-flex rounded-lg bg-[#0f4b6c] px-5 py-3 font-semibold text-white hover:bg-sky-800"
+        class="inline-flex rounded-lg bg-[#0A3B5F] px-5 py-3 font-semibold text-white hover:bg-sky-800"
         :to="safeContentUrl(section.section_data.url)"
       >
         {{ section.section_data.label || 'Learn more' }}
       </RouterLink>
       <a
         v-else-if="section.section_type === 'button' && safeContentUrl(section.section_data.url)"
-        class="inline-flex rounded-lg bg-[#0f4b6c] px-5 py-3 font-semibold text-white hover:bg-sky-800"
+        class="inline-flex rounded-lg bg-[#0A3B5F] px-5 py-3 font-semibold text-white hover:bg-sky-800"
         :href="safeContentUrl(section.section_data.url)"
         target="_blank"
         rel="noopener noreferrer"
@@ -117,7 +117,7 @@ function isInternalUrl(value) {
 }
 
 .cms-rich-text :deep(a) {
-  color: #0f4b6c;
+  color: #0A3B5F;
   text-decoration: underline;
 }
 </style>

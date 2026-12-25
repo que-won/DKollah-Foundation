@@ -12,7 +12,7 @@
 
     <div class="absolute inset-0 -z-10 bg-slate-950/45"></div>
 
-    <div class="mx-6 w-full max-w-[480px] bg-[#0f4b6c]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24 roundexl">
+    <div class="mx-6 w-full max-w-[480px] bg-[#0A3B5F]/95 px-8 py-7 text-white shadow-2xl sm:mx-12 sm:px-10 sm:py-8 lg:ml-24 roundexl">
       <h1 id="about-banner-title" class="text-4xl font-extrabold leading-none tracking-normal sm:text-5xl lg:text-6xl">
        Our Projects
       </h1>
@@ -77,7 +77,7 @@
 
             <div class="project-card__body p-6">
               <p class="text-sm leading-7 text-slate-600">{{ project.description }}</p>
-              <div class="mt-5 flex items-center justify-between gap-3 text-sm font-semibold text-[#0f4b6c]">
+              <div class="mt-5 flex items-center justify-between gap-3 text-sm font-semibold text-[#0A3B5F]">
                 <span>View details</span>
                 <span aria-hidden="true">→</span>
               </div>
@@ -116,7 +116,7 @@
     </section>
     
   </main>
-  <section class="relative overflow-hidden border-t-4 border-[#0f4b6c] bg-white px-6 py-20 sm:px-8 lg:px-16">
+  <section class="relative overflow-hidden border-t-4 border-[#0A3B5F] bg-white px-6 py-20 sm:px-8 lg:px-16">
     <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] -skew-x-12 bg-cyan-50 lg:block"></div>
     <div class="pointer-events-none absolute left-28 top-1/2 hidden h-16 w-16 -translate-y-1/2 rotate-45 bg-red-100/70 md:block"></div>
 
@@ -135,11 +135,11 @@
             id="team-newsletter-email"
             type="email"
             placeholder="Enter your email"
-            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0f4b6c] focus:ring-2 focus:ring-[#0f4b6c]/20"
+            class="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-slate-900 outline-none transition focus:border-[#0A3B5F] focus:ring-2 focus:ring-[#0A3B5F]/20"
           />
           <button
             type="submit"
-            class="min-h-11 rounded-md bg-[#073b5a] px-6 text-sm font-bold text-white transition hover:bg-[#0f4b6c]"
+            class="min-h-11 rounded-md bg-[#062B43] px-6 text-sm font-bold text-white transition hover:bg-[#0A3B5F]"
           >
             Subscribe
           </button>
@@ -170,7 +170,7 @@ import CTASection from '@/components/sections/CTASection.vue'
   width: 48px;
   height: 4px;
   margin-bottom: 0.7rem;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .work-intro__grid,
@@ -208,7 +208,7 @@ import CTASection from '@/components/sections/CTASection.vue'
 }
 
 .work-programmes {
-  background: #34c0f7;
+  background: #32B9E8;
   margin-top: 150px;
 }
 
@@ -324,7 +324,7 @@ import CTASection from '@/components/sections/CTASection.vue'
   width: 0.62rem;
   height: 0.62rem;
   border-radius: 50%;
-  background: #34c0f7;
+  background: #32B9E8;
   content: "";
 }
 

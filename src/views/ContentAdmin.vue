@@ -1,7 +1,7 @@
 <template>
-  <main class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 py-0 text-slate-900">
+  <main :class="embedded ? 'min-h-0 bg-transparent py-0 text-slate-900' : 'min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 py-0 text-slate-900'">
     <div class="w-full">
-      <header v-if="!user" class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-7">
+      <header v-if="!user && !embedded" class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-7">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-700 sm:text-xs">
             DKollah Foundation
@@ -12,17 +12,17 @@
             <p class="hidden text-sm text-slate-600 sm:block">Manage your public website content</p>
           </div>
         </div>
-        <RouterLink class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#1558B0]" to="/">
+        <RouterLink class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#0A3B5F]" to="/">
           Visit website
         </RouterLink>
       </header>
 
       <section
-        v-if="!user"
+        v-if="!user && !embedded"
         class="mx-auto grid min-h-[calc(100vh-73px)] max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:gap-16 lg:px-10"
       >
         <div class="hidden lg:block">
-          <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1558B0] shadow-sm">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0A3B5F] shadow-sm">
             <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             Secure administrator access
           </span>
@@ -40,7 +40,13 @@
 
         <section class="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
           <div class="mb-6">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-sm font-black text-[#1558B0] ring-1 ring-blue-100">DK</span>
+            <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+              <img
+                class="h-full w-full object-contain p-1"
+                src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg"
+                alt="DKollah Foundation logo"
+              >
+            </span>
             <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">Administrator portal</p>
             <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-950">Welcome back</h2>
             <p class="mt-2 text-sm leading-6 text-slate-600">Sign in with your authorized administrator account.</p>
@@ -82,7 +88,7 @@
                   required
                 >
                 <button
-                  class="absolute inset-y-0 right-3 my-auto h-8 rounded-md px-2 text-xs font-bold text-slate-500 transition hover:bg-slate-100 hover:text-[#1558B0]"
+                  class="absolute inset-y-0 right-3 my-auto h-8 rounded-md px-2 text-xs font-bold text-slate-500 transition hover:bg-slate-100 hover:text-[#0A3B5F]"
                   type="button"
                   :aria-label="passwordVisible ? 'Hide password' : 'Show password'"
                   @click="passwordVisible = !passwordVisible"
@@ -92,7 +98,7 @@
               </span>
             </label>
             <button
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1558B0] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#10498f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A3B5F] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#062B43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="busy || !cmsClient"
               type="submit"
             >
@@ -110,12 +116,18 @@
       </section>
 
       <section
-        v-else
-        class="grid min-h-0 gap-0 border-0 bg-white shadow-none lg:min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]"
+        v-else-if="user"
+        :class="embedded ? 'min-h-0 border-0 bg-transparent shadow-none' : 'grid min-h-0 gap-0 border-0 bg-white shadow-none lg:h-screen lg:grid-cols-[250px_minmax(0,1fr)] lg:overflow-hidden'"
       >
-        <aside class="flex flex-col bg-[#1558B0] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto">
+        <aside v-if="!embedded" class="flex flex-col bg-[#0A3B5F] px-3 py-4 text-white shadow-xl sm:px-4 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto">
           <div class="mb-5 flex items-center gap-3 px-2 py-2">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-[#1558B0] shadow-sm">DK</span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-sm">
+              <img
+                class="h-full w-full object-contain p-1"
+                src="https://res.cloudinary.com/enlxs7ct/image/upload/f_auto/q_auto/DFOHD_Logo_bw8leh.jpg"
+                alt="DKollah Foundation logo"
+              >
+            </span>
             <div class="min-w-0">
               <p class="truncate text-sm font-extrabold">DKollah Foundation</p>
               <p class="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-100">Admin workspace</p>
@@ -127,14 +139,14 @@
               v-for="collection in contentCollections"
               :key="collection.key"
               class="group flex shrink-0 items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-semibold transition lg:mb-1 lg:w-full lg:py-3"
-              :class="selectedCollection === collection.key ? 'bg-white text-[#1558B0] shadow-md' : 'text-blue-50 hover:bg-white/10'"
+              :class="selectedCollection === collection.key ? 'bg-white text-[#0A3B5F] shadow-md' : 'text-blue-50 hover:bg-white/10'"
               type="button"
               :aria-current="selectedCollection === collection.key ? 'page' : undefined"
               @click="selectCollection(collection.key)"
             >
               <span
                 class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black"
-                :class="selectedCollection === collection.key ? 'bg-blue-100 text-[#1558B0]' : 'bg-white/15 text-white'"
+                :class="selectedCollection === collection.key ? 'bg-blue-100 text-[#0A3B5F]' : 'bg-white/15 text-white'"
               >
                 {{ collection.label.charAt(0) }}
               </span>
@@ -173,7 +185,25 @@
           </RouterLink>
         </aside>
 
-        <section class="min-w-0 bg-slate-50">
+        <section class="min-w-0" :class="embedded ? 'bg-transparent' : 'bg-slate-50 lg:min-h-0 lg:overflow-y-auto'">
+          <nav
+            v-if="embedded"
+            class="mb-4 flex gap-2 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2"
+            aria-label="Content collections"
+          >
+            <button
+              v-for="collection in contentCollections"
+              :key="collection.key"
+              class="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold transition"
+              :class="selectedCollection === collection.key ? 'bg-[#0A3B5F] text-white' : 'text-slate-600 hover:bg-slate-100'"
+              type="button"
+              :aria-current="selectedCollection === collection.key ? 'page' : undefined"
+              @click="selectCollection(collection.key)"
+            >
+              {{ collection.label }}
+              <span class="ml-1 text-xs opacity-75">{{ collectionRecords[collection.key]?.length ?? '—' }}</span>
+            </button>
+          </nav>
           <header class="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white px-6 py-3 sm:px-8 lg:px-10">
             <label class="flex min-w-[220px] flex-1 items-center gap-3 rounded-xl bg-slate-100 px-4 py-2.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-200">
               <svg class="h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -187,12 +217,12 @@
                 aria-label="Search content"
               >
             </label>
-            <div class="ml-auto flex items-center gap-2 sm:gap-3">
+            <div v-if="!embedded" class="ml-auto flex items-center gap-2 sm:gap-3">
               <div class="hidden text-right sm:block">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Administrator</p>
                 <p class="max-w-48 truncate text-xs font-semibold text-slate-800">{{ user.email }}</p>
               </div>
-              <span class="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-black text-[#1558B0]">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-blue-100 text-sm font-black text-[#0A3B5F]">
                 {{ user.email?.charAt(0).toUpperCase() || 'A' }}
               </span>
               <button
@@ -222,7 +252,7 @@
                   {{ busy ? 'Importing…' : 'Import all site content' }}
                 </button>
                 <button
-                  class="rounded-xl bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#10498f] disabled:opacity-60"
+                  class="rounded-xl bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#062B43] disabled:opacity-60"
                   :disabled="busy"
                   type="button"
                   @click="newItem"
@@ -299,7 +329,7 @@
                 </p>
                 <button
                   v-if="!records.length"
-                  class="mt-4 rounded-xl bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#10498f] disabled:cursor-not-allowed disabled:opacity-60"
+                  class="mt-4 rounded-xl bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#062B43] disabled:cursor-not-allowed disabled:opacity-60"
                   :disabled="busy"
                   type="button"
                   @click="importSelectedDefaults"
@@ -493,7 +523,7 @@
                         Cancel
                       </button>
                       <button
-                        class="rounded-lg bg-[#0f4b6c] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0A3B5F] disabled:cursor-not-allowed disabled:opacity-60"
+                        class="rounded-lg bg-[#0A3B5F] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0A3B5F] disabled:cursor-not-allowed disabled:opacity-60"
                         :disabled="busy"
                         type="submit"
                       >
@@ -508,13 +538,16 @@
           </div>
         </section>
       </section>
+      <p v-else-if="embedded" class="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+        Loading content manager…
+      </p>
     </div>
   </main>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import StructuredContentFields from '@/components/admin/StructuredContentFields.vue'
 import { cmsClient, contentCollections, contentService } from '@/lib/cms'
 import {
@@ -527,13 +560,22 @@ import {
   partnerTypes,
   programs,
   projects,
+  historyImageDefaults,
   refreshContentCollection,
 } from '@/data/content'
+
+defineProps({
+  embedded: {
+    type: Boolean,
+    default: false,
+  },
+})
 
 const defaultsByCollection = {
   programs,
   projects,
   news: newsItems,
+  history_images: historyImageDefaults,
   impact_stories: impactStories,
   gallery: galleryItems,
   team: teamMembers,
@@ -541,6 +583,7 @@ const defaultsByCollection = {
   volunteers: volunteerSteps,
   partners: partnerTypes,
 }
+const router = useRouter()
 const user = ref(null)
 const email = ref('')
 const password = ref('')
@@ -700,6 +743,7 @@ async function signIn() {
     }
     user.value = data.user
     await loadRecords(true)
+    await router.replace('/admin/analytics')
   } catch (error) {
     setError(error)
   } finally {
@@ -958,7 +1002,7 @@ onMounted(async () => {
   }
   if (isAdmin(data.session?.user)) {
     user.value = data.session.user
-    await loadRecords(true)
+    await router.replace('/admin/analytics')
   }
 })
 </script>

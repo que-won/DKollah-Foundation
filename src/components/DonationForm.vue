@@ -296,7 +296,7 @@ function submitForm() {
 }
 
 .money-input:focus-within {
-  border-color: #34c0f7;
+  border-color: #32B9E8;
 }
 
 .money-input span {
@@ -318,13 +318,13 @@ function submitForm() {
 .donation-submit {
   width: 100%;
   margin-top: 1rem;
-  background: #34c0f7;
+  background: #32B9E8;
   color: #150101;
   text-transform: uppercase;
 }
 
 .donation-submit:hover {
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .payment-row,

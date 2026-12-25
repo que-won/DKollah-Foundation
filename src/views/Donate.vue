@@ -480,7 +480,7 @@ const confirmDonation = async () => {
   width: 48px;
   height: 4px;
   margin-bottom: 0.75rem;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .donation-guide h2 {
@@ -549,7 +549,7 @@ const confirmDonation = async () => {
   width: 48px;
   height: 4px;
   margin-bottom: 0.75rem;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .donation-guide h2 {
@@ -625,7 +625,7 @@ const confirmDonation = async () => {
   width: 48px;
   height: 4px;
   margin-bottom: 0.55rem;
-  background: #34c0f7;
+  background: #32B9E8;
 }
 
 .donate-need h2 {
@@ -665,7 +665,7 @@ const confirmDonation = async () => {
 }
 
 .donate-need__callout strong {
-  color: #34c0f7;
+  color: #32B9E8;
 }
 
 .donate-need__callout a {
@@ -1211,7 +1211,7 @@ const confirmDonation = async () => {
 }
 
 .donate-need__body .text-red {
-  color: #34c0f7;
+  color: #32B9E8;
 }
 
 .donate-need__image img {

@@ -1,7 +1,7 @@
 <template>
   <section class="space-y-6">
     <header>
-      <h2 class="text-2xl font-black text-[#1558B0]">
+      <h2 class="text-2xl font-black text-[#0A3B5F]">
         Banner management
       </h2>
       <p class="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
@@ -108,20 +108,8 @@
           :alt="draftAltText || selectedBanner.defaultAltText"
         >
 
-        <div>
-          <h4 class="mb-2 text-sm font-bold text-slate-900">
-            Upload replacement
-          </h4>
-          <ImageUpload
-            :key="selectedBanner.key"
-            folder="dkollah-foundation/banners"
-            @upload-complete="handleUpload"
-            @error="showError"
-          />
-        </div>
-
         <label class="block text-sm font-semibold text-slate-700">
-          Or paste an HTTPS image URL
+          HTTPS image URL
           <input
             v-model.trim="draftImageUrl"
             class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
@@ -143,7 +131,7 @@
 
         <div class="flex flex-wrap gap-2">
           <button
-            class="rounded-xl bg-[#1558B0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#10498f] disabled:cursor-not-allowed disabled:opacity-50"
+            class="rounded-xl bg-[#0A3B5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#062B43] disabled:cursor-not-allowed disabled:opacity-50"
             type="button"
             :disabled="saving || !isSecureImageUrl(draftImageUrl)"
             @click="saveBanner"
@@ -171,8 +159,6 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import ImageUpload from '@/components/ui/ImageUpload.vue'
-import { saveMedia } from '@/services/websiteCms'
 import {
   deleteSiteBanner,
   loadSiteBannerOverrides,
@@ -185,7 +171,6 @@ const groupFilter = ref('all')
 const selectedBannerKey = ref(siteBannerDefinitions[0]?.key || '')
 const draftImageUrl = ref('')
 const draftAltText = ref('')
-const pendingUpload = ref(null)
 const saving = ref(false)
 const errorMessage = ref('')
 const notice = ref('')
@@ -214,20 +199,12 @@ function selectBanner(banner) {
   selectedBannerKey.value = banner.key
   draftImageUrl.value = banner.imageUrl
   draftAltText.value = banner.altText
-  pendingUpload.value = null
   errorMessage.value = ''
   notice.value = ''
 }
 
 function showError(error) {
   errorMessage.value = error instanceof Error ? error.message : String(error)
-}
-
-function handleUpload(result) {
-  draftImageUrl.value = result.url
-  pendingUpload.value = result
-  errorMessage.value = ''
-  notice.value = 'Upload complete. Save the banner to publish this image.'
 }
 
 async function saveBanner() {
@@ -240,23 +217,7 @@ async function saveBanner() {
   errorMessage.value = ''
   notice.value = ''
   try {
-    if (pendingUpload.value && pendingUpload.value.url === draftImageUrl.value.trim()) {
-      const upload = pendingUpload.value
-      const format = String(upload.format || '').toLowerCase()
-      await saveMedia({
-        cloudinary_public_id: upload.publicId,
-        secure_url: upload.url,
-        resource_type: 'image',
-        mime_type: upload.mimeType || (format === 'jpg' ? 'image/jpeg' : `image/${format}`),
-        file_size_bytes: upload.size,
-        width: upload.width,
-        height: upload.height,
-        alt_text: draftAltText.value,
-      })
-    }
-
     await saveSiteBanner(selectedBanner.value.key, draftImageUrl.value.trim(), draftAltText.value)
-    pendingUpload.value = null
     notice.value = `${selectedBanner.value.label} was updated.`
   } catch (error) {
     showError(error)

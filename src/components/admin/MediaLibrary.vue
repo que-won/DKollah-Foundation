@@ -2,7 +2,7 @@
   <section class="space-y-6">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-black text-[#1558B0]">Media library</h2>
+        <h2 class="text-2xl font-black text-[#0A3B5F]">Media library</h2>
         <p class="mt-1 text-sm text-slate-600">Upload and reuse approved images in managed page sections.</p>
       </div>
       <input v-model="search" class="w-full rounded-lg border border-slate-300 px-3 py-2 sm:max-w-xs" type="search" placeholder="Search media" aria-label="Search media">
